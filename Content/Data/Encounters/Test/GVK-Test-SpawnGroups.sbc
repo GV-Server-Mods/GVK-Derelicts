@@ -626,6 +626,36 @@
 				</Prefab>
 			</Prefabs>
 		</SpawnGroup>
+		<!-- /MES.Spawn.DroneEncounter.GVK-Test-SpawnGroup-CarrierRouteEnd: the Carrier Group lead on the last two Route C points only, to test its route end in minutes. Stand at GPS:Route C71:3070.66:34208.78:29316.47: -->
+		<SpawnGroup>
+			<Id>
+				<TypeId>SpawnGroupDefinition</TypeId>
+				<SubtypeId>GVK-Test-SpawnGroup-CarrierRouteEnd</SubtypeId>
+			</Id>
+			<Description>
+				[Modular Encounters SpawnGroup]
+				[IgnoreCleanupRules:true]
+				[ReplenishSystems:true]
+				[ManipulationProfiles:GVK-Universal-Manipulation-TypeIIChanceLarge]
+				[ManipulationProfiles:MES-Manipulation-RivalAi]
+				[ManipulationProfiles:GVK-Convoy-Lead-Manipulation-GAALSIENCarrier]
+				[SpawnConditionsProfiles:GVK-Test-SpawnCondition-SmallConvoy]
+			</Description>
+			<IsPirate>true</IsPirate>
+			<Frequency>0.1</Frequency>
+			<Prefabs>
+				<Prefab SubtypeId="NCO [GAAL] Carrier">
+					<Position>
+						<X>0.0</X>
+						<Y>0.0</Y>
+						<Z>0.0</Z>
+					</Position>
+					<Speed>0</Speed>
+					<BeaconText>Carrier</BeaconText>
+					<Behaviour>GVK-Test-Behavior-CarrierRouteEnd</Behaviour>
+				</Prefab>
+			</Prefabs>
+		</SpawnGroup>
 		<!-- /MES.Spawn.PlanetaryInstallation.GVK-Test-SpawnGroup-RecolorWreck: a small wreck, all Dust_Armor, that a RecolorGrid action reskins Frozen_Armor 120 s after spawn -->
 		<SpawnGroup>
 			<Id>
@@ -1370,6 +1400,84 @@
 			[WaypointsToAdd:GVK-Convoy-Waypoint-LandRouteD48]
 			[EnableTriggers:true]
 			[EnableTriggerNames:GVK-Convoy-GAALSIENSmallConvoy-Lead-Trigger-RouteEnd]
+			</Description>
+		</EntityComponent>
+		<!-- The Lead behavior of GVK-Convoy-GaalsienCarrierGroup-Lead-Behavior.sbc with a two-point route: keep it the same apart from the AddWaypoints trigger -->
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Test-Behavior-CarrierRouteEnd</SubtypeId>
+			</Id>
+			<Description>
+			[RivalAI Behavior]
+			[BehaviorName:CargoShip]
+			[DialogueBanks:GVK-Units-GAALSIEN-Large.xml]
+			[WeaponSystem:GVK-Universal-Weapons-All]
+			[UsePlayerDistanceTimer:true]
+			[PlayerDistanceTimerTrigger:1800]
+			[PlayerDistanceTrigger:5000]
+			[UseNoTargetTimer:false]
+			[UseRetreatTimer:false]
+			[RetreatDespawnDistance:3000]
+			[AutopilotData:GVK-Convoy-GAALSIENCarrier-Lead-Autopilot]
+			[TargetData:GVK-Universal-Target-EnemyGridsLongRange-GAALSIEN]
+			[EscortOffsets:{X:0 Y:0 Z:-450}]
+			[EscortOffsets:{X:0 Y:0 Z:300}]
+			[EscortOffsets:{X:0 Y:0 Z:-700}]
+			[EscortOffsets:{X:0 Y:0 Z:600}]
+			[EscortOffsets:{X:150 Y:0 Z:-100}]
+			[EscortOffsets:{X:-150 Y:0 Z:-100}]
+			[Triggers:GVK-Test-Trigger-CarrierShortRoute]
+			[Triggers:GVK-Convoy-GAALSIENCarrier-Lead-Trigger-BeaconDisabled]
+			[Triggers:GVK-Convoy-GAALSIENCarrier-Lead-Trigger-Session]
+			[Triggers:GVK-Convoy-GAALSIENCarrier-Lead-Trigger-SpawnDefenses]
+			[Triggers:GVK-Universal-Trigger-WeaponsToMaxRange]
+			[Triggers:GVK-Universal-Trigger-TargetAcquiredChatter]
+			[Triggers:GVK-Universal-ManualTrigger-TargetCallout-Structure]
+			[Triggers:GVK-Universal-ManualTrigger-TargetCallout-Aircraft]
+			[Triggers:GVK-Universal-ManualTrigger-TargetCallout-Infantry]
+			[Triggers:GVK-Universal-ManualTrigger-TargetCallout-FastMover]
+			[Triggers:GVK-Universal-ManualTrigger-TargetCallout-LongRange]
+			[Triggers:GVK-Convoy-GAALSIENCarrier-Lead-Trigger-AssignEscortSlot]
+			[Triggers:GVK-Convoy-GAALSIENCarrier-Lead-Trigger-Despawn]
+			[Triggers:GVK-Convoy-GAALSIENCarrier-Lead-Trigger-RouteEnd]
+			[Triggers:GVK-Convoy-GAALSIENCarrier-Lead-Trigger-Compromised]
+			[Triggers:GVK-Convoy-GAALSIENCarrier-Lead-Trigger-SpawnFighters]
+			[Triggers:GVK-Convoy-GAALSIENCarrier-Lead-Trigger-EncounterInit]
+			[TriggerGroups:GVK-Universal-TriggerGroup-DefeatedAndAttacked]
+			[TriggerGroups:GVK-Universal-TriggerGroup-LeashBeacon]
+			[RemoteControlCode:ConvoyEncounter]
+			BountyOnKill=50000000;
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Test-Trigger-CarrierShortRoute</SubtypeId>
+			</Id>
+			<Description>
+			[RivalAI Trigger]
+			[Type:Timer]
+			[UseTrigger:true]
+			[StartsReady:false]
+			[MaxActions:1]
+			[MinCooldownMs:5000]
+			[MaxCooldownMs:5001]
+			[Actions:GVK-Test-Action-CarrierShortRoute]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Test-Action-CarrierShortRoute</SubtypeId>
+			</Id>
+			<Description>
+			[RivalAI Action]
+			[AddWaypoints:true]
+			[WaypointsToAdd:GVK-Convoy-WaypointStatic-LandRouteC72]
+			[WaypointsToAdd:GVK-Convoy-WaypointStatic-LandRouteC73]
+			[EnableTriggers:true]
+			[EnableTriggerNames:GVK-Convoy-GAALSIENCarrier-Lead-Trigger-RouteEnd]
 			</Description>
 		</EntityComponent>
 	</EntityComponents>
