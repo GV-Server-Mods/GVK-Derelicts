@@ -26,6 +26,7 @@
     and that every loot profile names a table from GVK-ContainerTypes.sbc.
     Checks that no prefab carries a hidden GVK_Suspension block or a track on another tread than its own
     (tools/Update-PrefabTracks.py --check).
+    Checks that every [COAL] prefab and COALITION-style store prefab uses the S'jet palette (tools/Update-PrefabPaint.py --check).
     Checks every tracked .md file for:
       1. Backticked profile names (GVK-*, Unit-*, RAI-*), prefab names (NWS [COAL] ...) and repo paths
          that no longer exist in Content/ or the repo.
@@ -427,6 +428,18 @@ try {
             }
             if ($hits.Count -eq 0) {
                 $warnings.Add("tools/Update-PrefabTracks.py --check failed (exit $LASTEXITCODE): $($tracks | Select-Object -Last 1)")
+            }
+        }
+
+        # COALITION-style grids keep the S'jet palette (GVK-Settings#823), so a re-export can't bring an old shade back.
+        $paint = @(& python (Join-Path $root 'tools\Update-PrefabPaint.py') --check 2>&1 | ForEach-Object { "$_" })
+        if ($LASTEXITCODE -ne 0) {
+            $hits = @($paint | Where-Object { $_ -match '^(Content/Data/(Store)?Prefabs/.+\.sbc): (\d+) block' })
+            foreach ($h in $hits) {
+                if ($h -match '^(.+\.sbc): (\d+) block') { $warnings.Add("$($Matches[1]): $($Matches[2]) block(s) off the S'jet palette; run tools/Update-PrefabPaint.py") }
+            }
+            if ($hits.Count -eq 0) {
+                $warnings.Add("tools/Update-PrefabPaint.py --check failed (exit $LASTEXITCODE): $($paint | Select-Object -Last 1)")
             }
         }
     }

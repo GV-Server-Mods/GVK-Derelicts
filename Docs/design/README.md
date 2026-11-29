@@ -19,6 +19,7 @@ The old README notes live here. Note numbers are kept because hub issues and too
 | [Defeated NPC core removal](npc-core-removal.md) | 49 | 2 | 2026-11-13 | MES d500922 |
 | [How NPC relations are read](npc-relations.md) | 47 | 1 | 2026-11-11 | MES 49b3380 |
 | [Parent leash](parent-leash.md) | 46 | 3 | - | MES d500922 |
+| [COALITION prefab paint (S'jet palette)](prefab-paint.md) |  | 1 | 2026-11-28 | - |
 | [Prefab suspensions and tracks](prefab-tracks.md) |  | 1 | 2026-11-25 | - |
 | [Preset alliance bases](preset-bases.md) | 30 | 3 | 2026-11-25 | MES d500922 |
 | [Server build requirements (MES release)](server-build-requirements.md) | 43 | 3 | 2026-11-09 | MES a1895d9 |
