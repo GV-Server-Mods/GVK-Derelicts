@@ -332,9 +332,10 @@ try {
 
     # MES only runs a [Type:DespawnMES] trigger when [DespawnTypeFromSpawner:] matches why the grid was removed; an empty type matches only
     # /MES.Debug.RemoveAllNpcs, so the trigger silently never fires (GVK-Settings#698). Use Any, which also covers the behavior's own despawn.
+    # An explicit empty [DespawnTypeFromSpawner:] is allowed: it is how a trigger matches the no-source admin despawn on purpose (GVK-Settings#806).
     foreach ($name in $profiles.Keys | Sort-Object) {
         $desc = $profiles[$name]
-        if ($desc -match '\[Type:DespawnMES\]' -and $desc -notmatch '\[DespawnTypeFromSpawner:[^\]]+\]') {
+        if ($desc -match '\[Type:DespawnMES\]' -and $desc -notmatch '\[DespawnTypeFromSpawner:[^\]]*\]') {
             $warnings.Add("${name}: [Type:DespawnMES] without [DespawnTypeFromSpawner:] never fires; add [DespawnTypeFromSpawner:Any]")
         }
     }

@@ -47,6 +47,8 @@
 				[Triggers:GVK-Universal-Trigger-DefeatedCompromised]
 				[Triggers:GVK-Universal-Trigger-DefeatedCrashed]
 				[Triggers:GVK-Universal-ManualTrigger-DefeatedCompromised]
+				[Triggers:GVK-Universal-Trigger-AdminDespawn]
+				[Triggers:GVK-Universal-Trigger-AdminDespawnNoSource]
 				[Triggers:GVK-Universal-Trigger-DefeatedDespawn]
 				[Triggers:GVK-Universal-ManualTrigger-DefeatedDespawned]
 				[Triggers:GVK-Universal-ManualTrigger-DespawnedCounted]
@@ -427,6 +429,51 @@
 			[MaxActions:1]
 			[ActionExecution:All]
 			[Actions:GVK-Universal-Action-DefeatedDespawned]
+			</Description>
+		</EntityComponent>
+		<!-- MES admin despawns are not losses (GVK-Settings#806): these two run before DefeatedDespawn in the group list and set
+		     GVK_DespawnedByRule, so DespawnedCounted skips the Influence loss and the "lost" chat. The Defense refund still runs.
+		     /MES.Debug.DeleteGrid on the remote's grid sends Despawn-Debug; /MES.Debug.RemoveAllNpcs, or DeleteGrid pointed at a
+		     subgrid, sends no source, which only an empty [DespawnTypeFromSpawner:] matches. -->
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Trigger-AdminDespawn</SubtypeId>
+			</Id>
+			<Description>
+			[RivalAI Trigger]
+			[Type:DespawnMES]
+			[DespawnTypeFromSpawner:Despawn-Debug]
+			[UseTrigger:true]
+			[MaxActions:1]
+			[ActionExecution:All]
+			[Actions:GVK-Universal-Action-AdminDespawn]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Trigger-AdminDespawnNoSource</SubtypeId>
+			</Id>
+			<Description>
+			[RivalAI Trigger]
+			[Type:DespawnMES]
+			[DespawnTypeFromSpawner:]
+			[UseTrigger:true]
+			[MaxActions:1]
+			[ActionExecution:All]
+			[Actions:GVK-Universal-Action-AdminDespawn]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Action-AdminDespawn</SubtypeId>
+			</Id>
+			<Description>
+			[RivalAI Action]
+			[//DebugMessage:Action-AdminDespawn]
+			[SetBooleansTrue:GVK_DespawnedByRule]
 			</Description>
 		</EntityComponent>
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
