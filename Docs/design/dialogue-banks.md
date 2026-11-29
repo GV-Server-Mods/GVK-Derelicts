@@ -5,7 +5,7 @@ covers:
   - Content/Data/DialogueBanks/*.xml
   - Docs/dialogue/scripts/*
   - tools/Test-Docs.ps1
-checked-against: MES d500922
+checked-against: MES d500922, GVK_Derelicts 5f1b249
 checked: 2026-11-28
 ---
 
