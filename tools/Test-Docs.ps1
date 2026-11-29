@@ -338,6 +338,21 @@ try {
         }
     }
 
+    # MES writes Editable and DestructibleBlocks from every manipulation profile it runs, in list order, and both default to true,
+    # so the last profile decides them. A lock (false) from an earlier profile is undone at spawn (GVK-Settings#819): list it last.
+    foreach ($sg in $spawnGroups) {
+        $sgName = if ($sg -match '<SubtypeId>([^<]+)</SubtypeId>') { $Matches[1].Trim() } else { '?' }
+        $manips = @([regex]::Matches($sg, '\[ManipulationProfiles:([^\]]+)\]') | ForEach-Object { $_.Groups[1].Value.Trim() })
+        if ($manips.Count -lt 2) { continue }
+        $last = [string]$profiles[$manips[-1]]
+        foreach ($flag in 'GridsAreEditable', 'GridsAreDestructable') {
+            $locks = @($manips | Where-Object { [string]$profiles[$_] -match "\[${flag}:false\]" })
+            if ($locks.Count -and $last -notmatch "\[${flag}:false\]") {
+                $warnings.Add("${sgName}: $($locks[0]) sets [${flag}:false] but $($manips[-1]) runs after it and resets it; list the lock profile last")
+            }
+        }
+    }
+
     # Planetary installations (drone-style Units included) must not spawn on Rock: roads, cliffs and rocky ground on the S11 planet.
     # InstallationTerrainValidation checks each spawn spot; UseTerrainTypeValidation reads the same lists around the player instead (README note 48).
     foreach ($name in $profiles.Keys | Sort-Object) {
