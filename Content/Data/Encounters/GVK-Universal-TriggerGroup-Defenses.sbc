@@ -144,8 +144,23 @@
 				[MinCooldownMs:10000]
 				[MaxCooldownMs:10001]
 				[ActionExecution:All]
+				[Conditions:GVK-Universal-Condition-DefensesHasTarget]
 				[Actions:GVK-Universal-Action-DefensesTrigger]
 				[ConditionCheckResetsTimer:true]
+			</Description>
+		</EntityComponent>
+		<!-- Base and Outpost waves spawn around the target (GVK-Universal-Waypoint-DefensesManualSpawn). With no target
+			(player in a safe zone, or at -1 to -500 where MES rates them Neutral) the spawn fails but the wave is still counted -->
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Condition-DefensesHasTarget</SubtypeId>
+			</Id>
+			<Description>
+				[RivalAI Condition]
+				[UseConditions:true]
+				[MatchAnyCondition:false]
+				[HasTarget:true]
 			</Description>
 		</EntityComponent>
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
