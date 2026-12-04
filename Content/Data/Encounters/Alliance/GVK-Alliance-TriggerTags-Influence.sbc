@@ -358,33 +358,67 @@
 			</Description>
 		</EntityComponent>
 		<!-- ResearchLab -->
+		<!-- One award per alliance: the lab spawns as UNKN, so {Faction} would credit UNKN_Influence. The lab's button sets
+		     AllianceInfluence to AllianceResearchLab-<alliance> and the upload fires the matching tag (GVK-Settings#792). -->
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
 			<Id>
 				<TypeId>Inventory</TypeId>
-				<SubtypeId>GVK-Alliance-TriggerTags-InfluenceAwarded-AllianceResearchLab</SubtypeId>
+				<SubtypeId>GVK-Alliance-TriggerTags-InfluenceAwarded-AllianceResearchLab-KHAANEPH</SubtypeId>
 			</Id>
 			<Description>
 				[RivalAI Trigger]
 				[UseTrigger:true]
-				[Tags:GVK-Alliance-TriggerTags-InfluenceAwarded-AllianceResearchLab]
+				[Tags:GVK-Alliance-TriggerTags-InfluenceAwarded-AllianceResearchLab-KHAANEPH]
 				[Type:Manual]
 				[StartsReady:true]
 				[ActionExecution:All]
-				[Actions:GVK-Alliance-Action-InfluenceAwarded-AllianceResearchLab]
+				[Actions:GVK-Alliance-Action-InfluenceAwarded-AllianceResearchLab-KHAANEPH]
 			</Description>
 		</EntityComponent>
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
 			<Id>
 				<TypeId>Inventory</TypeId>
-				<SubtypeId>GVK-Alliance-Action-InfluenceAwarded-AllianceResearchLab</SubtypeId>
+				<SubtypeId>GVK-Alliance-Action-InfluenceAwarded-AllianceResearchLab-KHAANEPH</SubtypeId>
 			</Id>
 			<Description>
 				[MES AI Action]
-				[//DebugMessage:InfluenceAwarded-AllianceResearchLab-{Faction}]
+				[//DebugMessage:InfluenceAwarded-AllianceResearchLab-KHAANEPH]
 				[SetCustomStrings:true]
-				[CustomStrings:IncreaseFactionName,{Faction}]
+				[CustomStrings:IncreaseFactionName,KHAANEPH]
 				[CustomStrings:IncreaseFactionAmount,3]
-				[IncreaseSandboxCounters:{Faction}_Influence]
+				[IncreaseSandboxCounters:KHAANEPH_Influence]
+				[IncreaseSandboxCountersAmount:3]
+				[UseChatBroadcast:true]
+				[ChatData:GVK-Alliance-Chat-InfluenceAdjustAwarded]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Alliance-TriggerTags-InfluenceAwarded-AllianceResearchLab-SOBAN</SubtypeId>
+			</Id>
+			<Description>
+				[RivalAI Trigger]
+				[UseTrigger:true]
+				[Tags:GVK-Alliance-TriggerTags-InfluenceAwarded-AllianceResearchLab-SOBAN]
+				[Type:Manual]
+				[StartsReady:true]
+				[ActionExecution:All]
+				[Actions:GVK-Alliance-Action-InfluenceAwarded-AllianceResearchLab-SOBAN]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Alliance-Action-InfluenceAwarded-AllianceResearchLab-SOBAN</SubtypeId>
+			</Id>
+			<Description>
+				[MES AI Action]
+				[//DebugMessage:InfluenceAwarded-AllianceResearchLab-SOBAN]
+				[SetCustomStrings:true]
+				[CustomStrings:IncreaseFactionName,SOBAN]
+				[CustomStrings:IncreaseFactionAmount,3]
+				[IncreaseSandboxCounters:SOBAN_Influence]
 				[IncreaseSandboxCountersAmount:3]
 				[UseChatBroadcast:true]
 				[ChatData:GVK-Alliance-Chat-InfluenceAdjustAwarded]

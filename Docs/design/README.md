@@ -11,14 +11,17 @@ The old README notes live here. Note numbers are kept because hub issues and too
 | Doc | Notes | Covered files | Checked | Against |
 | --- | --- | --- | --- | --- |
 | [Alliance territory ladder and influence](alliance-territory-ladder.md) | 28, 35, 36 | 2 | - | - |
-| [NPC dialogue banks](dialogue-banks.md) | 37 | 3 | 2026-11-11 | MES d500922 |
-| [Escorts and peer wings](escorts-and-peer-wings.md) | 40, 41 | 4 | - | - |
-| [Freighter dispatch and supply depots](freighter-dispatch.md) | 45 | 2 | 2026-11-08 | MES d500922 |
+| [NPC dialogue banks](dialogue-banks.md) | 37 | 3 | 2026-11-28 | MES d500922, GVK_Derelicts 68ad95c |
+| [Escorts and peer wings](escorts-and-peer-wings.md) | 40, 41 | 5 | - | - |
+| [Freighter dispatch and supply depots](freighter-dispatch.md) | 45 | 2 | 2026-11-17 | MES d500922 |
 | [Installation terrain rule](installation-terrain.md) | 48 | 2 | 2026-11-08 | MES d500922 |
-| [KOTH 5 km despawn](koth-despawn.md) | 42 | 1 | - | - |
+| [KOTH 5 km despawn](koth-despawn.md) | 42 | 2 | 2026-11-14 | MES d500922 |
+| [Defeated NPC core removal](npc-core-removal.md) | 49 | 2 | 2026-11-13 | MES d500922 |
 | [How NPC relations are read](npc-relations.md) | 47 | 1 | 2026-11-11 | MES 49b3380 |
 | [Parent leash](parent-leash.md) | 46 | 3 | - | MES d500922 |
-| [Preset alliance bases](preset-bases.md) | 30 | 3 | - | MES d500922 |
+| [COALITION prefab paint (S'jet palette)](prefab-paint.md) |  | 1 | 2026-11-28 | - |
+| [Prefab suspensions and tracks](prefab-tracks.md) |  | 1 | 2026-11-25 | - |
+| [Preset alliance bases](preset-bases.md) | 30 | 3 | 2026-11-25 | MES d500922 |
 | [Server build requirements (MES release)](server-build-requirements.md) | 43 | 3 | 2026-11-09 | MES a1895d9 |
-| [Wreck prefabs and vanilla encounters](wreck-prefabs.md) | 38, 39 | 3 | 2026-11-04 | MES 13bcb1d |
+| [Wreck prefabs and vanilla encounters](wreck-prefabs.md) | 38, 39 | 6 | 2026-11-28 | MES 13bcb1d |
 <!-- /GENERATED:design-docs -->

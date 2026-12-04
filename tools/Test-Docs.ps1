@@ -20,6 +20,13 @@
     puts back the Unit's own Secondary autopilot; that every dogfight High copy matches its original apart from
     LimitPitchTurning; and that every Break autopilot matches its Dogfight profile apart from the run distances and a bank
     cap no lower than Dogfight's.
+    Checks that no behavior with a KOTH or Zone 0 despawn sends a chat on its spawn pass, before that despawn can stop it.
+    Checks that no prefab or store prefab carries the Sections plugin's mod storage key (cd844fa4-...).
+    Checks that no prefab that gets GVK loot carries a Keen container type (tools/Strip-WreckContainerTypes.py --check),
+    and that every loot profile names a table from GVK-ContainerTypes.sbc.
+    Checks that no prefab carries a hidden GVK_Suspension block or a track on another tread than its own
+    (tools/Update-PrefabTracks.py --check).
+    Checks that every [COAL] prefab and COALITION-style store prefab uses the S'jet palette (tools/Update-PrefabPaint.py --check).
     Checks every tracked .md file for:
       1. Backticked profile names (GVK-*, Unit-*, RAI-*), prefab names (NWS [COAL] ...) and repo paths
          that no longer exist in Content/ or the repo.
@@ -101,6 +108,13 @@ try {
     $bankDir = 'Content\Data\DialogueBanks'
     $checkedBanks = New-Object 'System.Collections.Generic.HashSet[string]'
     $stripBank = { param($d) ($d -replace '(?m)^\s*\[(DialogueBanks|//CopyOf):[^\]]*\]\s*$', '' -replace '(\[TargetData:[^\]]+?)-(GAALSIEN|DERELICT)\]', '$1]' -replace '\s+', ' ').Trim() }
+    # Once a trigger uses up its MaxActions, MES still runs its else actions on the next pass (TriggerProfile.ActivateTrigger), so one with both must switch itself off in its own actions.
+    foreach ($name in $profiles.Keys) {
+        $td = [string]$profiles[$name]
+        if ($td -notmatch '\[UseElseActions:true\]' -or $td -notmatch '\[MaxActions:(\d+)\]') { continue }
+        $own = [regex]::Matches($td, '\[(Actions|ElseActions):([^\]]+)\]') | Where-Object { [string]$profiles[$_.Groups[2].Value.Trim()] -match ('\[DisableTriggerNames:' + [regex]::Escape($name) + '\]') }
+        if (-not @($own).Count) { $warnings.Add("${name}: has UseElseActions and MaxActions, so MES runs its else actions after the last use; disable it by name in its own actions") }
+    }
     foreach ($name in $profiles.Keys | Sort-Object) {
         $desc = $profiles[$name]
         if ($desc -notmatch '\[RivalAI Behavior\]') { continue }
@@ -146,6 +160,36 @@ try {
         }
         if ($forcesTarget -and $desc -notmatch '\[OverrideTargetData:GVK-Universal-Target-Override(-COALITION)?(-Ground)?\]') {
             $warnings.Add("${name}: can force a target but lacks [OverrideTargetData:GVK-Universal-Target-Override] (or -COALITION), so it would fire back at KOTH")
+        }
+        # A spawn chat waits for the KOTH and Zone 0 despawn checks (Docs/design/koth-despawn.md). MES checks every ready trigger before it runs
+        # any action, so a chat sent on the spawn pass (an init, an early timer, or a manual trigger either one fires) goes out with the despawn.
+        # Triggers with conditions are left out: they wait for something other than the spawn.
+        $despawnsOnSpawn = $false
+        $spawnChats = New-Object System.Collections.Generic.List[string]
+        foreach ($tn in $trigNames) {
+            $td = [string]$profiles[$tn]
+            if (-not $td -or $td -match '\[UseTrigger:false\]') { continue }
+            $acts = @([regex]::Matches($td, '\[Actions:([^\]]+)\]') | ForEach-Object { $_.Groups[1].Value.Trim() })
+            if ($td -match '\[StartsReady:true\]' -and @($acts | Where-Object { [string]$profiles[$_] -match '\[SetBooleansTrue:GVK_DespawnedByRule\]' }).Count) { $despawnsOnSpawn = $true }
+            $minCooldown = if ($td -match '\[MinCooldownMs:(\d+)\]') { [int]$Matches[1] } else { 0 }
+            $onSpawnPass = $td -match '\[Type:Session\]' -or ($td -match '\[Type:Timer\]' -and ($td -match '\[StartsReady:true\]' -or $minCooldown -le 5000))
+            if (-not $onSpawnPass -or $td -match '\[Conditions:') { continue }
+            $seen = New-Object 'System.Collections.Generic.HashSet[string]'
+            $queue = New-Object 'System.Collections.Generic.Queue[string]'
+            $acts | ForEach-Object { $queue.Enqueue($_) }
+            while ($queue.Count) {
+                $an = $queue.Dequeue()
+                if (-not $seen.Add($an)) { continue }
+                $ad = [string]$profiles[$an]
+                if ($ad -match '\[UseChatBroadcast:true\]') { $spawnChats.Add("$tn ($an)") }
+                if ($ad -notmatch '\[ManuallyActivateTrigger:true\]') { continue }
+                foreach ($mt in [regex]::Matches($ad, '\[ManuallyActivatedTriggerNames:([^\]]+)\]')) {
+                    [regex]::Matches([string]$profiles[$mt.Groups[1].Value.Trim()], '\[Actions:([^\]]+)\]') | ForEach-Object { $queue.Enqueue($_.Groups[1].Value.Trim()) }
+                }
+            }
+        }
+        if ($despawnsOnSpawn) {
+            foreach ($sc in $spawnChats) { $warnings.Add("${name}: $sc sends a chat on the spawn pass, before the KOTH/Zone 0 despawn can stop it; send it from a [UseTrigger:false] trigger the init switches on (Docs/design/koth-despawn.md)") }
         }
         # Every Unit on a Patrol<Name> group carries exactly one leash group; the leash is inert without a parent.
         if ($desc -match '\[TriggerGroups:GVK-Unit-All-TriggerGroup-Patrol\w+\]') {
@@ -288,10 +332,26 @@ try {
 
     # MES only runs a [Type:DespawnMES] trigger when [DespawnTypeFromSpawner:] matches why the grid was removed; an empty type matches only
     # /MES.Debug.RemoveAllNpcs, so the trigger silently never fires (GVK-Settings#698). Use Any, which also covers the behavior's own despawn.
+    # An explicit empty [DespawnTypeFromSpawner:] is allowed: it is how a trigger matches the no-source admin despawn on purpose (GVK-Settings#806).
     foreach ($name in $profiles.Keys | Sort-Object) {
         $desc = $profiles[$name]
-        if ($desc -match '\[Type:DespawnMES\]' -and $desc -notmatch '\[DespawnTypeFromSpawner:[^\]]+\]') {
+        if ($desc -match '\[Type:DespawnMES\]' -and $desc -notmatch '\[DespawnTypeFromSpawner:[^\]]*\]') {
             $warnings.Add("${name}: [Type:DespawnMES] without [DespawnTypeFromSpawner:] never fires; add [DespawnTypeFromSpawner:Any]")
+        }
+    }
+
+    # MES writes Editable and DestructibleBlocks from every manipulation profile it runs, in list order, and both default to true,
+    # so the last profile decides them. A lock (false) from an earlier profile is undone at spawn (GVK-Settings#819): list it last.
+    foreach ($sg in $spawnGroups) {
+        $sgName = if ($sg -match '<SubtypeId>([^<]+)</SubtypeId>') { $Matches[1].Trim() } else { '?' }
+        $manips = @([regex]::Matches($sg, '\[ManipulationProfiles:([^\]]+)\]') | ForEach-Object { $_.Groups[1].Value.Trim() })
+        if ($manips.Count -lt 2) { continue }
+        $last = [string]$profiles[$manips[-1]]
+        foreach ($flag in 'GridsAreEditable', 'GridsAreDestructable') {
+            $locks = @($manips | Where-Object { [string]$profiles[$_] -match "\[${flag}:false\]" })
+            if ($locks.Count -and $last -notmatch "\[${flag}:false\]") {
+                $warnings.Add("${sgName}: $($locks[0]) sets [${flag}:false] but $($manips[-1]) runs after it and resets it; list the lock profile last")
+            }
         }
     }
 
@@ -329,6 +389,69 @@ try {
         if ($n -match 'Alliance|^NAS |^Outpost$' -or @($vanillaNames | Where-Object { $n -match "^$_$" }).Count) { continue }
         foreach ($p in $avoidNames.Keys) {
             if ($n -match $p) { $warnings.Add("name '$n' uses a word GLOSSARY.md avoids; use $($avoidNames[$p])") }
+        }
+    }
+
+    # The Sections client plugin (Pulsar) tags blocks with its own mod storage key while the owner builds. No mod registers it,
+    # so a game without the plugin logs a mod storage error for every tagged prefab (GVK-Settings#492). Strip it on import.
+    $sectionsKey = 'cd844fa4-4ac0-4d9c-8a01-73416b225772'
+    $tagged = Get-ChildItem 'Content\Data\Prefabs', 'Content\Data\StorePrefabs' -Filter *.sbc |
+        Select-String -SimpleMatch -Pattern $sectionsKey -List
+    foreach ($hit in $tagged) {
+        $warnings.Add("$($hit.Filename): mod storage key $sectionsKey from the Sections plugin; strip the key and the storage sections it leaves empty")
+    }
+
+    # NPC crates that get GVK loot roll Kharak loot only, so a re-exported prefab must not bring back Keen's tables
+    # (GVK-Settings#815). A crash of the check is a warning too, never a silent pass.
+    if (Get-Command python -ErrorAction SilentlyContinue) {
+        $loot = @(& python (Join-Path $root 'tools\Strip-WreckContainerTypes.py') --check 2>&1 | ForEach-Object { "$_" })
+        if ($LASTEXITCODE -ne 0) {
+            $hits = @($loot | Where-Object { $_ -match '^(.+\.sbc): (\d+)' })
+            foreach ($h in $hits) {
+                if ($h -match '^(.+\.sbc): (\d+)') {
+                    $warnings.Add("$($Matches[1]): $($Matches[2]) Keen container type(s) on a prefab that gets GVK loot; run tools/Strip-WreckContainerTypes.py")
+                }
+            }
+            if ($hits.Count -eq 0) {
+                $warnings.Add("tools/Strip-WreckContainerTypes.py --check failed (exit $LASTEXITCODE): $($loot | Select-Object -Last 1)")
+            }
+        }
+    }
+
+    # Prefabs use only suspensions players can build, and each prefab's tread (Docs/design/prefab-tracks.md). A
+    # re-exported prefab with a hidden GVK_Suspension block or another track design shows up here.
+    if (Get-Command python -ErrorAction SilentlyContinue) {
+        $tracks = @(& python (Join-Path $root 'tools\Update-PrefabTracks.py') --check 2>&1 | ForEach-Object { "$_" })
+        if ($LASTEXITCODE -ne 0) {
+            $hits = @($tracks | Where-Object { $_ -match '^(Prefabs|StorePrefabs)/.+\.sbc$' })
+            foreach ($h in $hits) {
+                $warnings.Add("${h}: hidden suspension blocks or a track on the wrong tread; run tools/Update-PrefabTracks.py")
+            }
+            if ($hits.Count -eq 0) {
+                $warnings.Add("tools/Update-PrefabTracks.py --check failed (exit $LASTEXITCODE): $($tracks | Select-Object -Last 1)")
+            }
+        }
+
+        # COALITION-style grids keep the S'jet palette (GVK-Settings#823), so a re-export can't bring an old shade back.
+        $paint = @(& python (Join-Path $root 'tools\Update-PrefabPaint.py') --check 2>&1 | ForEach-Object { "$_" })
+        if ($LASTEXITCODE -ne 0) {
+            $hits = @($paint | Where-Object { $_ -match '^(Content/Data/(Store)?Prefabs/.+\.sbc): (\d+) block' })
+            foreach ($h in $hits) {
+                if ($h -match '^(.+\.sbc): (\d+) block') { $warnings.Add("$($Matches[1]): $($Matches[2]) block(s) off the S'jet palette; run tools/Update-PrefabPaint.py") }
+            }
+            if ($hits.Count -eq 0) {
+                $warnings.Add("tools/Update-PrefabPaint.py --check failed (exit $LASTEXITCODE): $($paint | Select-Object -Last 1)")
+            }
+        }
+    }
+
+    # Loot profiles name only GVK tables, so a Keen update can't change NPC loot; copy a Keen table rather than name it.
+    $gvkTables = @([regex]::Matches((Get-Content -Raw 'Content\Data\GVK-ContainerTypes.sbc'), '<TypeId>ContainerTypeDefinition</TypeId>\s*<SubtypeId>([^<]+)</SubtypeId>') | ForEach-Object { $_.Groups[1].Value })
+    foreach ($hit in Get-ChildItem 'Content\Data\Encounters' -Recurse -Filter *.sbc | Select-String -Pattern '\[ContainerTypes:([^\]]+)\]' -AllMatches) {
+        foreach ($t in $hit.Matches.ForEach({ $_.Groups[1].Value -split ',' })) {
+            if ($t.Trim() -and $gvkTables -notcontains $t.Trim()) {
+                $warnings.Add("$($hit.Filename):$($hit.LineNumber): loot table $($t.Trim()) is not in GVK-ContainerTypes.sbc; copy it there under a GVK name")
+            }
         }
     }
 

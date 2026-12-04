@@ -1,6 +1,6 @@
 # GVK Derelicts
 
-The NPC encounter content (spawned grids, their factions and the world they spawn into) for the GV: Deserts of Kharak server. Modular Encounters Systems (MES) engine terms are not defined here. A GVK term reuses an MES name only where the GVK concept matches that MES mechanic's name and intent.
+The NPC encounter content (spawned grids, their factions and the world they spawn into) for the GV: Deserts of Kharak server. Modular Encounters Systems (MES) engine terms are not defined here. A GVK term reuses an MES name only where the GVK concept matches that MES mechanic's name and intent. Server-wide words (cores, shields, items, production blocks) and their in-game names are in the [GVK Player Wiki glossary](https://gv-server-mods.github.io/GVK-Settings/glossary/).
 
 **Encounter**:
 An NPC grid, or a group of NPC grids, that this mod spawns into the world. Wrecks, Units, Convoys, Statics, Trade Stations and Caches are all encounters.
@@ -169,7 +169,7 @@ A Coalition grid that a Convoy Contract protects. Most routes have one; the Doub
 _Avoid_: escort, cargo ship
 
 **Trader**:
-A lone Coalition grid that travels a Route and stops at stations to trade. It is not a Convoy.
+A lone Coalition grid that travels a Route and stops at stations to trade. It is not a Convoy. Only one Trader runs at a time, on Route A or Route B.
 
 **Freighter**:
 An alliance supply ship that carries shipments from its faction's Carrier to a Supply Depot.
