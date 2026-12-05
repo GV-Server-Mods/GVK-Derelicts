@@ -1,6 +1,7 @@
 ---
 title: Escorts and peer wings
 notes: [40, 41]
+checked: 2026-12-05
 covers:
   - Content/Data/Encounters/Unit/Unit-All-Conditions-PeerEscort.sbc
   - Content/Data/Encounters/Unit/Unit-All-TriggerGroup-PeerEscort-*.sbc
