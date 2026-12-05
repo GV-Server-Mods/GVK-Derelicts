@@ -106,10 +106,20 @@ Each kind of fact has exactly one home. Don't copy it anywhere else.
 
 ### Required skills
 
-Load each skill below with the Skill tool before you read or edit the files it covers. This holds for every task, follow-ups included.
+Load skills with the Skill tool before you read or edit what they cover, in every task, follow-ups included.
 
-- `se-dev-mes`: every SBC here: MES and RivalAI spawn groups, behaviors, triggers and profiles.
-- `se-dev-kharak`: every file here: GVK server context, zones, factions, naming and the owner's workflow.
+Baseline, loaded first for any task here (skip it for typos, README, CI or git housekeeping):
+- `se-dev-mes`: the MES and RivalAI SBC (spawn groups, behaviors, autopilots, triggers, events).
+- `se-dev-kharak`: GVK server context, zones, factions, naming and the owner's workflow.
+
+Triggers, loaded only when your task hits them:
+- When a task touches NPC faction reputation (the reputation trigger tags, MES `ChangeReputation`, faction lifecycle), load `se-dev-reputation`.
+- When a task sets NPC block limits, or an NPC grid loses or keeps blocks it shouldn't, load `se-dev-blockrestrictions`.
+- When you read or edit the mod C# (`ModScripts/`), load `se-dev-mod`. Add `se-mod-performance` only for code that runs every tick or on many blocks (update loops, damage handlers, grid scans).
+- When you need an engine signature or behavior the skills don't cover, load `se-dev-game-code` to look it up.
+- When you read or edit the Python tools (`tools/`, `Docs/dialogue/scripts/`), load `python-guidelines`.
+- When you write player-facing text (NPC dialogue and chat lines, release notes), load `elements-of-style`.
+- When you edit AGENTS.md or CLAUDE.md, load `writing-for-agents`.
 
 ### Issue tracker
 
