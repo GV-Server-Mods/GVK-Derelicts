@@ -8,7 +8,7 @@ Specific rules, architecture, and conventions for the **GVK_Derelicts** encounte
 
 All general Modular Encounters Systems (MES) and RivalAI modding rules, tag dictionaries, engine bug workarounds, XML deserializer safeguards, and token matrices are managed by the **`se-dev-mes`** skill.
 
-- Consult the **`se-dev-mes`** skill for tag syntax, master-gate verification, and engine constraints.
+- Load the **`se-dev-mes`** skill with the Skill tool before you read or edit any SBC here, in every task, follow-ups included. It holds the tag syntax, master-gate verification, and engine constraints.
 - Run the diagnostic scripts in `se-dev-mes/scripts/` before committing changes:
   - `audit_sbc.ps1` (XML deserializer checks)
   - `audit_mes_tags.ps1` (MES semantic linter)
@@ -103,6 +103,13 @@ Each kind of fact has exactly one home. Don't copy it anywhere else.
 ---
 
 ## Agent skills
+
+### Required skills
+
+Load each skill below with the Skill tool before you read or edit the files it covers. This holds for every task, follow-ups included.
+
+- `se-dev-mes`: every SBC here: MES and RivalAI spawn groups, behaviors, triggers and profiles.
+- `se-dev-kharak`: every file here: GVK server context, zones, factions, naming and the owner's workflow.
 
 ### Issue tracker
 
