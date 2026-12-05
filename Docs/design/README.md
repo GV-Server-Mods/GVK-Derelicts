@@ -10,6 +10,7 @@ The old README notes live here. Note numbers are kept because hub issues and too
 
 | Doc | Notes | Covered files | Checked | Against |
 | --- | --- | --- | --- | --- |
+| [Aerial escort refuelling and station hydrogen](aerial-escort-refuel.md) |  | 3 | - | - |
 | [Alliance territory ladder and influence](alliance-territory-ladder.md) | 28, 35, 36 | 2 | - | - |
 | [NPC dialogue banks](dialogue-banks.md) | 37 | 3 | 2026-11-28 | MES d500922, GVK_Derelicts 68ad95c |
 | [Escorts and peer wings](escorts-and-peer-wings.md) | 40, 41 | 5 | 2026-12-05 | - |
