@@ -22,6 +22,8 @@
 			[AutopilotData:GVK-Unit-All-Autopilot-HoverCruiserHorsefly-Passive]
 			[SecondaryAutopilotData:GVK-Unit-All-Autopilot-HoverCruiserHorsefly-Aggressive]
 			[TertiaryAutopilotData:GVK-Unit-All-Autopilot-HoverCruiserHorsefly-Stop]
+			[//Hub #731 stopgap: terrain is reported 50 m or more away and grids at their real distance, so 2 s stops dune re-rolls below 25 m/s but keeps grid ones. Cliffs are lost too until MES has a terrain slope tag.]
+			[CollisionTimeTrigger:2]
 			[Triggers:GVK-Unit-All-Trigger-Init-HoverCruiserHorsefly-SOBAN]
 			[Triggers:GVK-Unit-All-Trigger-SpawnAirSupport]
 			[TriggerGroups:GVK-Universal-TriggerGroup-CombatDefaults]
