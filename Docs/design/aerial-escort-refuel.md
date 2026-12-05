@@ -8,7 +8,7 @@ covers:
 
 # Aerial escort refuelling and station hydrogen
 
-Two ways a player gets hydrogen from an NPC: a tether around the Coalition Route E airship, and Hydrogen on the trade stations' shelves. Written 2026-12-05 from the 2026-09-17 design session, with the figures checked against the script.
+Two ways a player gets hydrogen from an NPC: a tether around the Coalition Route E airship, and Hydrogen on the trade stations' shelves. Written 2026-12-05 from the 2026-09-17 design session, with the figures checked against the script. Rechecked 2026-12-05 against the store profiles after the Trueno offer was added (it does not touch the Hydrogen offers).
 
 ## 1. The tether (`AerialEscortRefuelSession`)
 
