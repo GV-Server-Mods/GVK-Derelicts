@@ -1,0 +1,266 @@
+# D1 (hub #649, #837): every Small and Medium wreck prefab spawns as a station in open air, with its blocks and its beacon.
+# MES does not run here: the group's beacon text, behavior, spawn condition and manipulation, the placement, the owner and the loot stay in game.
+# The Remote Control a wreck gets from MES (RivalAIRemoteControlLarge) is an MES block definition, so the engine drops it: the XML check for it is the unit test WreckSpawnGroupTests.
+expect world def.errors!~MOD_CRITICAL_ERROR def.errors!~MOD_ERROR:GVK
+
+# Small wrecks (23)
+spawn w "NWS D2 Hauler" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Mining Carriage" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Puller" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Private Sail" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Automated GunShip" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Mining Carriage 2" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Vulture" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Military Escort" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Solar Barge" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Twinsail Merchant" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Supply Post" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Prospecting Station" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Field Research Station" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Vanguard Station" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Pirate Relay Post" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Salvage Yard" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Rusted Rover" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Rusted Shuttle" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Rusted Explorer" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Hauler Wreck" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Trade Runner Wreck" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Logistics Post" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWS Abandoned Farmstead" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+
+# Medium wrecks (20)
+spawn w "NWM Mobile Utility Platform" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWM Mobile Shipyard" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWM Armed Mining Tender" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWM Military Missile Frigate" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWM Military Enforcer" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWM Salvage Carrier 2" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWM Red Cruiser" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWM Bulk Freighter" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWM Ambassador Explorer" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWM LCC Freighter" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWM Storage Depot" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWM Manufacturing Facility" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWM Processing Plant" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWM Ore Processing Facility" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWM Shipping Platform" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWM Regional Headquarters" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWM Military Barracks" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWM Military Watchtower" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWM Pirate Stronghold" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
+spawn w "NWM Rusted Colony Ship" at=space station
+until w exists=true within=10
+expect w blocks>100 static=true
+expect w/Beacon exists=true
+remove w
+expect w exists=false within=5
