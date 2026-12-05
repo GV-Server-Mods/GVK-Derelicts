@@ -1,0 +1,39 @@
+# D10 (hub #837): what each Freighter cache holds. A Cargo Cache holds 1,000,000 SC, 4 Smuggled Goods and 20 uranium; an Ammo Cache holds what its prefab lists.
+# GVK_Settings (Smuggled Goods) and GVK_Weapons (the ammo magazines) are loaded beside the mod, so every item in the prefab has a definition and fits its container.
+# The drop when the Remote Control dies, the owner (GVK-Freighter-SOBAN-Spawner-CargoCache) and the 57 km rule need MES and stay in game.
+expect world def.errors!~MOD_CRITICAL_ERROR def.errors!~MOD_ERROR:GVK
+
+# NLO Cargo Cache
+spawn c "NLO Cargo Cache" at=space station
+until c exists=true within=10
+expect c/SmallBlockMediumContainer_Shared count=1
+expect "c/Medium Cargo Container" inv:0.Component/GVK_SalvageGoods_SmuggledGoods=4
+expect "c/Medium Cargo Container" inv:0.PhysicalObject/SpaceCredit=1000000
+expect "c/Medium Cargo Container" inv:0.Ingot/Uranium=20
+remove c
+
+# NLO Ammo Cache
+spawn a "NLO Ammo Cache" at=space station
+until a exists=true within=10
+expect a/LargeBlockSmallContainer_Shared count=14
+expect "a/Shared Small Cargo Container 14" inv:0.AmmoMagazine/NATO_25x184mm=520
+expect "a/Shared Small Cargo Container 07" inv:0.AmmoMagazine/Missiles_Missile=142
+expect "a/Shared Small Cargo Container 05" inv:0.AmmoMagazine/AutocannonClip=312
+expect "a/Shared Small Cargo Container 06" inv:0.AmmoMagazine/Ballistics_HeavyCannon=19
+expect "a/Shared Small Cargo Container 08" inv:0.AmmoMagazine/LargeCalibreAmmo=260
+expect "a/Shared Small Cargo Container 09" inv:0.AmmoMagazine/MediumCalibreAmmo=312
+expect "a/Shared Small Cargo Container 7" inv:0.AmmoMagazine/FlareClip=200
+expect "a/Shared Small Cargo Container 7" inv:0.PhysicalGunObject/AngleGrinder4Item=2
+expect "a/Shared Small Cargo Container 7" inv:0.PhysicalGunObject/HandDrill4Item=2
+expect "a/Shared Small Cargo Container 7" inv:0.PhysicalGunObject/Welder4Item=2
+expect "a/Shared Small Cargo Container 7" inv:0.Ingot/Uranium=10
+expect "a/Shared Small Cargo Container 7" inv:0.Component/SteelPlate=4500
+expect "a/Shared Small Cargo Container 8" inv:0.AmmoMagazine/Missile200mm=142
+expect "a/Shared Small Cargo Container 9" inv:0.AmmoMagazine/Missiles_HeavyMissile=41
+expect "a/Shared Small Cargo Container 10" inv:0.AmmoMagazine/Missiles_HeavyMissile=41
+expect "a/Shared Small Cargo Container 04" inv:0.AmmoMagazine/Ballistics_HeavyCannon=19
+expect "a/Shared Small Cargo Container 03" inv:0.AmmoMagazine/Ballistics_HeavyCannon=19
+expect "a/Shared Small Cargo Container 02" inv:0.AmmoMagazine/NATO_25x184mm=520
+expect "a/Shared Small Cargo Container 01" inv:0.AmmoMagazine/AutocannonClip=312
+remove a
+
