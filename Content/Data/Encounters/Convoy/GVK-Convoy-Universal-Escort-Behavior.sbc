@@ -93,6 +93,8 @@
 				[AutopilotData:GVK-Convoy-Escort-PrimaryAutopilot]
 				[SecondaryAutopilotData:GVK-Unit-Encounter-Autopilot-Salvager-GAALSIEN-Secondary]
 				[TertiaryAutopilotData:GVK-Unit-Encounter-Autopilot-Salvager-GAALSIEN]
+				[//Hub #731 stopgap: terrain is reported 50 m or more away and grids at their real distance, so 2 s stops dune re-rolls below 25 m/s but keeps grid ones. Cliffs are lost too until MES has a terrain slope tag.]
+				[CollisionTimeTrigger:2]
 				[Triggers:GVK-Universal-Trigger-TargetAttacker]
 				[Triggers:GVK-Universal-Trigger-WeaponsToMaxRange]
 				[Triggers:GVK-Convoy-Escort-Trigger-RequestEscortSlot]
