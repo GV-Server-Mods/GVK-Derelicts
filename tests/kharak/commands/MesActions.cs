@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using Sandbox.ModAPI;
 using VRage.Game.Components;
 using VRage.Game.ModAPI;
@@ -72,6 +73,52 @@ namespace GVKDerelicts.Tests
 			return "character " + target.DisplayName;
 		}
 
+		// MES lives in its own mod assembly, so its objects are reached by name. Setk runs this test code outside the game's
+		// sandbox, where reflection is allowed; the published mod never contains it.
+		static readonly BindingFlags Open = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
+
+		static object Member(object owner, string name)
+		{
+			var type = owner.GetType();
+			var property = type.GetProperty(name, Open);
+			if (property != null)
+				return property.GetValue(owner, null);
+			var field = type.GetField(name, Open);
+			if (field == null)
+				throw new Exception("MES has no " + name + " on " + type.FullName + " (MES changed? see MesActions.CurrentTarget)");
+			return field.GetValue(owner);
+		}
+
+		string CurrentTarget(IMyCubeGrid grid)
+		{
+			Type manager = null;
+			foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
+			{
+				manager = assembly.GetType("ModularEncountersSystems.Behavior.BehaviorManager", false);
+				if (manager != null)
+					break;
+			}
+			if (manager == null)
+				throw new Exception("MES's BehaviorManager is not loaded");
+			var behaviors = manager.GetField("Behaviors", Open).GetValue(null) as System.Collections.IEnumerable;
+			if (behaviors == null)
+				throw new Exception("MES's BehaviorManager has no behaviors list");
+			// "none" while the grid has no behavior yet, so an until can wait for it (as npc.mode reads unsaved)
+			foreach (object behavior in behaviors)
+			{
+				var remote = Member(behavior, "RemoteControl") as IMyRemoteControl;
+				if (remote == null || remote.CubeGrid == null || remote.CubeGrid.EntityId != grid.EntityId)
+					continue;
+				var target = Member(Member(Member(behavior, "AutoPilot"), "Targeting"), "Target");
+				if (target == null)
+					continue;
+				var entity = target.GetType().GetMethod("GetEntity", Open).Invoke(target, null) as IMyEntity;
+				if (entity != null)
+					return NameOf(entity);
+			}
+			return "none";
+		}
+
 		List<Ran> RunBy(IMyCubeGrid grid)
 		{
 			var list = new List<Ran>();
@@ -107,30 +154,21 @@ namespace GVKDerelicts.Tests
 				return list.Count == 0 ? "none" : string.Join(", ", list);
 			});
 
-			// What /MES.IGGB shows as the target. MES keeps no readable copy: StoredSettings.CurrentTargetEntityId on the Remote
-			// Control is only written when the target is cleared (TargetingSystem.Target's setter; AcquireNewTarget sets the
-			// fields directly). The watcher hands over AutoPilot.Targeting.Target with every action, so this is the target the
-			// behavior had at its latest action, before that action ran (a SwitchToReceivedTarget action shows the old one).
-			Adds<IMyCubeGrid>("npc.target", "the grid or character (character <name>) the grid's MES behavior targeted at its latest action, or none", grid =>
-			{
-				var list = RunBy(grid);
-				if (list.Count == 0)
-					throw new Exception(grid.CustomName + " has run no MES action yet");
-				return list[list.Count - 1].Target;
-			});
-			Adds<IMyCubeGrid>("npc.target.age", "seconds since the grid's latest MES action, which npc.target comes from", grid =>
-			{
-				var list = RunBy(grid);
-				if (list.Count == 0)
-					throw new Exception(grid.CustomName + " has run no MES action yet");
-				return MyAPIGateway.Session.ElapsedPlayTime.TotalSeconds - list[list.Count - 1].Time;
-			});
-			Adds<IMyCubeGrid>("npc.targets", "every target the grid's MES behavior had at its actions, in the order first seen", grid =>
+			// What /MES.IGGB shows as the target: the behavior's live target. MES's API has no getter for it, and the copy in
+			// StoredSettings.CurrentTargetEntityId is only written when the target is cleared (TargetingSystem.Target's setter;
+			// AcquireNewTarget sets NormalTarget directly). So CurrentTarget reads it from MES's own objects, as /MES.IGGB does:
+			// BehaviorManager.GetBehavior(remote).AutoPilot.Targeting.Target.GetEntity(). It is "none" until the behavior has a target.
+			Adds<IMyCubeGrid>("npc.target", "the grid or character (character <name>) the grid's MES behavior targets now, or none", grid => CurrentTarget(grid));
+			// The targets the watcher saw at the grid's actions (the target before each action ran), then the current one.
+			Adds<IMyCubeGrid>("npc.targets", "every target the grid's MES behavior had at its actions, in the order first seen, then its current target", grid =>
 			{
 				var list = new List<string>();
 				foreach (var entry in RunBy(grid))
-					if (!list.Contains(entry.Target))
+					if (entry.Target != "none" && !list.Contains(entry.Target))
 						list.Add(entry.Target);
+				string current = CurrentTarget(grid);
+				if (current != "none" && !list.Contains(current))
+					list.Add(current);
 				return list.Count == 0 ? "none" : string.Join(", ", list);
 			});
 
