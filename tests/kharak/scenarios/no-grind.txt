@@ -1,0 +1,82 @@
+# D12 (hub #819): grinders take nothing off the Supply Depots, the Research Lab and the Recovery mission's Salvagers, and
+# the Supply Depots take no gun damage. A grid MES spawns with [GridsAreEditable:false] is not editable, and hand and ship
+# grinders skip a grid that is not editable (MyAngleGrinder.cs:297, MyShipGrinder.cs:252). setk's construct grind calls the
+# block directly and skips that check, so the scenario reads the flag (editable, tests/kharak/commands). Gun damage goes
+# through MySlimBlock.DoDamage, which skips a grid whose DestructibleBlocks is off (MySlimBlock.cs:1945): damage type=Bullet
+# takes the same path. Before #819 the profile listed after the lock set both flags back to true.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+
+# Damage reaches an ordinary grid in this world (the source save's global safe zone settings allow Damage)
+build c LargeBlockArmorBlock at=here+0,30,0 station noplate
+expect c/LargeBlockArmorBlock integrity=100
+damage c/LargeBlockArmorBlock 100 type=Bullet
+expect c/LargeBlockArmorBlock integrity<100 within=2
+remove c
+
+# Supply Depots 1 to 4: static encounters at their own coordinates (GVK-Alliance-All-SpawnGroup.sbc)
+move player 7549,20775,22305
+move player here+0,0,-1000
+move player ground
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-SupplyDepot1-SpawnGroup
+chat /MES.SSE.GVK-Alliance-SupplyDepot1-SpawnGroup
+until "NST [UNKN] Supply Depot" exists=true within=60
+expect "NST [UNKN] Supply Depot" editable=false destructible=false
+expect "NST [UNKN] Supply Depot/Beacon" integrity=100
+damage "NST [UNKN] Supply Depot/Beacon" 5000 type=Bullet
+wait 2
+expect "NST [UNKN] Supply Depot/Beacon" integrity=100
+remove "NST [UNKN] Supply Depot"
+expect "NST [UNKN] Supply Depot" exists=false within=10
+
+move player 14580,26311,10004
+move player here+0,0,-1000
+move player ground
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-SupplyDepot2-SpawnGroup
+chat /MES.SSE.GVK-Alliance-SupplyDepot2-SpawnGroup
+until "NST [UNKN] Supply Depot" exists=true within=60
+expect "NST [UNKN] Supply Depot" editable=false destructible=false
+remove "NST [UNKN] Supply Depot"
+expect "NST [UNKN] Supply Depot" exists=false within=10
+
+move player 38621,30413,3620
+move player here+0,0,-1000
+move player ground
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-SupplyDepot3-SpawnGroup
+chat /MES.SSE.GVK-Alliance-SupplyDepot3-SpawnGroup
+until "NST [UNKN] Supply Depot" exists=true within=60
+expect "NST [UNKN] Supply Depot" editable=false destructible=false
+remove "NST [UNKN] Supply Depot"
+expect "NST [UNKN] Supply Depot" exists=false within=10
+
+move player 6699,19868,39800
+move player here+0,0,-1000
+move player ground
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-SupplyDepot4-SpawnGroup
+chat /MES.SSE.GVK-Alliance-SupplyDepot4-SpawnGroup
+until "NST [UNKN] Supply Depot" exists=true within=60
+expect "NST [UNKN] Supply Depot" editable=false destructible=false
+remove "NST [UNKN] Supply Depot"
+expect "NST [UNKN] Supply Depot" exists=false within=10
+
+# Research Lab, from Zone 1 (one of two prefabs at random)
+move player 52599,19783,13894
+move player ground
+chat /MES.SPI.GVK-Alliance-ResearchLab-SpawnGroup
+until "NWS [UNKN] Research Lab" exists=true within=60
+expect "NWS [UNKN] Research Lab" editable=false
+
+# Recovery mission, from Zone 2: within 500 m of the Support Cruiser it sends three Salvagers 1.5-3.5 km out
+move player 37331,19627,5850
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-RecoveryMission
+until "NMI [COAL] Support Cruiser" exists=true within=60
+move player "NMI [COAL] Support Cruiser"+0,30,0
+until world chat~"downed salvagers" within=60
+wait 5
+number NMI [COAL] Salvager
+expect "NMI [COAL] Salvager 1" editable=false
+expect "NMI [COAL] Salvager 2" editable=false
+expect "NMI [COAL] Salvager 3" editable=false

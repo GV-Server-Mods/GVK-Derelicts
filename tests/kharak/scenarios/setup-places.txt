@@ -1,0 +1,211 @@
+# The places the Kharak scenarios use, and a check that each is on the ground in its zone.
+# Scenarios cannot include one another, so each repeats the coordinates it needs from here.
+# The MES zones (GVK-Universal-Zone.sbc) are spheres: Zone 0 is 20 km round Crossroads Tower (62495, 28019, 37195);
+# Zones 1, 2 and 3 are 57,043 m, 49,300 m and 34,000 m round a point on the far side of Kharak (3569, 36772, 26952).
+# Each zone has a ring of six points, 6 km apart at the same distance from that point:
+#   Zone 0: 59785,22534,23633, 15 km from Crossroads Tower
+#   Zone 1 ring: 53.5 km from the zone centre, 27 km from Crossroads Tower
+#   Zone 2 ring: 43.3 km from the zone centre, 41 km from Crossroads Tower
+#   Zone 3 ring: 22.9 km from the zone centre, 55.6 km from Crossroads Tower
+# Each point is checked from Zone 0: MES announces each zone the player enters, and none further in.
+# Flat ground and a dune field for the NPC behaviour tests are hub #842 work.
+# The scenario before may leave the player anywhere, Zone 0 included: start outside it.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+move player 55188,37170,12867
+move player ground
+wait 30
+
+# Zone 1, point 1
+move player 59785,22534,23633
+move player ground
+until world notes~"Entering Zone 0" within=60
+until world notes!~Zone within=60
+move player 55188,37170,12867
+move player ground
+expect player altitude<5
+until world notes~"Entering Zone 1" within=60
+expect world notes!~"Entering Zone 2"
+
+# Zone 1, point 2
+move player 59785,22534,23633
+move player ground
+until world notes~"Entering Zone 0" within=60
+until world notes!~Zone within=60
+move player 54596,31310,11804
+move player ground
+expect player altitude<5
+until world notes~"Entering Zone 1" within=60
+expect world notes!~"Entering Zone 2"
+
+# Zone 1, point 3
+move player 59785,22534,23633
+move player ground
+until world notes~"Entering Zone 0" within=60
+until world notes!~Zone within=60
+move player 53716,25400,12153
+move player ground
+expect player altitude<5
+until world notes~"Entering Zone 1" within=60
+expect world notes!~"Entering Zone 2"
+
+# Zone 1, point 4
+move player 59785,22534,23633
+move player ground
+until world notes~"Entering Zone 0" within=60
+until world notes!~Zone within=60
+move player 52599,19783,13894
+move player ground
+expect player altitude<5
+until world notes~"Entering Zone 1" within=60
+expect world notes!~"Entering Zone 2"
+
+# Zone 1, point 5
+move player 59785,22534,23633
+move player ground
+until world notes~"Entering Zone 0" within=60
+until world notes!~Zone within=60
+move player 51310,14786,16926
+move player ground
+expect player altitude<5
+until world notes~"Entering Zone 1" within=60
+expect world notes!~"Entering Zone 2"
+
+# Zone 1, point 6
+move player 59785,22534,23633
+move player ground
+until world notes~"Entering Zone 0" within=60
+until world notes!~Zone within=60
+move player 49923,10699,21073
+move player ground
+expect player altitude<5
+until world notes~"Entering Zone 1" within=60
+expect world notes!~"Entering Zone 2"
+
+# Zone 2, point 1
+move player 59785,22534,23633
+move player ground
+until world notes~"Entering Zone 0" within=60
+until world notes!~Zone within=60
+move player 40145,37004,3687
+move player ground
+expect player altitude<5
+until world notes~"Entering Zone 2" within=60
+expect world notes!~"Entering Zone 3"
+
+# Zone 2, point 2
+move player 59785,22534,23633
+move player ground
+until world notes~"Entering Zone 0" within=60
+until world notes!~Zone within=60
+move player 39418,31074,3255
+move player ground
+expect player altitude<5
+until world notes~"Entering Zone 2" within=60
+expect world notes!~"Entering Zone 3"
+
+# Zone 2, point 3
+move player 59785,22534,23633
+move player ground
+until world notes~"Entering Zone 0" within=60
+until world notes!~Zone within=60
+move player 38467,25205,3986
+move player ground
+expect player altitude<5
+until world notes~"Entering Zone 2" within=60
+expect world notes!~"Entering Zone 3"
+
+# Zone 2, point 4
+move player 59785,22534,23633
+move player ground
+until world notes~"Entering Zone 0" within=60
+until world notes!~Zone within=60
+move player 37331,19627,5850
+move player ground
+expect player altitude<5
+until world notes~"Entering Zone 2" within=60
+expect world notes!~"Entering Zone 3"
+
+# Zone 2, point 5
+move player 59785,22534,23633
+move player ground
+until world notes~"Entering Zone 0" within=60
+until world notes!~Zone within=60
+move player 36053,14558,8775
+move player ground
+expect player altitude<5
+until world notes~"Entering Zone 2" within=60
+expect world notes!~"Entering Zone 3"
+
+# Zone 2, point 6
+move player 59785,22534,23633
+move player ground
+until world notes~"Entering Zone 0" within=60
+until world notes!~Zone within=60
+move player 34684,10196,12645
+move player ground
+expect player altitude<5
+until world notes~"Entering Zone 2" within=60
+expect world notes!~"Entering Zone 3"
+
+# Zone 3, point 1
+move player 59785,22534,23633
+move player ground
+until world notes~"Entering Zone 0" within=60
+until world notes!~Zone within=60
+move player 16695,43816,9580
+move player ground
+expect player altitude<5
+until world notes~"Entering Zone 3" within=60
+
+# Zone 3, point 2
+move player 59785,22534,23633
+move player ground
+until world notes~"Entering Zone 0" within=60
+until world notes!~Zone within=60
+move player 16236,38084,7939
+move player ground
+expect player altitude<5
+until world notes~"Entering Zone 3" within=60
+
+# Zone 3, point 3
+move player 59785,22534,23633
+move player ground
+until world notes~"Entering Zone 0" within=60
+until world notes!~Zone within=60
+move player 15425,32159,7930
+move player ground
+expect player altitude<5
+until world notes~"Entering Zone 3" within=60
+
+# Zone 3, point 4
+move player 59785,22534,23633
+move player ground
+until world notes~"Entering Zone 0" within=60
+until world notes!~Zone within=60
+move player 14326,26510,9556
+move player ground
+expect player altitude<5
+until world notes~"Entering Zone 3" within=60
+
+# Zone 3, point 5
+move player 59785,22534,23633
+move player ground
+until world notes~"Entering Zone 0" within=60
+until world notes!~Zone within=60
+move player 13027,21583,12687
+move player ground
+expect player altitude<5
+until world notes~"Entering Zone 3" within=60
+
+# Zone 3, point 6
+move player 59785,22534,23633
+move player ground
+until world notes~"Entering Zone 0" within=60
+until world notes!~Zone within=60
+move player 11629,17769,17075
+move player ground
+expect player altitude<5
+until world notes~"Entering Zone 3" within=60

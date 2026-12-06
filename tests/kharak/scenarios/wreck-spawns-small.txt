@@ -1,0 +1,205 @@
+# D1 (hub #649): all 23 Small wreck groups spawn from Zone 1 with /MES.SPI.<group>, six at a time, and are checked together.
+# Each is a static grid owned by DERELICT (FactionOwner in GVK-PlanetaryInstallation-Small-SpawnCondition-Wreck-DERELICT),
+# its origin between 5 m below and 60 m above the ground, the beacon MES names Small Signal, loot in at least one
+# container (loot.blocks, tests/kharak/commands), and every turret with WeaponCore's Neutrals override off. WeaponCore
+# ignores the vanilla TargetNeutrals field (AiTargeting.cs skips neutral factions unless the weapon's Neutrals is on).
+# No underground check on blocks: the game measures it against the planet's height map, and these wrecks sit in the
+# hole MES cuts for them (CutVoxelsAtAirtightCells) and 2-10 m low on purpose, so 0-100% of their blocks read as underground.
+# MES places an installation a few km from the player and finds no room after four or five in one spot (Could Not
+# Generate Path / Coords in its log), so each group of a batch spawns from its own point, 6 km apart on the Zone 1 ring (setup-places.txt).
+# Any error in the game log fails the scenario.
+# Written from the spawn group file and the prefabs: when a group is added, add its lines the same way.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+
+# Batch 1
+move player 55188,37170,12867
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS D2 Hauler
+until "NWS D2 Hauler" exists=true within=60
+move player 54596,31310,11804
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Mining Carriage
+until "NWS Mining Carriage" exists=true within=60
+move player 53716,25400,12153
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Puller
+until "NWS Puller" exists=true within=60
+move player 52599,19783,13894
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Private Sail
+until "NWS Private Sail" exists=true within=60
+move player 51310,14786,16926
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Automated GunShip
+until "NWS Automated GunShip" exists=true within=60
+move player 49923,10699,21073
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Vulture
+until "NWS Vulture" exists=true within=60
+expect "NWS D2 Hauler" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS D2 Hauler/Beacon" CustomName="Small Signal"
+expect "NWS D2 Hauler/Turret" WC_Neutrals=false
+expect "NWS Mining Carriage" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Mining Carriage/Beacon" CustomName="Small Signal"
+expect "NWS Mining Carriage/Turret" WC_Neutrals=false
+expect "NWS Puller" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Puller/Beacon" CustomName="Small Signal"
+expect "NWS Puller/Turret" WC_Neutrals=false
+expect "NWS Private Sail" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Private Sail/Beacon" CustomName="Small Signal"
+expect "NWS Private Sail/Turret" WC_Neutrals=false
+expect "NWS Automated GunShip" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Automated GunShip/Beacon" CustomName="Small Signal"
+expect "NWS Automated GunShip/Turret" WC_Neutrals=false
+expect "NWS Vulture" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Vulture/Beacon" CustomName="Small Signal"
+expect "NWS Vulture/Turret" WC_Neutrals=false
+remove "NWS D2 Hauler" "NWS Mining Carriage" "NWS Puller" "NWS Private Sail" "NWS Automated GunShip" "NWS Vulture"
+expect "NWS D2 Hauler" exists=false within=10
+expect "NWS Mining Carriage" exists=false within=10
+expect "NWS Puller" exists=false within=10
+expect "NWS Private Sail" exists=false within=10
+expect "NWS Automated GunShip" exists=false within=10
+expect "NWS Vulture" exists=false within=10
+
+# Batch 2
+move player 55188,37170,12867
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Mining Carriage 2
+until "NWS Mining Carriage 2" exists=true within=60
+move player 54596,31310,11804
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Military Escort
+until "NWS Military Escort" exists=true within=60
+move player 53716,25400,12153
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Solar Barge
+until "NWS Solar Barge" exists=true within=60
+move player 52599,19783,13894
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Twinsail Merchant
+until "NWS Twinsail Merchant" exists=true within=60
+move player 51310,14786,16926
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Supply Post
+until "NWS Supply Post" exists=true within=60
+move player 49923,10699,21073
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Prospecting Station
+until "NWS Prospecting Station" exists=true within=60
+expect "NWS Mining Carriage 2" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Mining Carriage 2/Beacon" CustomName="Small Signal"
+expect "NWS Mining Carriage 2/Turret" WC_Neutrals=false
+expect "NWS Military Escort" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Military Escort/Beacon" CustomName="Small Signal"
+expect "NWS Military Escort/Turret" WC_Neutrals=false
+expect "NWS Solar Barge" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Solar Barge/Beacon" CustomName="Small Signal"
+expect "NWS Twinsail Merchant" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Twinsail Merchant/Beacon" CustomName="Small Signal"
+expect "NWS Twinsail Merchant/Turret" WC_Neutrals=false
+expect "NWS Supply Post" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Supply Post/Beacon" CustomName="Small Signal"
+expect "NWS Supply Post/Turret" WC_Neutrals=false
+expect "NWS Prospecting Station" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Prospecting Station/Beacon" CustomName="Small Signal"
+expect "NWS Prospecting Station/Turret" WC_Neutrals=false
+remove "NWS Mining Carriage 2" "NWS Military Escort" "NWS Solar Barge" "NWS Twinsail Merchant" "NWS Supply Post" "NWS Prospecting Station"
+expect "NWS Mining Carriage 2" exists=false within=10
+expect "NWS Military Escort" exists=false within=10
+expect "NWS Solar Barge" exists=false within=10
+expect "NWS Twinsail Merchant" exists=false within=10
+expect "NWS Supply Post" exists=false within=10
+expect "NWS Prospecting Station" exists=false within=10
+
+# Batch 3
+move player 55188,37170,12867
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Field Research Station
+until "NWS Field Research Station" exists=true within=60
+move player 54596,31310,11804
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Vanguard Station
+until "NWS Vanguard Station" exists=true within=60
+move player 53716,25400,12153
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Pirate Relay Post
+until "NWS Pirate Relay Post" exists=true within=60
+move player 52599,19783,13894
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Salvage Yard
+until "NWS Salvage Yard" exists=true within=60
+move player 51310,14786,16926
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Rusted Rover
+until "NWS Rusted Rover" exists=true within=60
+move player 49923,10699,21073
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Rusted Shuttle
+until "NWS Rusted Shuttle" exists=true within=60
+expect "NWS Field Research Station" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Field Research Station/Beacon" CustomName="Small Signal"
+expect "NWS Field Research Station/Turret" WC_Neutrals=false
+expect "NWS Vanguard Station" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Vanguard Station/Beacon" CustomName="Small Signal"
+expect "NWS Vanguard Station/Turret" WC_Neutrals=false
+expect "NWS Pirate Relay Post" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Pirate Relay Post/Beacon" CustomName="Small Signal"
+expect "NWS Pirate Relay Post/Turret" WC_Neutrals=false
+expect "NWS Salvage Yard" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Salvage Yard/Beacon" CustomName="Small Signal"
+expect "NWS Salvage Yard/Turret" WC_Neutrals=false
+expect "NWS Rusted Rover" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Rusted Rover/Beacon" CustomName="Small Signal"
+expect "NWS Rusted Shuttle" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Rusted Shuttle/Beacon" CustomName="Small Signal"
+expect "NWS Rusted Shuttle/Turret" WC_Neutrals=false
+remove "NWS Field Research Station" "NWS Vanguard Station" "NWS Pirate Relay Post" "NWS Salvage Yard" "NWS Rusted Rover" "NWS Rusted Shuttle"
+expect "NWS Field Research Station" exists=false within=10
+expect "NWS Vanguard Station" exists=false within=10
+expect "NWS Pirate Relay Post" exists=false within=10
+expect "NWS Salvage Yard" exists=false within=10
+expect "NWS Rusted Rover" exists=false within=10
+expect "NWS Rusted Shuttle" exists=false within=10
+
+# Batch 4
+move player 55188,37170,12867
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Rusted Explorer
+until "NWS Rusted Explorer" exists=true within=60
+move player 54596,31310,11804
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Hauler Wreck
+until "NWS Hauler Wreck" exists=true within=60
+move player 53716,25400,12153
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Trade Runner Wreck
+until "NWS Trade Runner Wreck" exists=true within=60
+move player 52599,19783,13894
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Logistics Post
+until "NWS Logistics Post" exists=true within=60
+move player 51310,14786,16926
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Abandoned Farmstead
+until "NWS Abandoned Farmstead" exists=true within=60
+expect "NWS Rusted Explorer" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Rusted Explorer/Beacon" CustomName="Small Signal"
+expect "NWS Hauler Wreck" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Hauler Wreck/Beacon" CustomName="Small Signal"
+expect "NWS Hauler Wreck/Turret" WC_Neutrals=false
+expect "NWS Trade Runner Wreck" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Trade Runner Wreck/Beacon" CustomName="Small Signal"
+expect "NWS Logistics Post" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Logistics Post/Beacon" CustomName="Small Signal"
+expect "NWS Abandoned Farmstead" static=true faction=DERELICT altitude>-5 altitude<60 loot.blocks>0
+expect "NWS Abandoned Farmstead/Beacon" CustomName="Small Signal"
+remove "NWS Rusted Explorer" "NWS Hauler Wreck" "NWS Trade Runner Wreck" "NWS Logistics Post" "NWS Abandoned Farmstead"
+expect "NWS Rusted Explorer" exists=false within=10
+expect "NWS Hauler Wreck" exists=false within=10
+expect "NWS Trade Runner Wreck" exists=false within=10
+expect "NWS Logistics Post" exists=false within=10
+expect "NWS Abandoned Farmstead" exists=false within=10

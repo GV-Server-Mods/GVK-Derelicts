@@ -1,0 +1,52 @@
+# F1 (hub #666) and F2 (hub #681): NPC turrets get their full WeaponCore range, never 800 m or 0 m. The full range is the
+# top of the Weapon Range slider: the smaller of the hardpoint's MaxTargetDistance and the active ammo's MaxTrajectory,
+# the largest over the block's weapons (WeaponCore EntityComp/Parts/Weapon/WeaponState.cs GetMaxWeaponRange, read by
+# EntityComp/Controls/Weapon/WeaponUi.cs GetMaxRange). ranges.short lists every weapon whose range is not that, or 0
+# (tests/kharak/commands). The PD-COIL's 1,200 m is its ammo's range, under its 2,000 m MaxTargetDistance.
+# F1: a randomized Unit with RandomizedWeaponsUseFullRange on (the server config has it on; set again here).
+# F2: grids whose behaviors run [SetWeaponsToMaxRange:true] (GVK-Universal-Action-WeaponsToMaxRange, three times, 5 s apart),
+# and the Turret Post, whose weapons are swapped twice (the global replacer, then GVK-Universal-Manipulation-Large3x3HeavyTurrets).
+# The A8 Transport (convoy contract) and an alliance Base (its site) only spawn through their own flows: left to the game.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+chat /MES.Settings.Grids.RandomizedWeaponsUseFullRange.true
+removeall NUN [GAAL]
+
+# F1: GAALSIEN Medium Hover Light, Zone 2
+move player 34684,10196,12645
+move player ground
+chat /MES.SPI.GVK-Unit-Encounter-SpawnGroup-GAALSIEN-MediumHoverLight
+until "NUN [GAAL]" exists=true within=60
+wait 25
+expect "NUN [GAAL]" weapons>0 ranges.short=none
+removeall NUN [GAAL]
+
+# F2: COALITION Storage Depot, Zone 3 (its attack waves are GAALSIEN, removed with it)
+move player 16236,38084,7939
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-StorageDepot
+until "NWL [COAL] Storage Depot" exists=true within=60
+wait 25
+expect "NWL [COAL] Storage Depot" weapons>0 ranges.short=none
+removeall [COAL]
+removeall [GAAL]
+
+# F2: the Recovery mission's Support Cruiser, Zone 2
+move player 37331,19627,5850
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-RecoveryMission
+until "NMI [COAL] Support Cruiser" exists=true within=60
+wait 25
+expect "NMI [COAL] Support Cruiser" weapons>0 ranges.short=none
+removeall [COAL]
+
+# F2: the COALITION Turret Post, weapons swapped twice, Zone 1
+move player 53716,25400,12153
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-COALITIONTurret
+until "NMI [COAL] Turret Post 1" exists=true within=60
+wait 25
+expect "NMI [COAL] Turret Post 1" weapons>0 ranges.short=none
+removeall Turret Post

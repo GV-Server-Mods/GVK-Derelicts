@@ -1,0 +1,51 @@
+# D8 (GVK_Derelicts 39ac40b): the COALITION Comms Relay and Turret Post despawn after 30 minutes with no player within 2 km
+# ([UsePlayerDistanceTimer:true] [PlayerDistanceTimerTrigger:1800] [PlayerDistanceTrigger:2000] in their behaviors). MES
+# counts the timer in the behavior (Behavior/Subsystems/DespawnSystem.cs), which runs only while an NPC owns a working
+# Remote Control, so a captured site stays. Capture here is setting the grid's owner to the player.
+# Each site spawns from its own Zone 1 point; the relay is one of three prefabs, so it is renamed (tests/kharak/commands).
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+removeall Relay Station
+removeall Turret Post
+
+move player 55188,37170,12867
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-COALITIONRelay
+wait 30
+rename Relay Station as Relay
+expect Relay faction=COALITION
+
+move player 53716,25400,12153
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-COALITIONTurret
+until "NMI [COAL] Turret Post 1" exists=true within=60
+wait 5
+rename Turret Post as Turret Post
+expect "Turret Post" faction=COALITION
+
+# The captured one
+move player 51310,14786,16926
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-COALITIONTurret
+until "NMI [COAL] Turret Post 1" exists=true within=60
+wait 5
+rename NMI [COAL] Turret Post 1 as Captured Post
+set "Captured Post" owner=player
+expect "Captured Post" faction!=COALITION
+
+# 28 minutes more than 2 km from all three: all stay. Then the two NPC sites go: the timer counts once per behavior pass at
+# least a second apart (CoreBehavior.CheckDespawnConditions), about 1.1 s in game, so 1800 counts took 33.3 minutes here.
+move player 37331,19627,5850
+move player ground
+expect Relay distance:player>2000
+expect "Turret Post" distance:player>2000
+expect "Captured Post" distance:player>2000
+wait 1680
+expect Relay exists=true
+expect "Turret Post" exists=true
+until Relay exists=false within=900
+until "Turret Post" exists=false within=120
+expect "Captured Post" exists=true
+remove "Captured Post"

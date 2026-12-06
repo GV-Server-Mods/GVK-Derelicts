@@ -1,0 +1,93 @@
+# E6 (hub #644, block 2): an NPC's defeat runs once. Each grid's Remote Control is shot out, then defeat (tests/kharak/commands)
+# reads the actions its behavior ran from MES's own API, which is what /MES.IGLBD.Action would copy: exactly one explosion
+# effect, Blue for GAALSIEN and KHAANEPH (GVK-Universal-TriggerTags-Explosions.sbc), one defeat line (the grid's last words, or
+# the Sensors "{Faction} {Name} destroyed." line for a grid with none) and no defeat action twice.
+# One grid at a time, each from its own place, so no NPC shoots another. The A8 Coalition Transport (spawned only by a convoy
+# contract) and the alliance Base (spawned only by its site) are left to the game. The Recovery mission's Support Cruiser is not
+# here: it is indestructible and its behavior has no defeat group (GVK-PlanetaryInstallation-Medium-Behavior-RecoveryMission).
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+
+# GAALSIEN Salvager, Zone 2
+move player 40145,37004,3687
+move player ground
+chat /MES.SPI.GVK-Unit-Encounter-SpawnGroup-GAALSIEN-Salvager
+until "NUN [GAAL] Salvager" exists=true within=60
+wait 10
+damage "NUN [GAAL] Salvager/RemoteControl" 100000 type=Bullet
+wait 15
+defeat blue NUN [GAAL] Salvager
+removeall NUN [GAAL]
+removeall Wheel
+
+# COALITION Salvager, Zone 2
+move player 39418,31074,3255
+move player ground
+chat /MES.SPI.GVK-Unit-Encounter-SpawnGroup-COALITION-Salvager
+until "NUN [COAL] Salvager" exists=true within=60
+wait 10
+damage "NUN [COAL] Salvager/RemoteControl" 100000 type=Bullet
+wait 15
+defeat regular NUN [COAL] Salvager
+removeall NUN [COAL]
+removeall Wheel
+
+# SOBAN Salvager, Zone 2
+move player 38467,25205,3986
+move player ground
+chat /MES.SDE.GVK-Test-SpawnGroup-Salvager
+until "NUN [SOBA] Salvager" exists=true within=60
+wait 10
+damage "NUN [SOBA] Salvager/RemoteControl" 100000 type=Bullet
+wait 15
+defeat regular NUN [SOBA] Salvager
+removeall NUN [SOBA]
+removeall Wheel
+
+# GAALSIEN Small Convoy lead, Zone 3. In the engine the lead is defeated the moment it spawns: MES runs its Compromised
+# trigger before its EncounterInit, so EncounterType is not set yet and no explosion tag fires (last words only). Until that
+# is explained, fails holds the finding: it passes while the defeat has no explosion. Its escort never spawns.
+move player 16695,43816,9580
+move player ground
+chat /MES.SDE.GVK-Test-SpawnGroup-SmallConvoy
+until "NUN [GAAL] Production Cruiser" exists=true within=60
+wait 10
+fails defeat blue NUN [GAAL] Production Cruiser
+removeall NUN [GAAL]
+removeall Large Grid
+
+# COALITION Storage Depot, Zone 3
+move player 16236,38084,7939
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-StorageDepot
+until "NWL [COAL] Storage Depot" exists=true within=60
+wait 10
+damage "NWL [COAL] Storage Depot/RemoteControl" 100000 type=Bullet
+wait 15
+defeat regular NWL [COAL] Storage Depot
+removeall [COAL]
+removeall [GAAL]
+
+# COALITION Comms Relay, Zone 1
+move player 55188,37170,12867
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-COALITIONRelay
+wait 30
+rename Relay Station as Relay
+damage "Relay/RemoteControl" 100000 type=Bullet
+wait 15
+defeat regular Relay
+removeall Relay
+
+# COALITION Turret Post, Zone 1
+move player 53716,25400,12153
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-COALITIONTurret
+until "NMI [COAL] Turret Post 1" exists=true within=60
+wait 10
+damage "NMI [COAL] Turret Post 1/RemoteControl" 100000 type=Bullet
+wait 15
+defeat regular NMI [COAL] Turret Post 1
+removeall Turret Post

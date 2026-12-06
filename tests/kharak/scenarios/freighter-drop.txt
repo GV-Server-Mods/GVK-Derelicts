@@ -1,0 +1,77 @@
+# D10 (hub #837): a Freighter drops its caches when its Remote Control dies. GVK-Freighter-SOBAN-Spawner-CargoCache (and its
+# KHAANEPH copy) spawns one of two groups 50-100 m out, owned by the Freighter's faction (ForceSameFactionOwnership): two Cargo
+# Caches or one Ammo Cache. The groups' zone conditions (Other-Loot-SpawnCondition-COALITION-CargoCache*) allow the Zone 1
+# sphere (57,043 m round the zone centre on the far side of Kharak) and Zone 0, so nothing drops beyond both.
+# The dispatch event spawns a Freighter by its carrier once the faction's DepotDemand counter is 1 (and every minute while
+# it stays 1, so it goes back to 0: /MES.Debug.ChangeCounter adds to it, so counter sets it). Its behavior takes a few seconds to
+# start. The Freighter is moved over a Zone 1 point and its Remote Control shot out there. It flies on and goes on defeat,
+# so dropsite keeps where its Remote Control was destroyed and the caches are counted round that (tests/kharak/commands).
+# MES places the caches from where the Freighter is at its next trigger pass, up to a second later at flying speed, so the
+# check allows 40-150 m for the spawner's 50-100.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+counter SOBAN_DepotDemand 0
+counter KHAANEPH_DepotDemand 0
+removeall Cache
+removeall Freighter
+
+# SOBAN, over Zone 1 point 3
+move player 53716,25400,12153
+move player ground
+chat /MES.Debug.ChangeCounter.SOBAN_DepotDemand.1
+until "NCS [SOBA] Freighter" exists=true within=90
+counter SOBAN_DepotDemand 0
+wait 10
+move "NCS [SOBA] Freighter" player+0,150,0
+expect world caches="0 Cargo 0 Ammo"
+dropsite NCS [SOBA] Freighter
+damage "NCS [SOBA] Freighter/RemoteControl" 100000 type=Bullet
+until world caches!="0 Cargo 0 Ammo" within=30
+wait 5
+expect world caches.listed=true caches.owner=SOBAN caches.distance>40 caches.distance<150
+removeall Cache
+removeall NUN [SOBA]
+
+# KHAANEPH, over Zone 1 point 4
+move player 52599,19783,13894
+move player ground
+chat /MES.Debug.ChangeCounter.KHAANEPH_DepotDemand.1
+until "NCS [KHAA] Freighter" exists=true within=90
+counter KHAANEPH_DepotDemand 0
+wait 10
+move "NCS [KHAA] Freighter" player+0,150,0
+expect world caches="0 Cargo 0 Ammo"
+dropsite NCS [KHAA] Freighter
+damage "NCS [KHAA] Freighter/RemoteControl" 100000 type=Bullet
+until world caches!="0 Cargo 0 Ammo" within=30
+wait 5
+expect world caches.listed=true caches.owner=KHAANEPH caches.distance>40 caches.distance<150
+removeall Cache
+removeall NUN [KHAA]
+
+# Past 57 km and outside Zone 0: nothing drops. Kharak's ground is about 30,000 m from its centre, so the ground more than
+# 57,043 m from the zone centre is a cap round Crossroads Tower, nearly all inside Zone 0. This point is 57.08 km from the
+# zone centre and 20.3 km from the tower: from Zone 0, MES announces no zone there. The Freighter flies 500 m over it
+# (about 57.5 km from the zone centre).
+move player 59785,22534,23633
+move player ground
+until world notes~"Entering Zone 0" within=60
+until world notes!~Zone within=60
+move player 54874,39805,51785
+move player ground
+wait 60
+expect world notes!~"Entering Zone"
+chat /MES.Debug.ChangeCounter.SOBAN_DepotDemand.1
+until "NCS [SOBA] Freighter" exists=true within=90
+counter SOBAN_DepotDemand 0
+wait 10
+move "NCS [SOBA] Freighter" player+0,500,0
+dropsite NCS [SOBA] Freighter
+damage "NCS [SOBA] Freighter/RemoteControl" 100000 type=Bullet
+until "NCS [SOBA] Freighter" exists=false within=30
+wait 30
+expect "NLO Cargo Cache" exists=false
+expect "NLO Ammo Cache" exists=false
+removeall NUN [SOBA]

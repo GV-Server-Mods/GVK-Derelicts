@@ -1,0 +1,36 @@
+# D11 (hub #801): with the inactivity timer off (UseDisposableBeaconInactivity false in the server's Config-CustomBlocks.xml),
+# an NPC's disposable beacon stays while a player is within 2 km and goes once no player has been within 2 km for the
+# removal timer (MES BlockLogic/DisposableBeaconLogic.cs, counted in game ticks). The timer is set to 2 minutes here, as the
+# runbook step did, and back to the server's 300 at the end. The wreck has no turrets, so nothing shoots the player.
+# (The runbook's test group, NWM Armed Mining Tender, shoots: WeaponCore fires in the engine since SETestKit PR #7.)
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+move player 36053,14558,8775
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-BlueAmbassadorExplorer
+until "NWM Ambassador Explorer" exists=true within=60
+move player "NWM Ambassador Explorer"+0,0,-500
+move player ground
+expect "NWM Ambassador Explorer" distance:player<2000
+chat /MES.Settings.CustomBlocks.DisposableBeaconRemovalTimerMinutes.2
+until world notes~"Settings Updated Successfully" within=10
+expect "NWM Ambassador Explorer/DisposableNpcBeacon" exists=true
+
+# 4 minutes within 2 km: the beacon stays (a player who died would respawn far away and let the timer run)
+wait 240
+expect player health>50
+expect "NWM Ambassador Explorer" distance:player<2000
+expect "NWM Ambassador Explorer/DisposableNpcBeacon" exists=true
+
+# 3 minutes more than 2 km away: it goes
+move player "NWM Ambassador Explorer"+0,0,-3000
+move player ground
+expect "NWM Ambassador Explorer" distance:player>2000
+wait 180
+expect "NWM Ambassador Explorer/DisposableNpcBeacon" exists=false
+expect "NWM Ambassador Explorer" exists=true
+chat /MES.Settings.CustomBlocks.DisposableBeaconRemovalTimerMinutes.300
+until world notes~"Settings Updated Successfully" within=10
+remove "NWM Ambassador Explorer"

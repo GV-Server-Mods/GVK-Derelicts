@@ -1,0 +1,272 @@
+using System.Collections.Generic;
+using Sandbox.Game.Entities;
+using Sandbox.ModAPI;
+using Sandbox.ModAPI.Interfaces;
+using VRage.Game.Components;
+using VRage.Game.ModAPI;
+using VRageMath;
+
+namespace GVKDerelicts.Tests
+{
+	/// <summary>
+	/// Grid values the Kharak scenarios read: setk's own expect checks every matched block, and these need "at least one", or
+	/// facts setk doesn't read (a faction's economy type, whether a grinder may touch a grid).
+	/// Test code only: setk compiles it into its engine copy of the mod and never into the published one.
+	/// </summary>
+	[MySessionComponentDescriptor(MyUpdateOrder.NoUpdate)]
+	public class GridValues : SETestKit.ModCommands
+	{
+		readonly List<IMySlimBlock> blocks = new List<IMySlimBlock>();
+
+		protected override void Register()
+		{
+			// MES's [GridsAreEditable:] sets it (GeneralManipulations.cs:40). Hand and ship grinders skip a grid that is not
+			// editable (MyAngleGrinder.cs:297, MyShipGrinder.cs:252); setk's construct grind does not ask, so it can't stand in.
+			Adds<IMyCubeGrid>("editable", "whether grinders may take blocks off the grid", grid => ((MyCubeGrid)grid).Editable);
+
+			Adds<IMyCubeGrid>("loot.blocks", "blocks holding items that are not weapons, power or gas blocks (what loot profiles fill)", grid =>
+			{
+				int found = 0;
+				foreach (var block in Blocks(grid))
+				{
+					var fat = block.FatBlock;
+					if (fat == null || !fat.HasInventory || fat is IMyUserControllableGun || fat is IMyPowerProducer
+						|| fat is IMyGasGenerator || fat is IMyGasTank)
+						continue;
+					for (int i = 0; i < fat.InventoryCount; i++)
+						if (fat.GetInventory(i).ItemCount > 0)
+						{
+							found++;
+							break;
+						}
+				}
+				return found;
+			});
+
+			Adds<IMyCubeGrid>("owner.type", "the economy type (Builder, Miner, Trader...) of the faction that owns most of the grid", grid =>
+			{
+				if (grid.BigOwners.Count == 0)
+					return "nobody";
+				var faction = MyAPIGateway.Session.Factions.TryGetPlayerFaction(grid.BigOwners[0]);
+				if (faction == null)
+					return "none";
+				foreach (var saved in MyAPIGateway.Session.Factions.GetObjectBuilder().Factions)
+					if (saved.Tag == faction.Tag)
+						return saved.FactionType.ToString();
+				return "none";
+			});
+
+			// WeaponCore's Weapon Range slider runs up to the weapon's own maximum: the smaller of the hardpoint's MaxTargetDistance
+			// and the active ammo's MaxTrajectory, the largest over the block's weapons (WeaponCore WeaponUi.GetMaxRange and
+			// WeaponState.GetMaxWeaponRange). MES's [SetWeaponsToMaxRange:true] and RandomizedWeaponsUseFullRange should set it there.
+			Adds<IMyCubeGrid>("ranges", "every WeaponCore weapon's Weapon Range and its maximum, as name=range/max", grid =>
+			{
+				var list = new List<string>();
+				foreach (var weapon in Weapons(grid))
+					list.Add(weapon.CustomName + "=" + Range(weapon, false).ToString("0") + "/" + Range(weapon, true).ToString("0"));
+				return list.Count == 0 ? "none" : string.Join(", ", list);
+			});
+			Adds<IMyCubeGrid>("ranges.short", "the WeaponCore weapons whose Weapon Range is not their maximum, or whose maximum is 0, as name=range/max", grid =>
+			{
+				var list = new List<string>();
+				foreach (var weapon in Weapons(grid))
+				{
+					float range = Range(weapon, false), max = Range(weapon, true);
+					if (max <= 0 || System.Math.Abs(range - max) > 1)
+						list.Add(weapon.CustomName + "=" + range.ToString("0") + "/" + max.ToString("0"));
+				}
+				return list.Count == 0 ? "none" : string.Join(", ", list);
+			});
+			Adds<IMyCubeGrid>("weapons", "how many blocks have a WeaponCore Weapon Range", grid => Weapons(grid).Count);
+
+			// The Freighter's cache spawner (GVK-Freighter-SOBAN-Spawner-CargoCache) drops one of two groups 50-100 m out:
+			// two Cargo Caches or one Ammo Cache. The Freighter flies on and then goes once its Remote Control dies, so dropsite
+			// watches the grid and keeps where its Remote Control was when it was destroyed; these world values count the caches
+			// within 300 m of that drop site.
+			On("dropsite", "dropsite <grid name>", "remembers where the grid's Remote Control is destroyed, for the caches values", words =>
+			{
+				string name = string.Join(" ", words);
+				IMyCubeGrid found = null;
+				MyAPIGateway.Entities.GetEntities(null, e =>
+				{
+					var grid = e as IMyCubeGrid;
+					if (grid != null && grid.CustomName == name)
+						found = grid;
+					return false;
+				});
+				if (found == null)
+					throw new System.Exception("no grid named " + name);
+				site = found.WorldAABB.Center;
+				if (watched != null)
+					watched.OnBlockRemoved -= RemoteGone;
+				watched = found;
+				found.OnBlockRemoved += RemoteGone;
+				return "watching " + name;
+			});
+			Adds<IMySession>("caches", "the Cargo and Ammo Caches within 300 m of the drop site, as <n> Cargo <n> Ammo", session =>
+			{
+				int cargo, ammo;
+				Count(out cargo, out ammo);
+				return cargo + " Cargo " + ammo + " Ammo";
+			});
+			Adds<IMySession>("caches.listed", "whether the caches within 300 m of the drop site are one of the two drops the spawner lists", session =>
+			{
+				int cargo, ammo;
+				Count(out cargo, out ammo);
+				return (cargo == 2 && ammo == 0) || (cargo == 0 && ammo == 1);
+			});
+			Adds<IMySession>("caches.owner", "the faction tags that own the caches within 300 m of the drop site", session =>
+			{
+				var tags = new List<string>();
+				foreach (var cache in Caches())
+				{
+					var faction = cache.BigOwners.Count == 0 ? null : MyAPIGateway.Session.Factions.TryGetPlayerFaction(cache.BigOwners[0]);
+					string tag = faction == null ? "nobody" : faction.Tag;
+					if (!tags.Contains(tag))
+						tags.Add(tag);
+				}
+				return tags.Count == 0 ? "none" : string.Join(",", tags);
+			});
+			Adds<IMySession>("caches.distance", "how far out the farthest cache is from the drop site, in metres along the ground", session =>
+			{
+				float strength;
+				Vector3D up = -MyAPIGateway.Physics.CalculateNaturalGravityAt(site, out strength);
+				if (up.LengthSquared() > 0)
+					up.Normalize();
+				double far = 0;
+				foreach (var cache in Caches())
+				{
+					var offset = cache.WorldAABB.Center - site;
+					far = System.Math.Max(far, (offset - up * offset.Dot(up)).Length());
+				}
+				return far;
+			});
+
+			// /MES.Debug.ChangeCounter adds to a counter (LoggerTools.ChangeCounter) and the world keeps it, so set it outright.
+			On("counter", "counter <name> <value>", "sets an MES sandbox counter", words =>
+			{
+				MyAPIGateway.Utilities.SetVariable(words[0], int.Parse(words[1]));
+				return words[0] + "=" + words[1];
+			});
+
+			On("removeall", "removeall <text>", "removes every grid whose name holds the text (setk's remove takes one grid)", words =>
+			{
+				string text = string.Join(" ", words);
+				var all = new List<IMyCubeGrid>();
+				MyAPIGateway.Entities.GetEntities(null, e =>
+				{
+					var grid = e as IMyCubeGrid;
+					if (grid != null && grid.CustomName.Contains(text))
+						all.Add(grid);
+					return false;
+				});
+				foreach (var grid in all)
+					grid.Close();
+				return all.Count + " removed";
+			});
+
+			On("rename", "rename <text> as <name>", "renames the one grid whose name holds the text (MES picks one of several prefabs)", words =>
+			{
+				string[] parts = string.Join(" ", words).Split(new[] { " as " }, System.StringSplitOptions.None);
+				if (parts.Length != 2)
+					throw new System.Exception("usage: rename <text> as <name>");
+				var found = new List<IMyCubeGrid>();
+				MyAPIGateway.Entities.GetEntities(null, e =>
+				{
+					var grid = e as IMyCubeGrid;
+					if (grid != null && grid.CustomName.Contains(parts[0]))
+						found.Add(grid);
+					return false;
+				});
+				if (found.Count != 1)
+					throw new System.Exception(found.Count + " grids hold " + parts[0]);
+				found[0].CustomName = parts[1];
+				return "renamed";
+			});
+
+			On("number", "number <grid name>", "renames the grids with that exact name to <name> 1, <name> 2... so each can be named (MES spawns several of one prefab)", words =>
+			{
+				string name = string.Join(" ", words);
+				var found = new List<IMyCubeGrid>();
+				MyAPIGateway.Entities.GetEntities(null, e =>
+				{
+					var grid = e as IMyCubeGrid;
+					if (grid != null && grid.CustomName == name)
+						found.Add(grid);
+					return false;
+				});
+				if (found.Count == 0)
+					throw new System.Exception("no grid named " + name);
+				found.Sort((a, b) => a.EntityId.CompareTo(b.EntityId));
+				for (int i = 0; i < found.Count; i++)
+					found[i].CustomName = name + " " + (i + 1);
+				return found.Count + " renamed";
+			});
+		}
+
+		Vector3D site;
+		IMyCubeGrid watched;
+
+		void RemoteGone(IMySlimBlock block)
+		{
+			if (block.FatBlock is IMyRemoteControl)
+				site = block.CubeGrid.GridIntegerToWorld(block.Position);
+		}
+
+		protected override void UnloadData()
+		{
+			if (watched != null)
+				watched.OnBlockRemoved -= RemoteGone;
+			base.UnloadData();
+		}
+
+		List<IMyCubeGrid> Caches()
+		{
+			var found = new List<IMyCubeGrid>();
+			MyAPIGateway.Entities.GetEntities(null, e =>
+			{
+				var grid = e as IMyCubeGrid;
+				if (grid != null && (grid.CustomName.Contains("Cargo Cache") || grid.CustomName.Contains("Ammo Cache"))
+					&& Vector3D.DistanceSquared(grid.WorldAABB.Center, site) < 300 * 300)
+					found.Add(grid);
+				return false;
+			});
+			return found;
+		}
+
+		void Count(out int cargo, out int ammo)
+		{
+			cargo = ammo = 0;
+			foreach (var cache in Caches())
+				if (cache.CustomName.Contains("Cargo Cache"))
+					cargo++;
+				else
+					ammo++;
+		}
+
+		List<IMyTerminalBlock> Weapons(IMyCubeGrid grid)
+		{
+			var list = new List<IMyTerminalBlock>();
+			foreach (var block in Blocks(grid))
+			{
+				var terminal = block.FatBlock as IMyTerminalBlock;
+				if (terminal != null && terminal.GetProperty("Weapon Range") != null)
+					list.Add(terminal);
+			}
+			return list;
+		}
+
+		static float Range(IMyTerminalBlock weapon, bool max)
+		{
+			var property = weapon.GetProperty("Weapon Range").As<float>();
+			return max ? property.GetMaximum(weapon) : property.GetValue(weapon);
+		}
+
+		List<IMySlimBlock> Blocks(IMyCubeGrid grid)
+		{
+			blocks.Clear();
+			grid.GetBlocks(blocks);
+			return blocks;
+		}
+	}
+}

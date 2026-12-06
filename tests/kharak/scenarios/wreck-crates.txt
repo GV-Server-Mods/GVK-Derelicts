@@ -1,0 +1,54 @@
+# H5 (hub #815): the crates on NWS Salvage Yard hold no item GVK has no use for. Banned, as #815 lists them: the Keen 1.211
+# loot GVK weapons do not fire (Missile200mmHoming, FlareBox, AntiPersonnelTurret_Mag, Torpedo, Torpedo_Seeking, Torpedo_Piercing)
+# and the vanilla hand weapons and magazines GVK_Weapons names zz*Do Not Use*zz (PhysicalItems.sbc, AmmoMagazines_Handheld.sbc):
+# SemiAutoPistolItem, FullAutoPistolItem, AutomaticRifleItem, PreciseAutomaticRifleItem, SemiAutoPistolMagazine, FullAutoPistolMagazine, AutomaticRifleGun_Mag_20rd, RapidFireAutomaticRifleGun_Mag_50rd, PreciseAutomaticRifleGun_Mag_5rd.
+# Not banned: the Rapid-Fire and Ultimate rifles, their magazines and NATO_5p56x45mm, which GVK_Weapons does not mark and
+# GVK-ContainerTypes.sbc lists on purpose. Loot is random, so the yard spawns three times. It has no dead bodies.
+# Weapons, reactors and tanks are not checked: ReplenishSystems fills them with their own ammo and fuel (the flare launcher
+# holds flare boxes).
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+
+# Spawn 1
+move player 54596,31310,11804
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Salvage Yard
+until "NWS Salvage Yard" exists=true within=60
+expect "NWS Salvage Yard" loot.blocks>0
+expect "NWS Salvage Yard/CargoContainer" items!~/Missile200mmHoming= items!~/FlareBox= items!~/AntiPersonnelTurret_Mag= items!~/Torpedo= items!~/Torpedo_Seeking= items!~/Torpedo_Piercing= items!~/SemiAutoPistolItem= items!~/FullAutoPistolItem= items!~/AutomaticRifleItem= items!~/PreciseAutomaticRifleItem= items!~/SemiAutoPistolMagazine= items!~/FullAutoPistolMagazine= items!~/AutomaticRifleGun_Mag_20rd= items!~/RapidFireAutomaticRifleGun_Mag_50rd= items!~/PreciseAutomaticRifleGun_Mag_5rd=
+expect "NWS Salvage Yard/CubeBlock" items!~/Missile200mmHoming= items!~/FlareBox= items!~/AntiPersonnelTurret_Mag= items!~/Torpedo= items!~/Torpedo_Seeking= items!~/Torpedo_Piercing= items!~/SemiAutoPistolItem= items!~/FullAutoPistolItem= items!~/AutomaticRifleItem= items!~/PreciseAutomaticRifleItem= items!~/SemiAutoPistolMagazine= items!~/FullAutoPistolMagazine= items!~/AutomaticRifleGun_Mag_20rd= items!~/RapidFireAutomaticRifleGun_Mag_50rd= items!~/PreciseAutomaticRifleGun_Mag_5rd=
+expect "NWS Salvage Yard/InteriorLight" items!~/Missile200mmHoming= items!~/FlareBox= items!~/AntiPersonnelTurret_Mag= items!~/Torpedo= items!~/Torpedo_Seeking= items!~/Torpedo_Piercing= items!~/SemiAutoPistolItem= items!~/FullAutoPistolItem= items!~/AutomaticRifleItem= items!~/PreciseAutomaticRifleItem= items!~/SemiAutoPistolMagazine= items!~/FullAutoPistolMagazine= items!~/AutomaticRifleGun_Mag_20rd= items!~/RapidFireAutomaticRifleGun_Mag_50rd= items!~/PreciseAutomaticRifleGun_Mag_5rd=
+expect "NWS Salvage Yard/CryoChamber" items!~/Missile200mmHoming= items!~/FlareBox= items!~/AntiPersonnelTurret_Mag= items!~/Torpedo= items!~/Torpedo_Seeking= items!~/Torpedo_Piercing= items!~/SemiAutoPistolItem= items!~/FullAutoPistolItem= items!~/AutomaticRifleItem= items!~/PreciseAutomaticRifleItem= items!~/SemiAutoPistolMagazine= items!~/FullAutoPistolMagazine= items!~/AutomaticRifleGun_Mag_20rd= items!~/RapidFireAutomaticRifleGun_Mag_50rd= items!~/PreciseAutomaticRifleGun_Mag_5rd=
+expect "NWS Salvage Yard/Cockpit" items!~/Missile200mmHoming= items!~/FlareBox= items!~/AntiPersonnelTurret_Mag= items!~/Torpedo= items!~/Torpedo_Seeking= items!~/Torpedo_Piercing= items!~/SemiAutoPistolItem= items!~/FullAutoPistolItem= items!~/AutomaticRifleItem= items!~/PreciseAutomaticRifleItem= items!~/SemiAutoPistolMagazine= items!~/FullAutoPistolMagazine= items!~/AutomaticRifleGun_Mag_20rd= items!~/RapidFireAutomaticRifleGun_Mag_50rd= items!~/PreciseAutomaticRifleGun_Mag_5rd=
+remove "NWS Salvage Yard"
+expect "NWS Salvage Yard" exists=false within=10
+
+# Spawn 2
+move player 52599,19783,13894
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Salvage Yard
+until "NWS Salvage Yard" exists=true within=60
+expect "NWS Salvage Yard" loot.blocks>0
+expect "NWS Salvage Yard/CargoContainer" items!~/Missile200mmHoming= items!~/FlareBox= items!~/AntiPersonnelTurret_Mag= items!~/Torpedo= items!~/Torpedo_Seeking= items!~/Torpedo_Piercing= items!~/SemiAutoPistolItem= items!~/FullAutoPistolItem= items!~/AutomaticRifleItem= items!~/PreciseAutomaticRifleItem= items!~/SemiAutoPistolMagazine= items!~/FullAutoPistolMagazine= items!~/AutomaticRifleGun_Mag_20rd= items!~/RapidFireAutomaticRifleGun_Mag_50rd= items!~/PreciseAutomaticRifleGun_Mag_5rd=
+expect "NWS Salvage Yard/CubeBlock" items!~/Missile200mmHoming= items!~/FlareBox= items!~/AntiPersonnelTurret_Mag= items!~/Torpedo= items!~/Torpedo_Seeking= items!~/Torpedo_Piercing= items!~/SemiAutoPistolItem= items!~/FullAutoPistolItem= items!~/AutomaticRifleItem= items!~/PreciseAutomaticRifleItem= items!~/SemiAutoPistolMagazine= items!~/FullAutoPistolMagazine= items!~/AutomaticRifleGun_Mag_20rd= items!~/RapidFireAutomaticRifleGun_Mag_50rd= items!~/PreciseAutomaticRifleGun_Mag_5rd=
+expect "NWS Salvage Yard/InteriorLight" items!~/Missile200mmHoming= items!~/FlareBox= items!~/AntiPersonnelTurret_Mag= items!~/Torpedo= items!~/Torpedo_Seeking= items!~/Torpedo_Piercing= items!~/SemiAutoPistolItem= items!~/FullAutoPistolItem= items!~/AutomaticRifleItem= items!~/PreciseAutomaticRifleItem= items!~/SemiAutoPistolMagazine= items!~/FullAutoPistolMagazine= items!~/AutomaticRifleGun_Mag_20rd= items!~/RapidFireAutomaticRifleGun_Mag_50rd= items!~/PreciseAutomaticRifleGun_Mag_5rd=
+expect "NWS Salvage Yard/CryoChamber" items!~/Missile200mmHoming= items!~/FlareBox= items!~/AntiPersonnelTurret_Mag= items!~/Torpedo= items!~/Torpedo_Seeking= items!~/Torpedo_Piercing= items!~/SemiAutoPistolItem= items!~/FullAutoPistolItem= items!~/AutomaticRifleItem= items!~/PreciseAutomaticRifleItem= items!~/SemiAutoPistolMagazine= items!~/FullAutoPistolMagazine= items!~/AutomaticRifleGun_Mag_20rd= items!~/RapidFireAutomaticRifleGun_Mag_50rd= items!~/PreciseAutomaticRifleGun_Mag_5rd=
+expect "NWS Salvage Yard/Cockpit" items!~/Missile200mmHoming= items!~/FlareBox= items!~/AntiPersonnelTurret_Mag= items!~/Torpedo= items!~/Torpedo_Seeking= items!~/Torpedo_Piercing= items!~/SemiAutoPistolItem= items!~/FullAutoPistolItem= items!~/AutomaticRifleItem= items!~/PreciseAutomaticRifleItem= items!~/SemiAutoPistolMagazine= items!~/FullAutoPistolMagazine= items!~/AutomaticRifleGun_Mag_20rd= items!~/RapidFireAutomaticRifleGun_Mag_50rd= items!~/PreciseAutomaticRifleGun_Mag_5rd=
+remove "NWS Salvage Yard"
+expect "NWS Salvage Yard" exists=false within=10
+
+# Spawn 3
+move player 49923,10699,21073
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Salvage Yard
+until "NWS Salvage Yard" exists=true within=60
+expect "NWS Salvage Yard" loot.blocks>0
+expect "NWS Salvage Yard/CargoContainer" items!~/Missile200mmHoming= items!~/FlareBox= items!~/AntiPersonnelTurret_Mag= items!~/Torpedo= items!~/Torpedo_Seeking= items!~/Torpedo_Piercing= items!~/SemiAutoPistolItem= items!~/FullAutoPistolItem= items!~/AutomaticRifleItem= items!~/PreciseAutomaticRifleItem= items!~/SemiAutoPistolMagazine= items!~/FullAutoPistolMagazine= items!~/AutomaticRifleGun_Mag_20rd= items!~/RapidFireAutomaticRifleGun_Mag_50rd= items!~/PreciseAutomaticRifleGun_Mag_5rd=
+expect "NWS Salvage Yard/CubeBlock" items!~/Missile200mmHoming= items!~/FlareBox= items!~/AntiPersonnelTurret_Mag= items!~/Torpedo= items!~/Torpedo_Seeking= items!~/Torpedo_Piercing= items!~/SemiAutoPistolItem= items!~/FullAutoPistolItem= items!~/AutomaticRifleItem= items!~/PreciseAutomaticRifleItem= items!~/SemiAutoPistolMagazine= items!~/FullAutoPistolMagazine= items!~/AutomaticRifleGun_Mag_20rd= items!~/RapidFireAutomaticRifleGun_Mag_50rd= items!~/PreciseAutomaticRifleGun_Mag_5rd=
+expect "NWS Salvage Yard/InteriorLight" items!~/Missile200mmHoming= items!~/FlareBox= items!~/AntiPersonnelTurret_Mag= items!~/Torpedo= items!~/Torpedo_Seeking= items!~/Torpedo_Piercing= items!~/SemiAutoPistolItem= items!~/FullAutoPistolItem= items!~/AutomaticRifleItem= items!~/PreciseAutomaticRifleItem= items!~/SemiAutoPistolMagazine= items!~/FullAutoPistolMagazine= items!~/AutomaticRifleGun_Mag_20rd= items!~/RapidFireAutomaticRifleGun_Mag_50rd= items!~/PreciseAutomaticRifleGun_Mag_5rd=
+expect "NWS Salvage Yard/CryoChamber" items!~/Missile200mmHoming= items!~/FlareBox= items!~/AntiPersonnelTurret_Mag= items!~/Torpedo= items!~/Torpedo_Seeking= items!~/Torpedo_Piercing= items!~/SemiAutoPistolItem= items!~/FullAutoPistolItem= items!~/AutomaticRifleItem= items!~/PreciseAutomaticRifleItem= items!~/SemiAutoPistolMagazine= items!~/FullAutoPistolMagazine= items!~/AutomaticRifleGun_Mag_20rd= items!~/RapidFireAutomaticRifleGun_Mag_50rd= items!~/PreciseAutomaticRifleGun_Mag_5rd=
+expect "NWS Salvage Yard/Cockpit" items!~/Missile200mmHoming= items!~/FlareBox= items!~/AntiPersonnelTurret_Mag= items!~/Torpedo= items!~/Torpedo_Seeking= items!~/Torpedo_Piercing= items!~/SemiAutoPistolItem= items!~/FullAutoPistolItem= items!~/AutomaticRifleItem= items!~/PreciseAutomaticRifleItem= items!~/SemiAutoPistolMagazine= items!~/FullAutoPistolMagazine= items!~/AutomaticRifleGun_Mag_20rd= items!~/RapidFireAutomaticRifleGun_Mag_50rd= items!~/PreciseAutomaticRifleGun_Mag_5rd=
+remove "NWS Salvage Yard"
+expect "NWS Salvage Yard" exists=false within=10
