@@ -1,6 +1,6 @@
 # D1 (hub #649, #837): every Small and Medium wreck prefab spawns as a station in open air, with its blocks and its beacon.
-# MES does not run here: the group's beacon text, behavior, spawn condition and manipulation, the placement, the owner and the loot stay in game.
-# The Remote Control a wreck gets from MES (RivalAIRemoteControlLarge) is an MES block definition, so the engine drops it: the XML check for it is the unit test WreckSpawnGroupTests.
+# MES is not loaded in this scenario, so the group's beacon text, behavior, spawn condition and manipulation, the placement, the owner and the loot are not checked here. MES does run in the engine as an extra (local clone or Workshop 1521905890), on a Kharak world for Kharak spawn conditions.
+# RivalAIRemoteControlLarge is an MES block definition, so without MES loaded the engine has no such block: the XML check for it is the unit test WreckSpawnGroupTests.
 expect world def.errors!~MOD_CRITICAL_ERROR def.errors!~MOD_ERROR:GVK
 
 # Small wrecks (23)
