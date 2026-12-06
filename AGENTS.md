@@ -61,7 +61,7 @@ Before testing in-game or committing any `.sbc` modifications in `GVK_Derelicts`
 1. **XML & Deserialization**: Run `audit_sbc.ps1` to ensure no duplicate `<SubtypeId>`, duplicate `<Id>`, or `<!-- -->` comments inside `<Description>`.
 2. **Tag Validity**: Run `audit_mes_tags.ps1` to ensure no zero-stripping in `CustomCountersTargets`, no `WaypointNear` crashes, and all boolean master gates are present.
 3. **Reference Integrity**: Run `audit_mes_references.ps1` to ensure every referenced trigger, action, condition, spawner, and spawn group exists.
-4. **Engine tests**: Run `setk guide`, then `setk test`. Unit tests (`tests/GVKDerelicts.Tests`) read the wreck spawn groups and prefabs. Scenarios (`tests/live/scenarios`) spawn the wreck prefabs and the Freighter caches in the engine. They load GVK_Settings and GVK_Weapons from the deployed `Mods` folder, so build those first. MES does not run in the engine.
+4. **Engine tests**: Run `setk guide`, then `setk test`. Unit tests (`tests/GVKDerelicts.Tests`) read the wreck spawn groups and prefabs. Scenarios (`tests/live/scenarios`) spawn the wreck prefabs and the Freighter caches in the engine. They load GVK_Settings and GVK_Weapons from the deployed `Mods` folder, so build those first. MES runs in the engine when loaded as an extra (its local clone, or Workshop 1521905890); the scenarios here don't load it yet. Kharak spawn conditions need a world on Kharak (`[world] source`), and MES configs live under `Storage/<ModId>_ModularEncountersSpawner/` (the clone's ModId is `Modular-Encounters-Systems`).
 
 ---
 
