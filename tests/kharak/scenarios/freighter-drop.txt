@@ -6,6 +6,8 @@
 # it stays 1, so it goes back to 0: /MES.Debug.ChangeCounter adds to it, so counter sets it). Its behavior takes a few seconds to
 # start. The Freighter is moved over a Zone 1 point and its Remote Control shot out there. It flies on and goes on defeat,
 # so dropsite keeps where its Remote Control was destroyed and the caches are counted round that (tests/kharak/commands).
+# MES places the caches from where the Freighter is at its next trigger pass, up to a second later at flying speed, so the
+# check allows 40-150 m for the spawner's 50-100.
 # The source save runs survival hunger: over a long run the player starves and respawns far away
 set world FoodConsumptionRate=0
 set player food=100
@@ -28,7 +30,7 @@ dropsite NCS [SOBA] Freighter
 damage "NCS [SOBA] Freighter/RemoteControl" 100000 type=Bullet
 until world caches!="0 Cargo 0 Ammo" within=30
 wait 5
-expect world caches.listed=true caches.owner=SOBAN caches.distance>40 caches.distance<110
+expect world caches.listed=true caches.owner=SOBAN caches.distance>40 caches.distance<150
 removeall Cache
 removeall NUN [SOBA]
 
@@ -45,7 +47,7 @@ dropsite NCS [KHAA] Freighter
 damage "NCS [KHAA] Freighter/RemoteControl" 100000 type=Bullet
 until world caches!="0 Cargo 0 Ammo" within=30
 wait 5
-expect world caches.listed=true caches.owner=KHAANEPH caches.distance>40 caches.distance<110
+expect world caches.listed=true caches.owner=KHAANEPH caches.distance>40 caches.distance<150
 removeall Cache
 removeall NUN [KHAA]
 
