@@ -78,6 +78,45 @@ namespace GVKDerelicts.Tests
 				return list.Count == 0 ? "none" : string.Join(", ", list);
 			});
 			Adds<IMyCubeGrid>("weapons", "how many blocks have a WeaponCore Weapon Range", grid => Weapons(grid).Count);
+			Adds<IMyCubeGrid>("weapons.functional", "how many WeaponCore weapons are built past their critical component", grid =>
+			{
+				int found = 0;
+				foreach (var weapon in Weapons(grid))
+					if (weapon.IsFunctional)
+						found++;
+				return found;
+			});
+			// MES's weapon randomizer swaps the block and its name goes, so a scenario names the weapons to reach them.
+			On("nameweapons", "nameweapons <grid name> as <name>", "names every WeaponCore weapon on the grid", words =>
+			{
+				string[] parts = string.Join(" ", words).Split(new[] { " as " }, System.StringSplitOptions.None);
+				var grid = GridNamed(parts[0]);
+				var list = Weapons(grid);
+				foreach (var weapon in list)
+					weapon.CustomName = parts[1];
+				return list.Count + " named";
+			});
+			// The randomizer picks the weapon, each with its own integrity and the grid's damage modifier on top, so this damages in
+			// small steps down to a tenth of its integrity: below every weapon's critical component, still a block to weld.
+			On("breakweapons", "breakweapons <grid name>", "damages each WeaponCore weapon on the grid to a tenth of its integrity", words =>
+			{
+				var grid = GridNamed(string.Join(" ", words));
+				int broken = 0;
+				foreach (var weapon in Weapons(grid))
+				{
+					var slim = weapon.SlimBlock;
+					// DoDamage only accumulates; ApplyAccumulatedDamage takes it off the integrity now
+					for (int i = 0; i < 2000 && slim.Integrity > slim.MaxIntegrity * 0.1f; i++)
+					{
+						slim.DoDamage(slim.MaxIntegrity * 0.01f, VRage.Utils.MyStringHash.GetOrCompute("Bullet"), true);
+						slim.ApplyAccumulatedDamage();
+					}
+					if (slim.IsDestroyed || slim.Integrity > slim.MaxIntegrity * 0.1f)
+						throw new System.Exception(weapon.CustomName + (slim.IsDestroyed ? " was destroyed" : " kept its integrity"));
+					broken++;
+				}
+				return broken + " broken";
+			});
 
 			// The Freighter's cache spawner (GVK-Freighter-SOBAN-Spawner-CargoCache) drops one of two groups 50-100 m out:
 			// two Cargo Caches or one Ammo Cache. The Freighter flies on and then goes once its Remote Control dies, so dropsite
@@ -149,6 +188,30 @@ namespace GVKDerelicts.Tests
 				return words[0] + "=" + words[1];
 			});
 
+			// setk's world chat value lists each line once; these count them. The counts come from setk's engine, as its own chat
+			// value gets them (SETestKitBridge Modding.Shown: mod message 5354446977), and chatmark sets the zero.
+			On("chatmark", "chatmark", "counts chat lines from now on (chatcount)", words =>
+			{
+				chatBase = ChatLines();
+				return "marked";
+			});
+			On("chatcount", "chatcount <n> <text>", "fails unless exactly n chat lines since chatmark hold the text", words =>
+			{
+				int wanted = int.Parse(words[0]);
+				string text = string.Join(" ", words.GetRange(1, words.Count - 1));
+				int found = 0;
+				foreach (var pair in ChatLines())
+				{
+					int before;
+					chatBase.TryGetValue(pair.Key, out before);
+					if (pair.Key.Contains(text))
+						found += pair.Value - before;
+				}
+				if (found != wanted)
+					throw new System.Exception(found + " lines hold " + text);
+				return found + " lines";
+			});
+
 			On("removeall", "removeall <text>", "removes every grid whose name holds the text (setk's remove takes one grid)", words =>
 			{
 				string text = string.Join(" ", words);
@@ -206,6 +269,31 @@ namespace GVKDerelicts.Tests
 
 		Vector3D site;
 		IMyCubeGrid watched;
+		Dictionary<string, int> chatBase = new Dictionary<string, int>();
+
+		static IMyCubeGrid GridNamed(string name)
+		{
+			IMyCubeGrid found = null;
+			MyAPIGateway.Entities.GetEntities(null, e =>
+			{
+				var grid = e as IMyCubeGrid;
+				if (grid != null && grid.CustomName == name)
+					found = grid;
+				return false;
+			});
+			if (found == null)
+				throw new System.Exception("no grid named " + name);
+			return found;
+		}
+
+		static Dictionary<string, int> ChatLines()
+		{
+			var counts = new Dictionary<string, int>();
+			MyAPIGateway.Utilities.SendModMessage(5354446977, new KeyValuePair<string, Dictionary<string, int>>("chat", counts));
+			if (!counts.Remove("*"))
+				throw new System.Exception("only setk sim counts chat lines");
+			return counts;
+		}
 
 		void RemoteGone(IMySlimBlock block)
 		{
