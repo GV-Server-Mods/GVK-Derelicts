@@ -1,0 +1,128 @@
+# A7 (hub #653, #629): the Base Site board (Docs/design/preset-bases.md). Each Base Site (NST [UNKN] Base Site) posts its
+# contracts from its own state: a Session trigger and a 10-minute timer refresh the board, and every state change (a Base
+# up or killed, a hostile player within 2 km, its site entering an alliance's Territory) refreshes it at once.
+# acceptcontract and contracts.* (tests/kharak/commands/Contracts.cs) take a contract as the Accept button does.
+# The 2-hour kill lock and Restore cooldown are checked by their start (the site's GVK_Site_KillLock and
+# GVK_Site_RestoreCooling booleans, npc.booleans) and their configured length (the LockEnd and RestoreCoolEnd timers,
+# 7200000 ms in GVK-Alliance-PresetBases-Site-Behavior.sbc), not by waiting 2 hours. (k), a concealed Base, needs a deploy.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+removeall NST [UNKN] Base Site
+removeall NAS [
+removeall NUN [
+removeall Decoy
+
+# Site 06, inside SOBAN's Territory (55 km at SOBAN_Influence 1000; the site is 21.6 km from its centre), no Base
+# The source save has the player hostile to SOBAN: Neutral before the site spawns
+set player rep:SOBAN=250
+move player 47371,29565,6933
+move player ground
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-06
+chat /MES.SSE.GVK-Alliance-PresetBases-Site-SpawnGroup-06
+until "NST [UNKN] Base Site" exists=true within=60
+move player "NST [UNKN] Base Site"+0,0,30
+move player ground
+until "NST [UNKN] Base Site" contracts.offered~"Claim Base Site - SOBAN" within=120
+until "NST [UNKN] Base Site" contracts.offered!~"(hostile player nearby)" within=120
+until "NST [UNKN] Base Site" contracts.offered~"Claim Base Site - SOBAN" within=30
+# A Base that takes damage with no target throws in MES when its defense wave spawns (hub #653): a GAALSIEN grid
+# 2.5 km out, inside the Base's 3 km target range, gives it one
+build "Decoy" LargeBlockBatteryBlock@0,0,0 LargeBlockArmorBlock@0,1,0 at=player+0,50,0 station noplate
+move Decoy "NST [UNKN] Base Site"+0,0,2500
+move Decoy ground
+ownby GAALSIEN Decoy
+
+# (b) Neutral with SOBAN (0 to 499): Claim is listed, but MES fails it once accepted (its You do not meet the
+# requirements line goes to that player alone, which world chat does not record)
+acceptcontract Claim Base Site - SOBAN at NST [UNKN] Base Site
+until "NST [UNKN] Base Site" contracts.ended~"Claim Base Site - SOBAN failed" within=10
+expect "NST [UNKN] Base Site" contracts.active=none npc.booleans!~GVK_Site_Base_SOBAN
+until "NST [UNKN] Base Site" contracts.offered~"Claim Base Site - SOBAN" within=30
+
+# Friendly (500): the claim spawns a SOBAN Base
+set player rep:SOBAN=500
+acceptcontract Claim Base Site - SOBAN at NST [UNKN] Base Site
+until world chat~"New SOBAN Base constructed" within=120
+until "NST [UNKN] Base Site" npc.booleans~GVK_Site_Base_SOBAN within=60
+until "NST [UNKN] Base Site" contracts.offered~"Restore Base - SOBAN" within=60
+until "NAS [SOBA] Base 1" exists=true within=30
+
+# (d) Damage the Base (three armor blocks and one functional block to half), then Restore it
+get "NAS [SOBA] Base 1" blocks.damaged
+damageblocks NAS [SOBA] Base 1
+expect "NAS [SOBA] Base 1" blocks.damaged>=4
+# The damage calls a defense wave, which spawns round the Decoy: wait for it, so the save in (g) has none pending
+until world grids.all~"NUN [SOBA]" within=60
+removeall NUN [
+acceptcontract Restore Base - SOBAN at NST [UNKN] Base Site
+until world chat~"Repair crews have restored the Base" within=60
+expect "NAS [SOBA] Base 1" blocks.damaged=0
+until "NST [UNKN] Base Site" contracts.offered~"Restore Base - SOBAN (cooling down)" within=30
+until "NST [UNKN] Base Site" npc.booleans~GVK_Site_RestoreCooling within=90
+
+# (g) Save and reload: the board shows what it showed. MES writes its lists one save late (hub #675), so save twice.
+save
+wait 2
+save
+reload
+# A reload in the engine test puts the player back to -1500 with every faction (the save holds 500)
+set player rep:SOBAN=500
+until "NST [UNKN] Base Site" contracts.offered!~"(hostile player nearby)" within=120
+until "NST [UNKN] Base Site" contracts.offered~"Restore Base - SOBAN (cooling down)" within=60
+expect "NST [UNKN] Base Site" contracts.offered~"Deploy Defense Turret - SOBAN" npc.booleans~GVK_Site_Base_SOBAN npc.booleans~GVK_Site_RestoreCooling
+
+# (e) Hostile to SOBAN at 1.5 km: every SOBAN contract turns into a stand-in within a minute; at 2.5 km they come back
+set player rep:SOBAN=-100
+move player "NST [UNKN] Base Site"+1500,0,0
+move player ground
+expect player distance:"NST [UNKN] Base Site"<2000
+until "NST [UNKN] Base Site" npc.booleans~GVK_Site_HostileNear_SOBAN within=60
+until "NST [UNKN] Base Site" contracts.offered~"(hostile player nearby)" within=10
+expect "NST [UNKN] Base Site" contracts.offered!~"Deploy Defense Turret - SOBAN at"
+get "NST [UNKN] Base Site" contracts.offered
+move player "NST [UNKN] Base Site"+2500,0,0
+move player ground
+expect player distance:"NST [UNKN] Base Site">2000
+until "NST [UNKN] Base Site" contracts.offered!~"(hostile player nearby)" within=120
+until "NST [UNKN] Base Site" npc.booleans!~GVK_Site_HostileNear_SOBAN within=90
+set player rep:SOBAN=500
+move player "NST [UNKN] Base Site"+0,0,30
+move player ground
+
+# (f) Kill the Base: its Turrets despawn, the board empties, the 2-hour kill lock starts
+acceptcontract Deploy Defense Turret - SOBAN at NST [UNKN] Base Site
+until world grids.all~"Turret" within=60
+# Its behavior starts a moment after the grid: until it reports in, a despawn order would miss it
+wait 10
+killremote NAS [SOBA] Base 1
+until "NST [UNKN] Base Site" npc.booleans~GVK_Site_KillLock within=60
+until "NST [UNKN] Base Site" contracts.offered=none within=60
+until world grids.all!~"Turret" within=60
+expect "NST [UNKN] Base Site" npc.booleans!~GVK_Site_Base_SOBAN
+
+removeall Decoy
+
+# (h) A site outside KHAANEPH's Territory (Site 02, 21.8 km from its centre; 20 km at the save's KHAANEPH_Influence 200):
+# no Claim until the Influence grows the Territory over it
+removeall NAS [
+removeall NUN [
+removeall NST [UNKN] Base Site
+move player 20056,7456,41793
+move player ground
+set player rep:KHAANEPH=500
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-02
+chat /MES.SSE.GVK-Alliance-PresetBases-Site-SpawnGroup-02
+until "NST [UNKN] Base Site" exists=true within=60
+move player "NST [UNKN] Base Site"+0,0,30
+move player ground
+wait 30
+expect "NST [UNKN] Base Site" contracts.offered!~"Claim Base Site - KHAANEPH"
+chat /MES.Debug.ChangeCounter.KHAANEPH_Influence.700
+until "NST [UNKN] Base Site" contracts.offered~"Claim Base Site - KHAANEPH" within=60
+
+removeall NAS [
+removeall NUN [
+removeall NST [UNKN] Base Site
+# The world saved in (g) holds the Base: save again without it, or the next scenario loads it
+save
