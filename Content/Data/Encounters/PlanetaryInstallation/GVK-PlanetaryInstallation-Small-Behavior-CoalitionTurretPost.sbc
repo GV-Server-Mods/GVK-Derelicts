@@ -19,8 +19,8 @@
 			[TargetData:GVK-Universal-Target-EnemyGAALSIENBeacon]
 			[OverrideTargetData:GVK-Universal-Target-Override-COALITION]
 			[Triggers:GVK-Universal-Trigger-UneditableOnSpawn]
+			[Triggers:GVK-PlanetaryInstallation-Small-Trigger-COALITIONTurretPostBroken]
 			[Triggers:GVK-PlanetaryInstallation-Small-Trigger-COALITIONTurretPostRepaired1]
-			[Triggers:GVK-PlanetaryInstallation-Small-Trigger-COALITIONTurretPostRepaired2]
 			[Triggers:GVK-PlanetaryInstallation-Small-Trigger-COALITIONTurretPostOnSpawn]
 			[Triggers:GVK-PlanetaryInstallation-Small-Trigger-COALITIONTurretPostOnSpawnChat]
 			[Triggers:GVK-PlanetaryInstallation-Small-Trigger-COALITIONTurretPostButtonPress]
@@ -81,7 +81,51 @@
 			[IgnoredAntennaRangeOverride:5000]
 		  </Description>
 		</EntityComponent>
-		<!-- Two conditions, one per block type (turret, sorter): CheckForBlocksOfType is checked apart from the name list. RequiredAnyFunctionalBlockNames itself works (GVK-Settings#674). -->
+		<!-- Repaired arms only after Broken has seen no working turret, so the line follows a real repair whatever state the turret spawns in. -->
+		<!-- Block types, not names: the weapon randomizer replaces "NPC Turret" with an unnamed block (GVK-Settings#674). -->
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-PlanetaryInstallation-Small-Trigger-COALITIONTurretPostBroken</SubtypeId>
+			</Id>
+			<Description>
+			[RivalAI Trigger]
+			[Type:Timer]
+			[UseTrigger:true]
+			[StartsReady:true]
+			[MinCooldownMs:2000]
+			[MaxCooldownMs:2001]
+			[MaxActions:1]
+			[Conditions:GVK-PlanetaryInstallation-Small-Condition-COALITIONTurretPostBroken]
+			[Actions:GVK-PlanetaryInstallation-Small-Action-COALITIONTurretPostBroken]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-PlanetaryInstallation-Small-Condition-COALITIONTurretPostBroken</SubtypeId>
+			</Id>
+			<Description>
+			[RivalAI Condition]
+			[UseConditions:true]
+			[CheckForBlocksOfType:true]
+			[BlocksOfType:MyObjectBuilder_LargeMissileTurret]
+			[BlocksOfType:MyObjectBuilder_ConveyorSorter]
+			[UseFailCondition:true]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-PlanetaryInstallation-Small-Action-COALITIONTurretPostBroken</SubtypeId>
+			</Id>
+			<Description>
+			[RivalAI Action]
+			[Chance:100]
+			[EnableTriggers:true]
+			[EnableTriggerNames:GVK-PlanetaryInstallation-Small-Trigger-COALITIONTurretPostRepaired1]
+			</Description>
+		</EntityComponent>
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
 			<Id>
 				<TypeId>Inventory</TypeId>
@@ -90,7 +134,7 @@
 			<Description>
 			[RivalAI Trigger]
 			[Type:Timer]
-			[UseTrigger:true]
+			[UseTrigger:false]
 			[StartsReady:false]
 			[MinCooldownMs:2000]
 			[MaxCooldownMs:2001]
@@ -109,44 +153,9 @@
 			<Description>
 			[RivalAI Condition]
 			[UseConditions:true]
-			[MatchAnyCondition:false]
 			[CheckForBlocksOfType:true]
 			[BlocksOfType:MyObjectBuilder_LargeMissileTurret]
-			[UseRequiredFunctionalBlocks:true]
-			[RequiredAnyFunctionalBlockNames:NPC Turret]
-			</Description>
-		</EntityComponent>
-		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
-			<Id>
-				<TypeId>Inventory</TypeId>
-				<SubtypeId>GVK-PlanetaryInstallation-Small-Trigger-COALITIONTurretPostRepaired2</SubtypeId>
-			</Id>
-			<Description>
-			[RivalAI Trigger]
-			[Type:Timer]
-			[UseTrigger:true]
-			[StartsReady:false]
-			[MinCooldownMs:2000]
-			[MaxCooldownMs:2001]
-			[MaxActions:1]
-			[Conditions:GVK-PlanetaryInstallation-Small-Condition-COALITIONTurretPostRepaired2]
-			[ActionExecution:All]
-			[Actions:GVK-PlanetaryInstallation-Small-Action-COALITIONTurretPostRepaired]
-			[ToggleWithTriggerProfile:GVK-PlanetaryInstallation-Small-Trigger-COALITIONTurretPostButtonPress]
-			</Description>
-		</EntityComponent>
-		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
-			<Id>
-				<TypeId>Inventory</TypeId>
-				<SubtypeId>GVK-PlanetaryInstallation-Small-Condition-COALITIONTurretPostRepaired2</SubtypeId>
-			</Id>
-			<Description>
-			[RivalAI Condition]
-			[UseConditions:true]
-			[CheckForBlocksOfType:true]
 			[BlocksOfType:MyObjectBuilder_ConveyorSorter]
-			[UseRequiredFunctionalBlocks:true]
-			[RequiredAnyFunctionalBlockNames:NPC Turret]
 			</Description>
 		</EntityComponent>
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
