@@ -229,6 +229,27 @@ namespace GVKDerelicts.Tests
 				return "pressed " + index;
 			});
 
+			// setk places relative to a grid's own axes, and an installation can stand at any heading: this measures along the ground.
+			On("bring", "bring <grid name> to <metres> from <grid name>", "moves the first grid onto the ground that far from the second, on the side it is on now", words =>
+			{
+				string[] parts = string.Join(" ", words).Split(new[] { " to ", " from " }, System.StringSplitOptions.None);
+				if (parts.Length != 3)
+					throw new System.Exception("usage: bring <grid name> to <metres> from <grid name>");
+				var moved = GridNamed(parts[0]);
+				var anchor = GridNamed(parts[2]).WorldAABB.Center;
+				var planet = MyGamePruningStructure.GetClosestPlanet(anchor);
+				if (planet == null)
+					throw new System.Exception("no planet");
+				var up = Vector3D.Normalize(anchor - planet.PositionComp.GetPosition());
+				var away = moved.WorldAABB.Center - anchor;
+				away -= up * away.Dot(up);
+				var spot = planet.GetClosestSurfacePointGlobal(anchor + Vector3D.Normalize(away) * double.Parse(parts[1]));
+				var matrix = moved.WorldMatrix;
+				matrix.Translation = spot + Vector3D.Normalize(spot - planet.PositionComp.GetPosition()) * 3;
+				moved.Teleport(matrix);
+				return "moved";
+			});
+
 			On("removeall", "removeall <text>", "removes every grid whose name holds the text (setk's remove takes one grid)", words =>
 			{
 				string text = string.Join(" ", words);
