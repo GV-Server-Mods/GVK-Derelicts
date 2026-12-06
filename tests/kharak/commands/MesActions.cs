@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Sandbox.ModAPI;
 using VRage.Game.Components;
+using VRage.Game.ModAPI;
 using VRage.ModAPI;
 using VRageMath;
 
@@ -22,7 +23,8 @@ namespace GVKDerelicts.Tests
 		struct Ran
 		{
 			public long Grid;
-			public string Name, Action;
+			public string Name, Action, Target;
+			public double Time;
 		}
 		Action<bool, Action<IMyRemoteControl, string, string, IMyEntity, Vector3D>> watcher;
 
@@ -50,7 +52,31 @@ namespace GVKDerelicts.Tests
 		void Record(IMyRemoteControl remote, string trigger, string action, IMyEntity target, Vector3D waypoint)
 		{
 			if (remote != null && remote.CubeGrid != null)
-				ran.Add(new Ran { Grid = remote.CubeGrid.EntityId, Name = remote.CubeGrid.CustomName, Action = action });
+				ran.Add(new Ran { Grid = remote.CubeGrid.EntityId, Name = remote.CubeGrid.CustomName, Action = action,
+					Target = NameOf(target), Time = MyAPIGateway.Session.ElapsedPlayTime.TotalSeconds });
+		}
+
+		// MES's target is a grid, a block (its grid is named) or a character.
+		static string NameOf(IMyEntity target)
+		{
+			if (target == null)
+				return "none";
+			var block = target as IMyCubeBlock;
+			if (block != null)
+				return block.CubeGrid.CustomName;
+			var grid = target as IMyCubeGrid;
+			if (grid != null)
+				return grid.CustomName;
+			return "character " + target.DisplayName;
+		}
+
+		List<Ran> RunBy(IMyCubeGrid grid)
+		{
+			var list = new List<Ran>();
+			foreach (var entry in ran)
+				if (entry.Grid == grid.EntityId)
+					list.Add(entry);
+			return list;
 		}
 
 		// The actions of the last grid that ran one under this name: an earlier grid with the same name is left out.
@@ -69,6 +95,43 @@ namespace GVKDerelicts.Tests
 
 		protected override void Register()
 		{
+			Adds<IMyCubeGrid>("npc.actions", "every MES action this grid's behavior ran, in order, or none", grid =>
+			{
+				if (watcher == null)
+					throw new Exception("MES did not hand over its API");
+				var list = new List<string>();
+				foreach (var entry in RunBy(grid))
+					list.Add(entry.Action);
+				return list.Count == 0 ? "none" : string.Join(", ", list);
+			});
+
+			// What /MES.IGGB shows as the target. MES keeps no readable copy: StoredSettings.CurrentTargetEntityId on the Remote
+			// Control is only written when the target is cleared (TargetingSystem.Target's setter; AcquireNewTarget sets the
+			// fields directly). The watcher hands over AutoPilot.Targeting.Target with every action, so this is the target the
+			// behavior had at its latest action, before that action ran (a SwitchToReceivedTarget action shows the old one).
+			Adds<IMyCubeGrid>("npc.target", "the grid or character (character <name>) the grid's MES behavior targeted at its latest action, or none", grid =>
+			{
+				var list = RunBy(grid);
+				if (list.Count == 0)
+					throw new Exception(grid.CustomName + " has run no MES action yet");
+				return list[list.Count - 1].Target;
+			});
+			Adds<IMyCubeGrid>("npc.target.age", "seconds since the grid's latest MES action, which npc.target comes from", grid =>
+			{
+				var list = RunBy(grid);
+				if (list.Count == 0)
+					throw new Exception(grid.CustomName + " has run no MES action yet");
+				return MyAPIGateway.Session.ElapsedPlayTime.TotalSeconds - list[list.Count - 1].Time;
+			});
+			Adds<IMyCubeGrid>("npc.targets", "every target the grid's MES behavior had at its actions, in the order first seen", grid =>
+			{
+				var list = new List<string>();
+				foreach (var entry in RunBy(grid))
+					if (!list.Contains(entry.Target))
+						list.Add(entry.Target);
+				return list.Count == 0 ? "none" : string.Join(", ", list);
+			});
+
 			On("actions", "actions <grid name>", "every MES action the grid's behavior ran, in order", words =>
 			{
 				if (watcher == null)
