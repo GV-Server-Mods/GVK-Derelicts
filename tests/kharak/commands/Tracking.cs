@@ -173,6 +173,8 @@ namespace GVKDerelicts.Tests
 
 		static string Summary(Track t)
 		{
+			if (t.Samples == 0)
+				return "no samples (closed or no physics)";
 			return string.Format("{0} s; speed avg {1:0.0} min {2:0.0} max {3:0.0}; {4} hard turns (max {5:0} deg/s), speed in them avg {6} min {7}; height {8:0.0}-{9:0.0} m; tilt max {10:0} deg; longest stop {11} s",
 				t.Samples, t.SpeedSum / Math.Max(1, t.Samples), t.SpeedMin, t.SpeedMax, t.Turns, t.TurnMax,
 				t.Turns == 0 ? "-" : (t.TurnSpeedSum / t.Turns).ToString("0.0"), t.Turns == 0 ? "-" : t.TurnSpeedMin.ToString("0.0"),
