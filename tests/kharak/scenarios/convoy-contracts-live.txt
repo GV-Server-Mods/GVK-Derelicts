@@ -3,7 +3,9 @@
 # Base board costs its collateral, a second convoy contract is refused while the first runs, and the Transport's arrival sends
 # "Transport arrived safely at Sevastopol." and pays the reward and the collateral back into the wallet. Sevastopol (Land)
 # (GVK-ConvoyContracts-Board.sbc): reward 8,000, collateral 8,000. Bringing the Transport next to the Coalition Base stands in
-# for the drive, as in convoy-contracts.txt. setk live cannot read the chat, so each line is checked by what it follows
+# for the drive, as in convoy-contracts.txt: the Transport arrives within 500 m of any powered COALITION NTS grid
+# (GVK-Universal-Target-COALITIONTradeStation), so the arrival trigger, the boolean, the contract's end and the payout run as on
+# a real delivery, about 6 s after the bring, with no content changed for the test. The whole scenario takes about 20 game s. setk live cannot read the chat, so each line is checked by what it follows
 # (the Transport spawning, the arrival boolean), and a shot of the chat area (out/setk/<name>.png) shows it was seen.
 # acceptcontract and refusecontract (tests/kharak/commands/Contracts.cs) run the Accept button's checks, MES's among them. The
 # refusal on the contract screen itself (the click and the message) stays a runbook step: setk live cannot read that screen.

@@ -3,7 +3,8 @@
 Runs the Kharak scenarios that need the real game (setk live test), with setk-live.ini.
 
 .DESCRIPTION
-Takes over the screen while it runs: the game starts in a small window and comes forward for each shot. About 25 minutes.
+Takes over the screen while it runs: the game starts in a small window and comes forward for each shot. The scenarios take about
+2 minutes of game time (D6 46 s, A8 20 s in the engine); the rest is the game starting and loading Kharak.
 Build GVK_Derelicts in Release first: the run tests the deployed Mods\GVK_Derelicts.
 The game compiles the test commands, so its script whitelist applies: this copies commands\*.cs, except the
 engine-only MesTargets.cs, to out\live-commands, which setk-live.ini names.
