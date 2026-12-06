@@ -212,6 +212,23 @@ namespace GVKDerelicts.Tests
 				return found + " lines";
 			});
 
+			// A player's press runs MyButtonPanel.ActivateButton, which raises ButtonPressedTerminalName before the toolbar slot;
+			// MES's ButtonPress triggers listen only to that (Watchers/EventWatcher.cs). setk's toolbar trigger runs the slot alone.
+			On("pressbutton", "pressbutton <index> <grid name>", "presses button <index> (from 0) of the grid's NPC Button as the player", words =>
+			{
+				int index = int.Parse(words[0]);
+				var grid = GridNamed(string.Join(" ", words.GetRange(1, words.Count - 1)));
+				var list = new List<SpaceEngineers.Game.ModAPI.IMyButtonPanel>();
+				MyAPIGateway.TerminalActionsHelper.GetTerminalSystemForGrid(grid).GetBlocksOfType(list, panel => panel.CustomName == "NPC Button");
+				if (list.Count == 0)
+					throw new System.Exception("no NPC Button on " + grid.CustomName);
+				var pressed = Sandbox.Game.MyVisualScriptLogicProvider.ButtonPressedTerminalName;
+				if (pressed == null)
+					throw new System.Exception("nothing listens to button presses");
+				pressed(list[0].CustomName, index, MyAPIGateway.Session.Player.IdentityId, list[0].EntityId);
+				return "pressed " + index;
+			});
+
 			On("removeall", "removeall <text>", "removes every grid whose name holds the text (setk's remove takes one grid)", words =>
 			{
 				string text = string.Join(" ", words);

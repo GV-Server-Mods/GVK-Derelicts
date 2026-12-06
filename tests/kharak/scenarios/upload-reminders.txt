@@ -1,0 +1,54 @@
+# D3 (hub #668): the Research Lab's upload reminders. A button starts a 5-minute upload; the 3-minute reminder comes at 2:00
+# and the 1-minute one at 4:00, each to players within 2 km, while the start line reaches 20 km
+# (GVK-Alliance-ResearchLab-Behavior.sbc). A reset cancels the upload and a new start counts from the new press.
+# pressbutton (tests/kharak/commands) presses the lab's NPC Button as a player does: MES listens to that event, not the toolbar.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+removeall Research Lab
+
+# Zone 1, point 1
+move player 55188,37170,12867
+move player ground
+chat /MES.SPI.GVK-Alliance-ResearchLab-SpawnGroup
+until "Research Lab" exists=true within=60
+rename Research Lab as Lab
+move player Lab+0,0,300
+move player ground
+until world chat~"research lab detected" within=300
+
+# Started from 5 km away: only the start line, no reminder by 4:10
+move player Lab+0,0,5000
+move player ground
+chatmark
+pressbutton 0 Lab
+until world chat~"Established connection to KHAANEPH, upload complete in 5 minutes." within=10
+wait 250
+chatcount 1 upload complete in 5 minutes
+chatcount 0 complete in 3 minutes
+chatcount 0 complete in 1 minute
+
+# Reset before it finishes, then start again from 300 m: the reminders count from the new press
+pressbutton 2 Lab
+until world chat~"Connection reset, upload canceled." within=10
+move player Lab+0,0,300
+move player ground
+chatmark
+pressbutton 1 Lab
+until world chat~"Established connection to SOBAN" within=10
+wait 110
+chatcount 0 complete in 3 minutes
+until world chat~"Upload to SOBAN complete in 3 minutes." within=20
+wait 105
+chatcount 0 complete in 1 minute
+until world chat~"Upload to SOBAN complete in 1 minute." within=30
+until world chat~"Upload to SOBAN complete, shutting down." within=80
+
+# Finished: no stray reminder after it
+wait 130
+chatcount 1 complete in 3 minutes
+chatcount 1 complete in 1 minute
+chatcount 1 complete, shutting down
+
+remove Lab
