@@ -22,7 +22,6 @@ namespace GVKDerelicts.Tests
         // Weapons GVK_Weapons no longer has, waiting on the owner's choice of replacement (GVK-Settings#674).
         static readonly HashSet<string> Pending = new HashSet<string>
         {
-            "LargeMissileTurret/ARYXFlakTurret",
             "LargeMissileTurret/MXA_CoilgunL",
         };
 
