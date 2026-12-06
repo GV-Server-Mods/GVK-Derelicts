@@ -888,7 +888,7 @@
 				[TrueBooleans:GVK_MobilityType_Aircraft]
 			</Description>
 		</EntityComponent>
-		<!-- Action group to set turrets to max range to work around the MES WeaponCore range bug (GVK-Settings#681) -->
+		<!-- Action group to set turrets to max range once, 5 s after spawn (MES 800 m clamp; the 0 m WeaponCore bug, MES #332, is fixed in 2.77.00, GVK-Settings#681) -->
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
 			<Id>
 				<TypeId>Inventory</TypeId>
@@ -901,7 +901,7 @@
 				[StartsReady:false]
 				[MinCooldownMs:5000]
 				[MaxCooldownMs:5001]
-				[MaxActions:3]
+				[MaxActions:1]
 				[Actions:GVK-Universal-Action-WeaponsToMaxRange]
 			</Description>
 		</EntityComponent>

@@ -1,7 +1,7 @@
 # D7 (hub #685): an NPC with a PlayerAndGrid target profile targets a player seated in a powered grid, the player or the grid,
 # as it does once they step out. The Lacewing installation uses GVK-Universal-Target-EnemyPlayerAndGrid3km-DERELICT.
 # npc.target (tests/kharak/commands/MesActions.cs) is the target MES had at the behavior's latest action. The Lacewing's only
-# repeating actions are its three WeaponsToMaxRange timers, 5, 10 and 15 s after its behavior starts, so each case spawns its
+# repeating action is its WeaponsToMaxRange timer, once 5 s after its behavior starts, so each case spawns its
 # own Lacewing and has the powered grid 1 km away before then (bring, tests/kharak/commands).
 # The source save runs survival hunger: over a long run the player starves and respawns far away
 set world FoodConsumptionRate=0
@@ -23,7 +23,7 @@ bring Seat Grid to 1000 from NWS Lacewing
 until "Seat Grid/Battery" working=true within=5
 set "Seat Grid/Cockpit" seated=player
 expect "Seat Grid" distance:"NWS Lacewing"<1100
-until "NWS Lacewing" npc.actions~"WeaponsToMaxRange, GVK-Universal-Action-WeaponsToMaxRange, GVK-Universal-Action-WeaponsToMaxRange" within=120
+until "NWS Lacewing" npc.actions~GVK-Universal-Action-WeaponsToMaxRange within=120
 expect "NWS Lacewing" npc.target!=none
 get "NWS Lacewing" npc.targets
 pilot exit "Seat Grid/Cockpit"
@@ -36,7 +36,7 @@ bring Seat Grid to 1000 from NWS Lacewing
 move player "Seat Grid"+0,0,5
 move player ground
 expect player distance:"NWS Lacewing"<1100
-until "NWS Lacewing" npc.actions~"WeaponsToMaxRange, GVK-Universal-Action-WeaponsToMaxRange, GVK-Universal-Action-WeaponsToMaxRange" within=120
+until "NWS Lacewing" npc.actions~GVK-Universal-Action-WeaponsToMaxRange within=120
 expect "NWS Lacewing" npc.target!=none
 get "NWS Lacewing" npc.targets
 
