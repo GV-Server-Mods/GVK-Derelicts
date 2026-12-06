@@ -1,0 +1,186 @@
+# D1 (hub #649): all 20 Medium wreck groups spawn from Zone 2 with /MES.SPI.<group>, six at a time, and are checked together.
+# Each is a static grid owned by a random NPC builder faction, DERELICT or GAALSIEN (UseRandomBuilderFaction in
+# GVK-PlanetaryInstallation-Medium-SpawnCondition-Wreck-RANDOM; GVK_Settings Factions.sbc makes both Builders),
+# its origin between 5 m below and 60 m above the ground, the beacon MES names Medium Signal, loot in at least one
+# container (loot.blocks, tests/kharak/commands), and every turret with WeaponCore's Neutrals override off. WeaponCore
+# ignores the vanilla TargetNeutrals field (AiTargeting.cs skips neutral factions unless the weapon's Neutrals is on).
+# No underground check on blocks: the game measures it against the planet's height map, and these wrecks sit in the
+# hole MES cuts for them (CutVoxelsAtAirtightCells) and 2-10 m low on purpose, so 0-100% of their blocks read as underground.
+# MES places an installation a few km from the player and finds no room after four or five in one spot (Could Not
+# Generate Path / Coords in its log), so each group of a batch spawns from its own point, 6 km apart on the Zone 2 ring (setup-places.txt).
+# Any error in the game log fails the scenario.
+# Written from the spawn group file and the prefabs: when a group is added, add its lines the same way.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+
+# Batch 1
+move player 40145,37004,3687
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Mobile Utility Platform
+until "NWM Mobile Utility Platform" exists=true within=60
+move player 39418,31074,3255
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Mobile Shipyard
+until "NWM Mobile Shipyard" exists=true within=60
+move player 38467,25205,3986
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Armed Mining Tender
+until "NWM Armed Mining Tender" exists=true within=60
+move player 37331,19627,5850
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Military Missile Frigate
+until "NWM Military Missile Frigate" exists=true within=60
+move player 36053,14558,8775
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Military Enforcer
+until "NWM Military Enforcer" exists=true within=60
+move player 34684,10196,12645
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Salvage Carrier 2
+until "NWM Salvage Carrier 2" exists=true within=60
+expect "NWM Mobile Utility Platform" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM Mobile Utility Platform/Beacon" CustomName="Medium Signal"
+expect "NWM Mobile Utility Platform/Turret" WC_Neutrals=false
+expect "NWM Mobile Shipyard" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM Mobile Shipyard/Beacon" CustomName="Medium Signal"
+expect "NWM Mobile Shipyard/Turret" WC_Neutrals=false
+expect "NWM Armed Mining Tender" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM Armed Mining Tender/Beacon" CustomName="Medium Signal"
+expect "NWM Armed Mining Tender/Turret" WC_Neutrals=false
+expect "NWM Military Missile Frigate" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM Military Missile Frigate/Beacon" CustomName="Medium Signal"
+expect "NWM Military Missile Frigate/Turret" WC_Neutrals=false
+expect "NWM Military Enforcer" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM Military Enforcer/Beacon" CustomName="Medium Signal"
+expect "NWM Military Enforcer/Turret" WC_Neutrals=false
+expect "NWM Salvage Carrier 2" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM Salvage Carrier 2/Beacon" CustomName="Medium Signal"
+expect "NWM Salvage Carrier 2/Turret" WC_Neutrals=false
+remove "NWM Mobile Utility Platform" "NWM Mobile Shipyard" "NWM Armed Mining Tender" "NWM Military Missile Frigate" "NWM Military Enforcer" "NWM Salvage Carrier 2"
+expect "NWM Mobile Utility Platform" exists=false within=10
+expect "NWM Mobile Shipyard" exists=false within=10
+expect "NWM Armed Mining Tender" exists=false within=10
+expect "NWM Military Missile Frigate" exists=false within=10
+expect "NWM Military Enforcer" exists=false within=10
+expect "NWM Salvage Carrier 2" exists=false within=10
+
+# Batch 2
+move player 40145,37004,3687
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Red Cruiser
+until "NWM Red Cruiser" exists=true within=60
+move player 39418,31074,3255
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Bulk Freighter
+until "NWM Bulk Freighter" exists=true within=60
+move player 38467,25205,3986
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-BlueAmbassadorExplorer
+until "NWM Ambassador Explorer" exists=true within=60
+move player 37331,19627,5850
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM LCC Freighter
+until "NWM LCC Freighter" exists=true within=60
+move player 36053,14558,8775
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Storage Depot
+until "NWM Storage Depot" exists=true within=60
+move player 34684,10196,12645
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Manufacturing Facility
+until "NWM Manufacturing Facility" exists=true within=60
+expect "NWM Red Cruiser" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM Red Cruiser/Beacon" CustomName="Medium Signal"
+expect "NWM Red Cruiser/Turret" WC_Neutrals=false
+expect "NWM Bulk Freighter" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM Bulk Freighter/Beacon" CustomName="Medium Signal"
+expect "NWM Bulk Freighter/Turret" WC_Neutrals=false
+expect "NWM Ambassador Explorer" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM Ambassador Explorer/Beacon" CustomName="Medium Signal"
+expect "NWM LCC Freighter" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM LCC Freighter/Beacon" CustomName="Medium Signal"
+expect "NWM LCC Freighter/Turret" WC_Neutrals=false
+expect "NWM Storage Depot" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM Storage Depot/Beacon" CustomName="Medium Signal"
+expect "NWM Storage Depot/Turret" WC_Neutrals=false
+expect "NWM Manufacturing Facility" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM Manufacturing Facility/Beacon" CustomName="Medium Signal"
+expect "NWM Manufacturing Facility/Turret" WC_Neutrals=false
+remove "NWM Red Cruiser" "NWM Bulk Freighter" "NWM Ambassador Explorer" "NWM LCC Freighter" "NWM Storage Depot" "NWM Manufacturing Facility"
+expect "NWM Red Cruiser" exists=false within=10
+expect "NWM Bulk Freighter" exists=false within=10
+expect "NWM Ambassador Explorer" exists=false within=10
+expect "NWM LCC Freighter" exists=false within=10
+expect "NWM Storage Depot" exists=false within=10
+expect "NWM Manufacturing Facility" exists=false within=10
+
+# Batch 3
+move player 40145,37004,3687
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Processing Plant
+until "NWM Processing Plant" exists=true within=60
+move player 39418,31074,3255
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Ore Processing Facility
+until "NWM Ore Processing Facility" exists=true within=60
+move player 38467,25205,3986
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Shipping Platform
+until "NWM Shipping Platform" exists=true within=60
+move player 37331,19627,5850
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Regional Headquarters
+until "NWM Regional Headquarters" exists=true within=60
+move player 36053,14558,8775
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Military Barracks
+until "NWM Military Barracks" exists=true within=60
+move player 34684,10196,12645
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Military Watchtower
+until "NWM Military Watchtower" exists=true within=60
+expect "NWM Processing Plant" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM Processing Plant/Beacon" CustomName="Medium Signal"
+expect "NWM Processing Plant/Turret" WC_Neutrals=false
+expect "NWM Ore Processing Facility" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM Ore Processing Facility/Beacon" CustomName="Medium Signal"
+expect "NWM Ore Processing Facility/Turret" WC_Neutrals=false
+expect "NWM Shipping Platform" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM Shipping Platform/Beacon" CustomName="Medium Signal"
+expect "NWM Shipping Platform/Turret" WC_Neutrals=false
+expect "NWM Regional Headquarters" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM Regional Headquarters/Beacon" CustomName="Medium Signal"
+expect "NWM Regional Headquarters/Turret" WC_Neutrals=false
+expect "NWM Military Barracks" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM Military Barracks/Beacon" CustomName="Medium Signal"
+expect "NWM Military Barracks/Turret" WC_Neutrals=false
+expect "NWM Military Watchtower" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM Military Watchtower/Beacon" CustomName="Medium Signal"
+expect "NWM Military Watchtower/Turret" WC_Neutrals=false
+remove "NWM Processing Plant" "NWM Ore Processing Facility" "NWM Shipping Platform" "NWM Regional Headquarters" "NWM Military Barracks" "NWM Military Watchtower"
+expect "NWM Processing Plant" exists=false within=10
+expect "NWM Ore Processing Facility" exists=false within=10
+expect "NWM Shipping Platform" exists=false within=10
+expect "NWM Regional Headquarters" exists=false within=10
+expect "NWM Military Barracks" exists=false within=10
+expect "NWM Military Watchtower" exists=false within=10
+
+# Batch 4
+move player 40145,37004,3687
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Pirate Stronghold
+until "NWM Pirate Stronghold" exists=true within=60
+move player 39418,31074,3255
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Rusted Colony Ship
+until "NWM Rusted Colony Ship" exists=true within=60
+expect "NWM Pirate Stronghold" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM Pirate Stronghold/Beacon" CustomName="Medium Signal"
+expect "NWM Pirate Stronghold/Turret" WC_Neutrals=false
+expect "NWM Rusted Colony Ship" static=true owner.type=Builder altitude>-5 altitude<60 loot.blocks>0
+expect "NWM Rusted Colony Ship/Beacon" CustomName="Medium Signal"
+remove "NWM Pirate Stronghold" "NWM Rusted Colony Ship"
+expect "NWM Pirate Stronghold" exists=false within=10
+expect "NWM Rusted Colony Ship" exists=false within=10
