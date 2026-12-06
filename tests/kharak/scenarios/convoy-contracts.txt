@@ -1,0 +1,122 @@
+# A8 (hub #675, #644): Convoy Contracts on the Coalition Base board (NTS [COAL] Base, Zone 0). Its contract block offers four
+# routes (GVK-ConvoyContracts-Board.sbc), one at a time: accepting one starts its event group (Content/Data/Encounters/Convoy/
+# Contracts/), whose Spawn event sends the Transport and sets GVK_ConvoyContractActive, which every convoy mission needs false
+# to be accepted. Arrived ends the contract in success; Lost (every Transport destroyed or despawned by MES) or the 3-minute
+# Watchdog in failure. With no active contract the board refreshes every 10 minutes. A Transport arrives within 500 m of a
+# powered COALITION NTS grid (GVK-Universal-Target-COALITIONTradeStation), so bringing it next to the Coalition Base stands in
+# for the drive to Sevastopol.
+# acceptcontract and contracts.* (tests/kharak/commands/Contracts.cs) take a contract as the Accept button does and read how
+# each ended; mesdespawn (MesActions.cs) runs /MES.Debug.DeleteGrid. The time-out is checked by its length (180 minutes
+# left on accepting, contracts.minutes) and by failing the contract as the game's timer does (timeoutcontract), not by
+# waiting 3 hours.
+# Finding (hub #675): each route's Abandoned template ([Tags:Abandoned@{InstanceId}], [Tags:Failed@{InstanceId}]) has UseEvent
+# true, no conditions and a 0 to 1 ms cooldown, so MES runs it on its first event pass, with Spawn (EventManager.ProcessEvents
+# checks no tags). It clears GVK_ConvoyContractActive and removes the event group: every other convoy contract can be
+# accepted, and no arrival, loss or watchdog ends the contract. fails holds those checks (convoyflag, contractended) until it
+# is fixed, each after the time the fixed contract would take to end; dropcontract abandons a contract the finding leaves
+# active, so the next part starts clean either way.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+removeall NCS [COAL] Cargo Cruiser
+removeall NUN [GAAL]
+removeall NTS [COAL] Base
+
+# Zone 0: a fresh Coalition Base (its static encounter reset) and its board
+move player 61801,28033,38449
+move player ground
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounter-TradeStations-SpawnGroup-COALITIONBase
+until "NTS [COAL] Base" exists=true within=300
+until "NTS [COAL] Base" contracts.offered="Convoy Contract - Sevastopol (Land), Convoy Contract - Sevastopol Heavy (Land), Convoy Contract - Mastodon (Land), Convoy Contract - Sevastopol (Air)" within=600
+
+# (a) Sevastopol (Land): its Transport comes, and the flag that closes the other convoy contracts is set
+acceptcontract Convoy Contract - Sevastopol (Land) at NTS [COAL] Base
+until world chat~"A transport is ready for escort from Crossroads to Sevastopol" within=60
+expect "NCS [COAL] Cargo Cruiser" exists=true
+wait 5
+fails convoyflag GVK_ConvoyContractActive
+
+# (c) Save and reload mid-contract, the Transport 1 km out so it drives with the player near. MES writes its contract lists
+# (MES-ActiveContracts, MES-ContractsForRemoval) from GetObjectBuilder through InvokeOnGameThread, after the save is written,
+# so a save holds the lists as they were at the save before it: two saves, as a server's autosaves give it. After the
+# reload MES clears its old board and, with this contract active, the board stays empty.
+removeall NUN [GAAL]
+bring NCS [COAL] Cargo Cruiser to 1000 from NTS [COAL] Base
+save
+wait 2
+save
+reload
+expect "NTS [COAL] Base" contracts.active="Convoy Contract - Sevastopol (Land)" contracts.offered=none
+until "NCS [COAL] Cargo Cruiser" speed>2 within=120
+
+# (b, single) It arrives: the contract succeeds
+removeall NUN [GAAL]
+bring NCS [COAL] Cargo Cruiser to 300 from NTS [COAL] Base
+until world chat~"Transport arrived safely at Sevastopol." within=90
+expect world convoy.booleans~GVK_TransportArrived_A
+wait 60
+fails contractended finished Convoy Contract - Sevastopol (Land)
+dropcontract Convoy Contract - Sevastopol (Land)
+removeall NCS [COAL] Cargo Cruiser
+removeall NUN [GAAL]
+until "NTS [COAL] Base" contracts.offered="Convoy Contract - Sevastopol (Land), Convoy Contract - Sevastopol Heavy (Land), Convoy Contract - Mastodon (Land), Convoy Contract - Sevastopol (Air)" within=660
+
+# (e) Abandoned: the board offers convoy contracts again within 10 minutes
+acceptcontract Convoy Contract - Mastodon (Land) at NTS [COAL] Base
+until "NCS [COAL] Cargo Cruiser" exists=true within=60
+abandoncontract Convoy Contract - Mastodon (Land)
+expect "NTS [COAL] Base" contracts.ended~"Convoy Contract - Mastodon (Land) abandoned"
+removeall NCS [COAL] Cargo Cruiser
+removeall NUN [GAAL]
+until "NTS [COAL] Base" contracts.offered="Convoy Contract - Sevastopol (Land), Convoy Contract - Sevastopol Heavy (Land), Convoy Contract - Mastodon (Land), Convoy Contract - Sevastopol (Air)" within=660
+
+# (d) An MES despawn of the Transport fails the contract within about a minute
+# The chat lines are in the log from before: each part waits for its own grids instead
+acceptcontract Convoy Contract - Sevastopol (Land) at NTS [COAL] Base
+until "NCS [COAL] Cargo Cruiser" exists=true within=60
+mesdespawn NCS [COAL] Cargo Cruiser
+until "NCS [COAL] Cargo Cruiser" exists=false within=30
+wait 90
+fails contractended failed Convoy Contract - Sevastopol (Land)
+dropcontract Convoy Contract - Sevastopol (Land)
+removeall NUN [GAAL]
+
+# (b) Sevastopol Heavy, one Transport destroyed and the other arriving: success, and no failure after the earlier one
+acceptcontract Convoy Contract - Sevastopol Heavy (Land) at NTS [COAL] Base
+until world chat~"A Convoy is ready for escort to Sevastopol" within=60
+wait 10
+number NCS [COAL] Cargo Cruiser
+expect "NCS [COAL] Cargo Cruiser 2" exists=true
+damage "NCS [COAL] Cargo Cruiser 2/NPC Remote" 1000000
+removeall NUN [GAAL]
+bring NCS [COAL] Cargo Cruiser 1 to 300 from NTS [COAL] Base
+until world convoy.booleans~GVK_TransportArrived_A_Double within=90
+wait 60
+fails contractended finished Convoy Contract - Sevastopol Heavy (Land)
+dropcontract Convoy Contract - Sevastopol Heavy (Land)
+removeall NCS [COAL] Cargo Cruiser
+removeall NUN [GAAL]
+
+# (e) Timed out: 180 minutes on accepting, and failing it as the timer does brings the board back within 10 minutes
+acceptcontract Convoy Contract - Mastodon (Land) at NTS [COAL] Base
+expect "NTS [COAL] Base" contracts.active="Convoy Contract - Mastodon (Land)" contracts.minutes>=178
+until "NCS [COAL] Cargo Cruiser" exists=true within=60
+timeoutcontract Convoy Contract - Mastodon (Land)
+expect "NTS [COAL] Base" contracts.ended~"Convoy Contract - Mastodon (Land) failed"
+removeall NCS [COAL] Cargo Cruiser
+removeall NUN [GAAL]
+until "NTS [COAL] Base" contracts.offered="Convoy Contract - Sevastopol (Land), Convoy Contract - Sevastopol Heavy (Land), Convoy Contract - Mastodon (Land), Convoy Contract - Sevastopol (Air)" within=660
+
+# (b) Sevastopol Heavy with both Transports destroyed: failed
+acceptcontract Convoy Contract - Sevastopol Heavy (Land) at NTS [COAL] Base
+wait 20
+number NCS [COAL] Cargo Cruiser
+expect "NCS [COAL] Cargo Cruiser 2" exists=true
+damage "NCS [COAL] Cargo Cruiser 1/NPC Remote" 1000000
+damage "NCS [COAL] Cargo Cruiser 2/NPC Remote" 1000000
+wait 90
+fails contractended failed Convoy Contract - Sevastopol Heavy (Land)
+dropcontract Convoy Contract - Sevastopol Heavy (Land)
+
+removeall NCS [COAL] Cargo Cruiser
+removeall NUN [GAAL]

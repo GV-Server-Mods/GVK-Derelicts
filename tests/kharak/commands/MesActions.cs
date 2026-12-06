@@ -27,6 +27,7 @@ namespace GVKDerelicts.Tests
 			public double Time;
 		}
 		Action<bool, Action<IMyRemoteControl, string, string, IMyEntity, Vector3D>> watcher;
+		Action<string, MatrixD, long, ulong> chatCommand;
 
 		public override void LoadData()
 		{
@@ -47,6 +48,7 @@ namespace GVKDerelicts.Tests
 				return;
 			watcher = (Action<bool, Action<IMyRemoteControl, string, string, IMyEntity, Vector3D>>)api["BehaviorTriggerActivationWatcher"];
 			watcher(true, Record);
+			chatCommand = (Action<string, MatrixD, long, ulong>)api["ChatCommand"];
 		}
 
 		void Record(IMyRemoteControl remote, string trigger, string action, IMyEntity target, Vector3D waypoint)
@@ -138,6 +140,31 @@ namespace GVKDerelicts.Tests
 					throw new Exception("MES did not hand over its API");
 				var list = ActionsOf(string.Join(" ", words));
 				return list.Count == 0 ? "none" : string.Join(", ", list);
+			});
+
+			// /MES.Debug.DeleteGrid removes the first grid on the camera's line as an MES despawn (DespawnMES triggers run). The
+			// API hands MES the camera: here at the grid's centre, looking away from the planet, so no grid below is on the line.
+			On("mesdespawn", "mesdespawn <grid name>", "MES despawns the grid as /MES.Debug.DeleteGrid does", words =>
+			{
+				if (chatCommand == null)
+					throw new Exception("MES did not hand over its API");
+				string name = string.Join(" ", words);
+				IMyCubeGrid grid = null;
+				MyAPIGateway.Entities.GetEntities(null, e =>
+				{
+					var found = e as IMyCubeGrid;
+					if (found != null && found.CustomName == name)
+						grid = found;
+					return false;
+				});
+				if (grid == null)
+					throw new Exception("no grid named " + name);
+				var centre = grid.WorldAABB.Center;
+				var planet = Sandbox.Game.Entities.MyGamePruningStructure.GetClosestPlanet(centre);
+				var up = planet == null ? Vector3D.Up : Vector3D.Normalize(centre - planet.PositionComp.WorldAABB.Center);
+				var player = MyAPIGateway.Session.Player;
+				chatCommand("/MES.Debug.DeleteGrid", MatrixD.CreateWorld(centre, up, Vector3D.CalculatePerpendicularVector(up)), player.IdentityId, player.SteamUserId);
+				return name + " sent";
 			});
 
 			// GVK's defeat (GVK-Universal-TriggerGroup-DefeatedAndAttacked): one explosion effect action, Blue for GAALSIEN and
