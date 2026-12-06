@@ -39,12 +39,18 @@ namespace GVKDerelicts.Tests
 		{
 			Adds<IMyCubeGrid>("npc.mode", "the grid's MES behavior mode (Init, ApproachTarget, WaitingForTarget...)", grid =>
 			{
-				int mode = Read(grid).Mode;
+				var stored = Read(grid);
+				if (stored == null)
+					return "unsaved";
+				int mode = stored.Mode;
 				return mode >= 0 && mode < Modes.Length ? Modes[mode] : mode.ToString();
 			});
 			Adds<IMyCubeGrid>("npc.counters", "the grid's MES behavior counters, as name=value, sorted", grid =>
 			{
-				var counters = Read(grid).StoredCustomCounters;
+				var stored = Read(grid);
+				if (stored == null)
+					return "unsaved";
+				var counters = stored.StoredCustomCounters;
 				if (counters == null || counters.Count == 0)
 					return "none";
 				var list = new List<string>();
@@ -55,7 +61,10 @@ namespace GVKDerelicts.Tests
 			});
 			Adds<IMyCubeGrid>("npc.booleans", "the grid's MES behavior booleans that are true, sorted", grid =>
 			{
-				var booleans = Read(grid).StoredCustomBooleans;
+				var stored = Read(grid);
+				if (stored == null)
+					return "unsaved";
+				var booleans = stored.StoredCustomBooleans;
 				var list = new List<string>();
 				if (booleans != null)
 					foreach (var pair in booleans)
@@ -66,6 +75,7 @@ namespace GVKDerelicts.Tests
 			});
 		}
 
+		// null until MES has saved the behavior once (each value then reads unsaved, so until can wait for it)
 		Stored Read(IMyCubeGrid grid)
 		{
 			blocks.Clear();
@@ -78,7 +88,7 @@ namespace GVKDerelicts.Tests
 					continue;
 				return MyAPIGateway.Utilities.SerializeFromBinary<Stored>(Convert.FromBase64String(data));
 			}
-			throw new Exception("no Remote Control on " + grid.CustomName + " holds MES behavior settings yet");
+			return null;
 		}
 	}
 }
