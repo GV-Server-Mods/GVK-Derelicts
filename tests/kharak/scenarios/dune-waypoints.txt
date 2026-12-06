@@ -10,7 +10,10 @@
 set world FoodConsumptionRate=0
 set player food=100
 chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
-removeall NUN [
+# Every NPC and wreck first: a far move with NPCs loaded can crash the engine on NaN thrust
+removeall N
+removeall Large Grid
+removeall Small Grid
 removeall Target Grid
 removeall Wall
 
