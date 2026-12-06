@@ -82,7 +82,7 @@
 		  </Description>
 		</EntityComponent>
 		<!-- Repaired arms only after Broken has seen no working turret, so the line follows a real repair whatever state the turret spawns in. -->
-		<!-- Block types, not names: the weapon randomizer replaces "NPC Turret" with an unnamed block (GVK-Settings#674). -->
+		<!-- Block types, not names: the prefab's "NPC Turret" is LargeMissileTurret/GVK_AvengerGatlingTurret_NPC, which has no definition, so the game swaps in the ConveyorSorter Avenger at spawn and drops the name (GVK-Settings#674). -->
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
 			<Id>
 				<TypeId>Inventory</TypeId>
