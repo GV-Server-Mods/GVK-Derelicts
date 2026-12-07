@@ -1,0 +1,62 @@
+# G5 (hub #422): Hydrogen from Rusty's store into a ship docked by a Trade-mode connector. The store's grid
+# (NTS [COAL] Rustys, GVK-StaticEncounters-TradeStations-SpawnGroup-Rustys) has Trade-mode connectors, Connector (pad) among
+# them, facing up; GVK-Store-TriggerGroup-UpdateStores stocks Store-Rustys from GVK-Store-StoreProfile-Rustys, which requires
+# Gas_HydrogenOffer. With the ship docked, the store screen's target arrows step past the suit to the ship's inventories
+# (MyStoreBlock.GetConnectedGridInventories). A Hydrogen buy into a tank must fit its free space or it fails whole; into
+# any other block it is WrongInventory (MyStoreBlock.BuyGasInternal). One unit is 1,000 L. Half full, the Large Grid Small
+# Hydrogen Tank has room for 555 units (gas.room): it holds about 1,111,111 L in this world, not Keen's 1,000,000.
+# storebuy, store.* and dock (tests/kharak/commands/StoreBuy.cs, engine only) buy as the screen's Buy button does, read what
+# the screen lists, and put the ship's connector against the pad's. Whether the store opens from a seated cockpit stays an
+# in-game check (the screen).
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+expect world GameMode=Survival
+removeall NTS [COAL] Rustys
+removeall Ship
+
+# Zone 0: a fresh Rusty's (its static encounter reset), stocked by its behavior
+move player 61700,27100,38300
+move player ground
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounters-TradeStations-SpawnGroup-Rustys
+until "NTS [COAL] Rustys" exists=true within=300
+until "NTS [COAL] Rustys/Store-Rustys" store.offers~"Hydrogen x" within=300
+# The offer is 1 credit a unit (CustomPrice 1 at 115-135 %)
+expect "NTS [COAL] Rustys/Store-Rustys" store.offers~"Hydrogen x" store.offers~"@1, "
+
+# The player's ship: a connector facing down, a half-full Hydrogen tank and a cargo container, docked on the pad and locked
+build Ship Connector@0,0,0:Down,Forward LargeHydrogenTankSmall@0,1,0 LargeBlockSmallContainer@1,1,0 at=61900,27100,38300 ship owner=player noplate fill=50
+expect "Ship/Small Hydrogen Tank" fill=50
+until "NTS [COAL] Rustys/Store-Rustys" store.targets!=waiting within=5
+expect "NTS [COAL] Rustys/Store-Rustys" store.targets=suit
+dock Ship/Connector at NTS [COAL] Rustys/Connector (pad)
+pin Ship
+until Ship/Connector status=Connectable within=5
+press Ship/Connector Lock
+until Ship/Connector attached=true within=5
+expect "NTS [COAL] Rustys/Connector (pad)" status=Connected
+until "NTS [COAL] Rustys/Store-Rustys" store.targets!=waiting within=5
+expect "NTS [COAL] Rustys/Store-Rustys" store.targets~"Ship/Small Hydrogen Tank" store.targets~"Ship/Small Cargo Container"
+expect "Ship/Small Hydrogen Tank" gas.room=555
+set player balance=100000
+
+# More than the tank's free space fails, with no partial fill and no charge
+storebuy Hydrogen 556 at NTS [COAL] Rustys/Store-Rustys to Ship/Small Hydrogen Tank
+until world store.result=NotEnoughSpaceInTank within=5
+expect "Ship/Small Hydrogen Tank" fill=50
+expect player balance=100000
+
+# An amount that fits fills the tank and is charged
+storebuy Hydrogen 555 at NTS [COAL] Rustys/Store-Rustys to Ship/Small Hydrogen Tank
+until world store.result=Success within=5
+expect "Ship/Small Hydrogen Tank" gas.room=0
+expect "Ship/Small Hydrogen Tank" fill>99
+expect player balance=99445
+
+# A cargo container is the wrong inventory for gas
+storebuy Hydrogen 1 at NTS [COAL] Rustys/Store-Rustys to Ship/Small Cargo Container
+until world store.result=WrongInventory within=5
+expect player balance=99445
+
+press Ship/Connector Unlock
+remove Ship

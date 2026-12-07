@@ -21,6 +21,8 @@ namespace GVKDerelicts.Tests
 		const double HardTurn = 15;
 		readonly Dictionary<long, Track> tracks = new Dictionary<long, Track>();
 		IMyCubeGrid obstacle;
+		// The cliff top's distance from the planet's centre, once cliffsite has put a Unit at a cliff
+		double cliffTop = double.NaN;
 		int tick;
 
 		class Track
@@ -31,7 +33,7 @@ namespace GVKDerelicts.Tests
 			public bool Touching;
 			public double Closest = double.MaxValue;
 			public double SpeedSum, SpeedMin = double.MaxValue, SpeedMax, TurnSpeedSum, TurnSpeedMin = double.MaxValue;
-			public double HeightMin = double.MaxValue, HeightMax, TiltMax, TurnMax;
+			public double HeightMin = double.MaxValue, HeightMax, TiltMax, TurnMax, OverTop = double.MinValue;
 			public Vector3D Heading;
 		}
 
@@ -147,6 +149,51 @@ namespace GVKDerelicts.Tests
 				return string.Format("relief {0:0} m, steepest {1:0} deg", high - low, MathHelper.ToDegrees(Math.Atan(steepest / 25)));
 			});
 
+			// Where a cliff is (runbook C27 (b)): the steepest 10 m step in a 300 m square round the player
+			Adds<IMySession>("ground.cliff", "the steepest 10 m step of ground in a 300 m square round the player: foot x,y,z, top x,y,z and the rise in metres", session =>
+			{
+				Vector3D foot, top;
+				double rise = Cliff(MyAPIGateway.Session.Player.GetPosition(), out foot, out top);
+				return string.Format("foot {0:0},{1:0},{2:0} top {3:0},{4:0},{5:0} rise {6:0.0} m", foot.X, foot.Y, foot.Z, top.X, top.Y, top.Z, rise);
+			});
+
+			On("cliffsite", "cliffsite <unit grid name> <metres before> <bait grid name> <metres beyond> at <x,y,z>", "finds the cliff as ground.cliff does round x,y,z and puts the Unit on the ground that far before its foot, facing it, and the bait grid that far past its top, so the Unit's way to the bait runs up the face", words =>
+			{
+				const string usage = "usage: cliffsite <unit grid name> <metres before> <bait grid name> <metres beyond> at <x,y,z>";
+				int at = words.LastIndexOf("at");
+				if (at < 0 || at != words.Count - 2)
+					throw new Exception(usage);
+				string[] xyz = words[at + 1].Split(',');
+				var near = new Vector3D(double.Parse(xyz[0]), double.Parse(xyz[1]), double.Parse(xyz[2]));
+				words = words.GetRange(0, at);
+				int first = -1, second = -1;
+				double before = 0, beyond = 0, number;
+				for (int i = 0; i < words.Count; i++)
+					if (double.TryParse(words[i], out number))
+					{
+						if (first < 0) { first = i; before = number; }
+						else if (second < 0) { second = i; beyond = number; }
+					}
+				if (first < 1 || second != words.Count - 1)
+					throw new Exception(usage);
+				var unit = GridNamed(string.Join(" ", words.GetRange(0, first)));
+				var bait = GridNamed(string.Join(" ", words.GetRange(first + 1, second - first - 1)));
+				Vector3D foot, top;
+				double rise = Cliff(near, out foot, out top);
+				var planet = MyGamePruningStructure.GetClosestPlanet(foot);
+				var up = Vector3D.Normalize(foot - planet.PositionComp.WorldAABB.Center);
+				var across = top - foot;
+				var ahead = Vector3D.Normalize(across - Vector3D.Dot(across, up) * up);
+				Put(unit, foot - ahead * before, ahead, planet);
+				Put(bait, top + ahead * beyond, -ahead, planet);
+				cliffTop = Vector3D.Distance(top, planet.PositionComp.WorldAABB.Center);
+				foreach (var t in tracks.Values)
+					t.OverTop = double.MinValue;
+				return string.Format("{0} {1} m before a {2:0} m step, {3} {4} m past it", unit.CustomName, before, rise, bait.CustomName, beyond);
+			});
+
+			// Scenarios print only failures: this puts the numbers where setk sim log reads them
+
 			// Scenarios print only failures: this puts the numbers where setk sim log reads them
 			On("tracklog", "tracklog <label>", "writes each tracked grid's track.summary to the game log as GVK_Derelicts track <label>: <grid>: <summary>", words =>
 			{
@@ -169,6 +216,72 @@ namespace GVKDerelicts.Tests
 			Adds<IMyCubeGrid>("track.height.max", "highest metres from the grid's centre down to the ground", grid => Math.Round(Of(grid).HeightMax, 1));
 			Adds<IMyCubeGrid>("track.tilt.max", "most degrees between the Remote Control's up and straight up", grid => Math.Round(Of(grid).TiltMax, 1));
 			Adds<IMyCubeGrid>("track.stop", "longest run of seconds below 1 m/s along the ground", grid => Of(grid).LongestStop);
+			Adds<IMyCubeGrid>("track.overtop", "the most metres the grid's centre rose above the level of the cliff top since cliffsite (negative: it stayed below), or -9999 before a sample after a cliffsite", grid =>
+				Of(grid).OverTop == double.MinValue ? -9999 : Math.Round(Of(grid).OverTop, 1));
+		}
+
+		// The steepest 10 m step in a 300 m square round a point, sampled every 10 m: its rise, low point and high point
+		static double Cliff(Vector3D centre, out Vector3D foot, out Vector3D top)
+		{
+			var planet = MyGamePruningStructure.GetClosestPlanet(centre);
+			var middle = planet.PositionComp.WorldAABB.Center;
+			var up = Vector3D.Normalize(centre - middle);
+			var east = Vector3D.CalculatePerpendicularVector(up);
+			var north = Vector3D.Cross(up, east);
+			var points = new Vector3D[31, 31];
+			for (int x = 0; x < 31; x++)
+				for (int y = 0; y < 31; y++)
+				{
+					var point = centre + east * ((x - 15) * 10) + north * ((y - 15) * 10);
+					points[x, y] = planet.GetClosestSurfacePointGlobal(ref point);
+				}
+			double rise = 0;
+			foot = top = centre;
+			for (int x = 0; x < 31; x++)
+				for (int y = 0; y < 31; y++)
+					for (int d = 0; d < 2; d++)
+					{
+						int nx = x + (d == 0 ? 1 : 0), ny = y + (d == 1 ? 1 : 0);
+						if (nx > 30 || ny > 30)
+							continue;
+						double a = Vector3D.Distance(points[x, y], middle), b = Vector3D.Distance(points[nx, ny], middle);
+						if (Math.Abs(a - b) <= rise)
+							continue;
+						rise = Math.Abs(a - b);
+						foot = a < b ? points[x, y] : points[nx, ny];
+						top = a < b ? points[nx, ny] : points[x, y];
+					}
+			return rise;
+		}
+
+		// A grid on the ground at a spot, its forward along the ground, standing still
+		static void Put(IMyCubeGrid grid, Vector3D spot, Vector3D forward, MyPlanet planet)
+		{
+			var ground = planet.GetClosestSurfacePointGlobal(ref spot);
+			var up = Vector3D.Normalize(ground - planet.PositionComp.WorldAABB.Center);
+			var flat = Vector3D.Normalize(forward - Vector3D.Dot(forward, up) * up);
+			double lift = grid.WorldAABB.HalfExtents.Length() * 0.6 + 1;
+			if (grid.Physics != null)
+			{
+				grid.Physics.LinearVelocity = Vector3.Zero;
+				grid.Physics.AngularVelocity = Vector3.Zero;
+			}
+			grid.Teleport(MatrixD.CreateWorld(ground + up * lift, flat, up));
+		}
+
+		static IMyCubeGrid GridNamed(string name)
+		{
+			IMyCubeGrid found = null;
+			MyAPIGateway.Entities.GetEntities(null, e =>
+			{
+				var grid = e as IMyCubeGrid;
+				if (grid != null && grid.CustomName == name)
+					found = grid;
+				return false;
+			});
+			if (found == null)
+				throw new Exception("no grid named " + name);
+			return found;
 		}
 
 		static string Summary(Track t)
@@ -214,6 +327,8 @@ namespace GVKDerelicts.Tests
 			double tilt = MathHelper.ToDegrees(Math.Acos(MathHelper.Clamp(Vector3D.Dot(t.Remote.WorldMatrix.Up, up), -1, 1)));
 
 			t.Samples++;
+			if (!double.IsNaN(cliffTop))
+				t.OverTop = Math.Max(t.OverTop, Vector3D.Distance(centre, planet.PositionComp.WorldAABB.Center) - cliffTop);
 			t.SpeedSum += speed;
 			t.SpeedMin = Math.Min(t.SpeedMin, speed);
 			t.SpeedMax = Math.Max(t.SpeedMax, speed);

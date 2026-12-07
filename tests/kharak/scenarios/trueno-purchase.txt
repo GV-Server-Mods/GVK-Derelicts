@@ -1,0 +1,39 @@
+# G3 (hub #385): the Toyota Trueno bought at Rover Store 2 for 250,000 SC arrives as bought. The store (NTS [COAL] Rover
+# Store 2, GVK-StaticEncounters-TradeStations-SpawnGroup-RoverSales01, Zone 0) runs GVK-Store-Behavior-RoverSales-Basic,
+# which stocks its Store-Rovers blocks from GVK-Store-StoreProfile-BasicVehicles every minute; the Toyota Trueno offer
+# (GVK-Store-StoreItems-AllVehicles.xml, CustomPrice 250000 at 100 %) is required there. The game spawns a bought prefab
+# beside the store, owned by the buyer, and charges once it has spawned (MyStoreBlock.BuyPrefabInternal).
+# storebuy and store.* (tests/kharak/commands/StoreBuy.cs, engine only) buy as the screen's Buy button does and read what
+# the screen lists. The car itself is GVK_Settings' trueno.txt; the Essentials hourly cleanup stays a Torch check.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+expect world GameMode=Survival
+removeall NTS [COAL] Rover Store 2
+removeall Toyota Trueno
+
+# Zone 0: a fresh Rover Store 2 (its static encounter reset), stocked by its behavior
+move player 61700,28720,39560
+move player ground
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounters-TradeStations-SpawnGroup-RoverSales01
+until "NTS [COAL] Rover Store 2" exists=true within=300
+until "NTS [COAL] Rover Store 2/Store-Rovers" store.offers~"Toyota Trueno x" within=300
+expect "NTS [COAL] Rover Store 2/Store-Rovers" store.offers~"Toyota Trueno x1 @250000"
+expect world grids.all!~"Toyota Trueno"
+
+# Bought into the suit, as the screen does for a grid: 250,000 taken once the car has spawned
+set player balance=1000000
+storebuy Toyota Trueno 1 at NTS [COAL] Rover Store 2/Store-Rovers to suit
+until world store.result!=waiting within=60
+expect world store.result=Success
+expect player balance=750000
+
+# As bought: the player's, beside the store, a ship with its 572 blocks (a spawn of the prefab itself has as many) and
+# all four wheels on
+expect "Toyota Trueno" owner=player static=false blocks=572 distance:"NTS [COAL] Rover Store 2"<300
+expect "Toyota Trueno/[AE86-ID] Wheel Front Right" attached=true
+expect "Toyota Trueno/[AE86-ID] Wheel Front Left" attached=true
+expect "Toyota Trueno/[AE86-ID] Wheel Rear Right" attached=true
+expect "Toyota Trueno/[AE86-ID] Wheel Rear Left" attached=true
+
+removeall Toyota Trueno
