@@ -30,8 +30,14 @@ Push-Location $here
 try {
     setk live test @Scenarios
     $failed = $LASTEXITCODE
-    # Stops the game and removes Mods\LTGVK_Derelicts, so the screen is free again
+    # Stops the game, so the screen is free again, and takes the test code out of the copy
     setk live down
+    # setk removes the copy only while it matches what it deployed, and the game writes a .sbcB5 cache beside each prefab it
+    # spawns, so the copy is removed here: this exact folder only, never GVK_Derelicts itself
+    $copy = Join-Path $env:APPDATA 'SpaceEngineers\Mods\LTGVK_Derelicts'
+    if ((Split-Path -Leaf $copy) -eq 'LTGVK_Derelicts' -and (Test-Path -LiteralPath $copy -PathType Container)) {
+        Remove-Item -LiteralPath $copy -Recurse -Force -Confirm:$false
+    }
     exit $failed
 }
 finally {
