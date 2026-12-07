@@ -1,0 +1,43 @@
+# G6 (hub #422): the KOTH Camp's Store-Ammo sells Hydrogen into the suit only. The camp (NTS [COAL] Khar Toba Trade Station,
+# GVK-TradeStations-SpawnGroup-KOTHTradeStation1) runs GVK-Store-TriggerGroup-UpdateStores, which stocks Store-Ammo from
+# GVK-Store-StoreProfile-Ammo every minute, Gas_HydrogenOffer among its required offers. The camp has no connector, so the
+# store screen's target arrows only ever show the suit: a ship of the player's near it is not offered.
+# storebuy and store.* (tests/kharak/commands/StoreBuy.cs, engine only) buy as the screen's Buy button does and read what
+# the screen lists. One unit of Hydrogen is 1,000 L (MyStoreBlock.BuyGasInternal).
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+expect world GameMode=Survival
+removeall NTS [COAL] Khar Toba Trade Station
+removeall Ship
+
+# Zone 3, Khar Toba: a fresh camp (its static encounter reset), stocked within a minute or two of its behavior starting
+move player 4132,41055,29900
+move player ground
+# A ship of the player's with a Hydrogen tank, 500 m from the camp. Built first: with the camp standing, the engine refused
+# it (build: the game refused the grid) even 500 m out
+build Ship LargeHydrogenTankSmall LargeBlockSmallContainer LargeBlockBatteryBlock at=3688,41203,30010 owner=player
+chat /MES.Debug.ResetThisStaticEncounters.GVK-TradeStations-SpawnGroup-KOTHTradeStation1
+until "NTS [COAL] Khar Toba Trade Station" exists=true within=300
+until "NTS [COAL] Khar Toba Trade Station/Store-Ammo" store.offers~"Hydrogen x" within=300
+expect "NTS [COAL] Khar Toba Trade Station/Store-Ammo" store.offers~AmmoMagazine/
+
+# No ship tank offered: the screen's targets are the suit alone
+until "NTS [COAL] Khar Toba Trade Station/Store-Ammo" store.targets!=waiting within=5
+expect "NTS [COAL] Khar Toba Trade Station/Store-Ammo" store.targets=suit
+
+# A small buy into the suit fills it and takes the credits
+set player hydrogen=0.2 balance=100000
+expect player hydrogen<0.3 balance=100000
+storebuy Hydrogen 1 at NTS [COAL] Khar Toba Trade Station/Store-Ammo to suit
+until world store.result=Success within=5
+# The offer is 1 credit a unit (CustomPrice 1 at 115-135 %)
+expect "NTS [COAL] Khar Toba Trade Station/Store-Ammo" store.offers~"Hydrogen x" store.offers~" @1,"
+expect player hydrogen>0.9 balance=99999
+
+# A full suit is refused and nothing is charged
+storebuy Hydrogen 1 at NTS [COAL] Khar Toba Trade Station/Store-Ammo to suit
+until world store.result=NotEnoughSpaceInTank within=5
+expect player balance=99999
+
+remove Ship
