@@ -168,7 +168,8 @@
 			</Id>
 			<Description>
 				[MES Event Template]
-				[UseEvent:true]
+				[//Off: only the contract's abandon and fail hooks run it (they skip UseEvent); on, it would run at accept]
+				[UseEvent:false]
 				[Tags:Abandoned@{InstanceId}]
 				[Tags:Failed@{InstanceId}]
 				[ActionExecution:All]

@@ -1,0 +1,73 @@
+# needs the game: runbook D6 as a player sees it, with shots of the chat lines and the turret firing for the owner to look at
+# D6 (hub #674) in the real game, in survival, with MES 2.77.00 and the deployed GVK_Derelicts: the Turret Post spawns with its
+# turret damaged and not working; welded back with components, the turret works again (the prefab saves it On; the owner
+# keeps it that way, 2026-12-06) and the post sends "Turret repaired, please press button to activate." once; its button then
+# fills the Shared Cargo Container with Kharak_Loot_Large and sends two GAALSIEN Sandskimmers at it. setk live cannot read the
+# chat, so each line is checked as the MES action that sends it (actionran, tests/kharak/commands/MesActions.cs), and a shot of
+# the chat area (out/setk/<name>.png) shows it was seen.
+# The weld runs IncreaseMountLevel with components from a supply container, as a welder does; it does not hold a hand welder.
+# The hand welder's own check (MyWelder.CanWeld) reads only safe zones and integrity, not the grid's Editable flag that
+# GVK-Universal-Action-UneditableOnSpawn clears, so that is not tested here.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+expect world GameMode=Survival
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+removeall Turret Post
+removeall Post
+removeall Supply
+removeall NUN [GAAL] Sandskimmer
+
+# Zone 1, point 3: it spawns damaged
+move player 53716,25400,12153
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-COALITIONTurret
+until "NMI [COAL] Turret Post" exists=true within=60
+rename Turret Post as Post
+expect "Post/NPC Turret" integrity<50 functional=false
+expect Post weapons.functional=0
+expect "Post/NPC Button" enabled=false
+expect "Post/Shared Cargo Container" inv:0.items=empty
+view "Post/NPC Turret"
+shot turret-post-damaged
+# MES starts behaviors a while after a fresh load (seconds in the engine); then 10 s for a stray Repaired line to show
+until Post npc.actions~OnSpawnChat within=300
+wait 10
+actionran 0 Repaired Post
+
+# Welded in survival with the Avenger's components: the turret works, and exactly one Repaired line
+build Supply LargeBlockLargeContainer owner=player
+set "Supply/Large Cargo Container" inv:0.Component/SteelPlate=560 inv:0.Component/PrototechMachinery=6 inv:0.Component/Construction=830 inv:0.Component/SmallTube=170 inv:0.Component/Motor=220 inv:0.Component/Computer=280 inv:0.Component/MetalGrid=420
+construct "Post/NPC Turret" weld amount=1000000 inv="Supply/Large Cargo Container"
+until Post weapons.functional=1 within=10
+expect "Post/NPC Turret" integrity=100 enabled=true working=true
+until Post npc.actions~Repaired within=30
+shot turret-post-repaired-chat 0,45%,55%,45%
+# 15 s for a second Repaired line to show, as in turret-repair.txt
+wait 15
+actionran 1 Repaired Post
+expect "Post/NPC Button" enabled=true
+remove Supply
+
+# The button: loot in the container, the alert line and two Sandskimmers; the turret stays on
+pressbutton 0 Post
+until Post npc.actions~AttackersSpawn within=30
+shot turret-post-button-chat 0,45%,55%,45%
+actionran 1 ButtonPress Post
+actionran 1 AttackersSpawn Post
+expect "Post/NPC Turret" enabled=true working=true
+until "Post/Shared Cargo Container" inv:0.mass>0 within=10
+until world grids.all~"NUN [GAAL] Sandskimmer, NUN [GAAL] Sandskimmer" within=30
+number NUN [GAAL] Sandskimmer
+expect "NUN [GAAL] Sandskimmer 1" distance:Post>1000
+expect "NUN [GAAL] Sandskimmer 2" distance:Post>1000
+
+# The turret fires on one: instead of waiting minutes for it to drive in (or after the player), it is brought to 600 m.
+# Nothing else here shoots at a Sandskimmer.
+bring NUN [GAAL] Sandskimmer 1 to 600 from Post
+view "Post/NPC Turret"
+until "NUN [GAAL] Sandskimmer 1" blocks.damaged>0 within=60
+shot turret-post-firing
+
+removeall NUN [GAAL] Sandskimmer
+remove Post

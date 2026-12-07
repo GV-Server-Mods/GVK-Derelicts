@@ -1,0 +1,19 @@
+# GVK_Derelicts PR #91 (GVK-Settings#674): the NWM Corvette's two MXA_CoilgunL (155mm Sentry, 3x2x3), removed from GVK_Weapons,
+# are LargeCalibreTurretType2_NPC (3x3x3, the same 2x2 mount pad, a conveyor port in the middle of its base) as the owner chose
+# on 2026-12-06. The one on the belly hangs upside down, so it starts a cell lower to keep its base on the hull. Both sit on the
+# junctions the Sentry used, whose line runs to the welders and the cargo (Small Cargo Container 20 at -8,0,-7); each must be whole, mounted and reachable by
+# artillery shells. The Corvette (a Medium wreck) is spawned as a prefab, without MES's damage. Blocks reach each other by
+# conveyor only on an owned grid (MES gives NPC grids one): pirate stands in for the wreck's owner.
+set world FoodConsumptionRate=0
+set player food=100
+removeall Corvette
+move player 40145,37004,3687
+move player ground
+spawn Corvette "NWM Corvette" station
+until Corvette exists=true within=60
+set Corvette owner=pirate
+expect "Corvette/=[Cannon] 155mm Sentry Turret" subtype=LargeCalibreTurretType2_NPC integrity=100 functional=true neighbors>=1
+expect "Corvette/=[Cannon] 155mm Sentry Turret 2" subtype=LargeCalibreTurretType2_NPC integrity=100 functional=true neighbors>=1
+until "Corvette/=[Cannon] 155mm Sentry Turret" connected:Corvette/@-8,0,-7:LargeCalibreAmmo=true within=10
+expect "Corvette/=[Cannon] 155mm Sentry Turret 2" connected:Corvette/@-8,0,-7:LargeCalibreAmmo=true
+remove Corvette

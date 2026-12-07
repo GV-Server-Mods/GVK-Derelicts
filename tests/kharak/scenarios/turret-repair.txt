@@ -1,10 +1,7 @@
-# D6 (hub #674): one "Turret repaired" line for a repaired Turret Post, not two. Its two Repaired triggers
-# (GVK-PlanetaryInstallation-Small-Behavior-CoalitionTurretPost.sbc) each wait for a working turret of one block type and share
-# one chat profile with MaxChats 1.
-# Finding (hub #674): the line comes about 2 s after the behavior starts, before anything is repaired. The turret spawns working,
-# and the Repaired conditions only check that a working ConveyorSorter or LargeMissileTurret exists: MES watches named blocks by
-# exact name when the behavior starts (ConditionProfile.cs), and the weapon randomizer has already replaced "NPC Turret" with an
-# unnamed block, so [RequiredAnyFunctionalBlockNames:NPC Turret] watches nothing. fails holds that until it is fixed.
+# D6 (hub #674): one "Turret repaired" line for a repaired Turret Post, and none before. Its Repaired trigger
+# (GVK-PlanetaryInstallation-Small-Behavior-CoalitionTurretPost.sbc) waits for a working turret or sorter-type weapon, with
+# MaxChats 1. The turret (NPC Turret, an Avenger) spawns at 45% integrity from its dereliction profile, not working, and Repaired waits
+# until a Broken trigger has seen no working turret, so the line follows a real repair however the turret spawns (hub #674).
 # The source save runs survival hunger: over a long run the player starves and respawns far away
 set world FoodConsumptionRate=0
 set player food=100
@@ -18,10 +15,12 @@ chatmark
 chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-COALITIONTurret
 until "NMI [COAL] Turret Post" exists=true within=60
 rename Turret Post as Post
+expect "Post/NPC Turret" integrity<50
+expect Post weapons.functional=0
 # MES starts behaviors a while after a fresh load
-until world chat~"disabled a turret post" within=300
+until Post npc.actions~OnSpawnChat within=300
 wait 10
-fails chatcount 0 Turret repaired
+chatcount 0 Turret repaired
 
 # Break the turret and weld it back (Creative, so the welder needs no components)
 nameweapons Post as Test Turret

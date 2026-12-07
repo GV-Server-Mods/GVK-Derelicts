@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 using Sandbox.ModAPI;
 using VRage.Game.Components;
 using VRage.Game.ModAPI;
@@ -16,7 +15,7 @@ namespace GVKDerelicts.Tests
 	/// Test code only: setk compiles it into its engine copy of the mod and never into the published one.
 	/// </summary>
 	[MySessionComponentDescriptor(MyUpdateOrder.NoUpdate)]
-	public class MesActions : SETestKit.ModCommands
+	public partial class MesActions : SETestKit.ModCommands
 	{
 		const long MesApiId = 1521905890;
 		readonly List<Ran> ran = new List<Ran>();
@@ -73,52 +72,6 @@ namespace GVKDerelicts.Tests
 			return "character " + target.DisplayName;
 		}
 
-		// MES lives in its own mod assembly, so its objects are reached by name. Setk runs this test code outside the game's
-		// sandbox, where reflection is allowed; the published mod never contains it.
-		static readonly BindingFlags Open = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static;
-
-		static object Member(object owner, string name)
-		{
-			var type = owner.GetType();
-			var property = type.GetProperty(name, Open);
-			if (property != null)
-				return property.GetValue(owner, null);
-			var field = type.GetField(name, Open);
-			if (field == null)
-				throw new Exception("MES has no " + name + " on " + type.FullName + " (MES changed? see MesActions.CurrentTarget)");
-			return field.GetValue(owner);
-		}
-
-		string CurrentTarget(IMyCubeGrid grid)
-		{
-			Type manager = null;
-			foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
-			{
-				manager = assembly.GetType("ModularEncountersSystems.Behavior.BehaviorManager", false);
-				if (manager != null)
-					break;
-			}
-			if (manager == null)
-				throw new Exception("MES's BehaviorManager is not loaded");
-			var behaviors = manager.GetField("Behaviors", Open).GetValue(null) as System.Collections.IEnumerable;
-			if (behaviors == null)
-				throw new Exception("MES's BehaviorManager has no behaviors list");
-			// "none" while the grid has no behavior yet, so an until can wait for it (as npc.mode reads unsaved)
-			foreach (object behavior in behaviors)
-			{
-				var remote = Member(behavior, "RemoteControl") as IMyRemoteControl;
-				if (remote == null || remote.CubeGrid == null || remote.CubeGrid.EntityId != grid.EntityId)
-					continue;
-				var target = Member(Member(Member(behavior, "AutoPilot"), "Targeting"), "Target");
-				if (target == null)
-					continue;
-				var entity = target.GetType().GetMethod("GetEntity", Open).Invoke(target, null) as IMyEntity;
-				if (entity != null)
-					return NameOf(entity);
-			}
-			return "none";
-		}
-
 		List<Ran> RunBy(IMyCubeGrid grid)
 		{
 			var list = new List<Ran>();
@@ -142,6 +95,8 @@ namespace GVKDerelicts.Tests
 			return list;
 		}
 
+		partial void RegisterTargets();
+
 		protected override void Register()
 		{
 			Adds<IMyCubeGrid>("npc.actions", "every MES action this grid's behavior ran, in order, or none", grid =>
@@ -154,23 +109,8 @@ namespace GVKDerelicts.Tests
 				return list.Count == 0 ? "none" : string.Join(", ", list);
 			});
 
-			// What /MES.IGGB shows as the target: the behavior's live target. MES's API has no getter for it, and the copy in
-			// StoredSettings.CurrentTargetEntityId is only written when the target is cleared (TargetingSystem.Target's setter;
-			// AcquireNewTarget sets NormalTarget directly). So CurrentTarget reads it from MES's own objects, as /MES.IGGB does:
-			// BehaviorManager.GetBehavior(remote).AutoPilot.Targeting.Target.GetEntity(). It is "none" until the behavior has a target.
-			Adds<IMyCubeGrid>("npc.target", "the grid or character (character <name>) the grid's MES behavior targets now, or none", grid => CurrentTarget(grid));
-			// The targets the watcher saw at the grid's actions (the target before each action ran), then the current one.
-			Adds<IMyCubeGrid>("npc.targets", "every target the grid's MES behavior had at its actions, in the order first seen, then its current target", grid =>
-			{
-				var list = new List<string>();
-				foreach (var entry in RunBy(grid))
-					if (entry.Target != "none" && !list.Contains(entry.Target))
-						list.Add(entry.Target);
-				string current = CurrentTarget(grid);
-				if (current != "none" && !list.Contains(current))
-					list.Add(current);
-				return list.Count == 0 ? "none" : string.Join(", ", list);
-			});
+			// npc.target and npc.targets, in the engine only (MesTargets.cs)
+			RegisterTargets();
 
 			On("actions", "actions <grid name>", "every MES action the grid's behavior ran, in order", words =>
 			{
@@ -178,6 +118,23 @@ namespace GVKDerelicts.Tests
 					throw new Exception("MES did not hand over its API");
 				var list = ActionsOf(string.Join(" ", words));
 				return list.Count == 0 ? "none" : string.Join(", ", list);
+			});
+
+			// For a line that must reach the player exactly once: setk live cannot read the chat, but each line is one action.
+			On("actionran", "actionran <count> <part of the action name> <grid name>", "fails unless the grid's behavior ran actions with that in their name that many times", words =>
+			{
+				if (watcher == null)
+					throw new Exception("MES did not hand over its API");
+				int count = int.Parse(words[0]);
+				var list = ActionsOf(string.Join(" ", words.GetRange(2, words.Count - 2)));
+				int found = 0;
+				foreach (string action in list)
+					if (action.Contains(words[1]))
+						found++;
+				string text = found + " times " + words[1] + " (" + (list.Count == 0 ? "no actions" : string.Join(", ", list)) + ")";
+				if (found != count)
+					throw new Exception(text);
+				return text;
 			});
 
 			// /MES.Debug.DeleteGrid removes the first grid on the camera's line as an MES despawn (DespawnMES triggers run). The

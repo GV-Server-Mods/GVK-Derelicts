@@ -161,6 +161,8 @@ namespace GVKDerelicts.Tests
 				return armor + " armor and " + functional + " functional blocks damaged";
 			});
 
+			// Game seconds, not wall time: the engine runs faster than the game, so this is what a wait costs in a live run
+			Adds<IMySession>("played", "seconds of game time since the world loaded", session => System.Math.Round(MyAPIGateway.Session.ElapsedPlayTime.TotalSeconds));
 			Adds<IMySession>("grids.all", "every grid's name, sorted, or none", session =>
 			{
 				var names = new List<string>();

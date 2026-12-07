@@ -1,0 +1,30 @@
+# GVK_Derelicts PR #91 (GVK-Settings#674): the NCO [KHAA] Mammoth's weapons GVK_Weapons removed, replaced as the owner chose
+# on 2026-12-06. The ARYXFlakTurret (Riptide, 1x1x1) is a LargeAutoCannonTurret_NPC. The four MXA_CoilgunL (155mm Sentry,
+# 3x2x3) are LargeCalibreTurretType2_NPC (3x3x3: one cell taller, the same 2x2 mount pad, a conveyor port in the middle of its
+# base). Turrets 4 and 5 sit on the junctions the Sentry used; 6 and 7 sat on solid armor, so four heavy armor cubes under each
+# became junctions to the line by the Small Cargo Container beside them. Each must be whole, mounted and reachable by
+# artillery shells from the cargo (the Small Cargo Container at -1,14,-27). The Mammoth is in no spawn group, so it is spawned as a prefab. Blocks reach each other by
+# conveyor only on an owned grid (MES gives NPC grids one): pirate stands in for KHAA. WeaponCore's Weapon Range control, which
+# ranges reads, is missing from LargeGatlingTurret blocks in the engine run (the Hydra's own autocannon is not listed either),
+# so the Riptide is checked as a block. It fires AutocannonClip, and its junction led only into the bay below it; four
+# junctions in the bay's empty cells now join it to the cargo line at the bay floor (owner, 2026-12-06).
+set world FoodConsumptionRate=0
+set player food=100
+removeall Mammoth
+move player 40145,37004,3687
+move player ground
+spawn Mammoth "NCO [KHAA] Mammoth" station
+until Mammoth exists=true within=60
+set Mammoth owner=pirate
+expect "Mammoth/[Flak] Large Riptide Turret 3" integrity=100 functional=true neighbors>=1
+expect "Mammoth/[Flak] Large Riptide Turret 3" type=LargeGatlingTurret working=true
+expect "Mammoth/=[Cannon] 155mm Sentry Turret 4" subtype=LargeCalibreTurretType2_NPC integrity=100 functional=true neighbors>=1
+expect "Mammoth/=[Cannon] 155mm Sentry Turret 5" subtype=LargeCalibreTurretType2_NPC integrity=100 functional=true neighbors>=1
+expect "Mammoth/=[Cannon] 155mm Sentry Turret 6" subtype=LargeCalibreTurretType2_NPC integrity=100 functional=true neighbors>=1
+expect "Mammoth/=[Cannon] 155mm Sentry Turret 7" subtype=LargeCalibreTurretType2_NPC integrity=100 functional=true neighbors>=1
+until "Mammoth/=[Cannon] 155mm Sentry Turret 4" connected:Mammoth/@-1,14,-27:LargeCalibreAmmo=true within=10
+expect "Mammoth/=[Cannon] 155mm Sentry Turret 5" connected:Mammoth/@-1,14,-27:LargeCalibreAmmo=true
+expect "Mammoth/=[Cannon] 155mm Sentry Turret 6" connected:Mammoth/@-1,14,-27:LargeCalibreAmmo=true
+expect "Mammoth/=[Cannon] 155mm Sentry Turret 7" connected:Mammoth/@-1,14,-27:LargeCalibreAmmo=true
+expect "Mammoth/[Flak] Large Riptide Turret 3" connected:Mammoth/@-1,14,-27:AutocannonClip=true
+remove Mammoth

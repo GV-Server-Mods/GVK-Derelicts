@@ -1,0 +1,54 @@
+# needs the game: runbook A8 as a player sees it, with shots of the convoy chat lines for the owner to look at
+# A8 (hub #675) in the real game with MES 2.77.00 and the deployed GVK_Derelicts: a convoy contract taken at the Coalition
+# Base board costs its collateral, a second convoy contract is refused while the first runs, and the Transport's arrival sends
+# "Transport arrived safely at Sevastopol." and pays the reward and the collateral back into the wallet. Sevastopol (Land)
+# (GVK-ConvoyContracts-Board.sbc): reward 8,000, collateral 8,000. Bringing the Transport next to the Coalition Base stands in
+# for the drive, as in convoy-contracts.txt: the Transport arrives within 500 m of any powered COALITION NTS grid
+# (GVK-Universal-Target-COALITIONTradeStation), so the arrival trigger, the boolean, the contract's end and the payout run as on
+# a real delivery, about 6 s after the bring, with no content changed for the test. The whole scenario takes about 20 game s. setk live cannot read the chat, so each line is checked by what it follows
+# (the Transport spawning, the arrival boolean), and a shot of the chat area (out/setk/<name>.png) shows it was seen.
+# acceptcontract and refusecontract (tests/kharak/commands/Contracts.cs) run the Accept button's checks, MES's among them. The
+# refusal on the contract screen itself (the click and the message) stays a runbook step: setk live cannot read that screen.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+removeall NCS [COAL] Cargo Cruiser
+removeall NUN [GAAL]
+removeall NTS [COAL] Base
+
+# Zone 0: a fresh Coalition Base (its static encounter reset) and its board
+move player 61801,28033,38449
+move player ground
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounter-TradeStations-SpawnGroup-COALITIONBase
+until "NTS [COAL] Base" exists=true within=300
+until "NTS [COAL] Base" contracts.offered="Convoy Contract - Sevastopol (Land), Convoy Contract - Sevastopol Heavy (Land), Convoy Contract - Mastodon (Land), Convoy Contract - Sevastopol (Air)" within=600
+view "NTS [COAL] Base"
+shot convoy-board
+
+# Accepted: the collateral leaves the wallet, the Transport comes with its escort line
+set player balance=100000
+acceptcontract Convoy Contract - Sevastopol (Land) at NTS [COAL] Base
+expect player balance=92000
+until "NCS [COAL] Cargo Cruiser" exists=true within=60
+wait 5
+shot convoy-accepted-chat 0,45%,55%,45%
+convoyflag GVK_ConvoyContractActive
+
+# A second convoy contract is refused while this one runs, and costs nothing. The wallet holds enough for each, so the refusal
+# is the convoy condition (GVK_ConvoyContractActive), not the price
+refusecontract Convoy Contract - Mastodon (Land) at NTS [COAL] Base
+refusecontract Convoy Contract - Sevastopol Heavy (Land) at NTS [COAL] Base
+expect "NTS [COAL] Base" contracts.active="Convoy Contract - Sevastopol (Land)"
+expect player balance=92000
+
+# Delivered: the arrival line, then the reward and the collateral in the wallet
+removeall NUN [GAAL]
+bring NCS [COAL] Cargo Cruiser to 300 from NTS [COAL] Base
+until world convoy.booleans~GVK_TransportArrived_A within=90
+view "NCS [COAL] Cargo Cruiser"
+shot convoy-arrived-chat 0,45%,55%,45%
+until "NTS [COAL] Base" contracts.ended~"Convoy Contract - Sevastopol (Land) finished" within=90
+expect player balance=108000
+
+removeall NCS [COAL] Cargo Cruiser
+removeall NUN [GAAL]
