@@ -11,6 +11,8 @@
 # the damage count) and the block below plays again, up to 3 tries; the first clean try decides the checks at the end.
 # If all 3 are damaged the test fails (cleanrun verdict). Scenarios have no loop, so the block is written three times:
 # once a try was clean, the later ones skip their waits (hold), their logs and their cleanrun lines.
+# The Cannon spawns alone and 25 m up (GVK-Test-SpawnGroup-Cannon): in the four-hover group it dropped 75 m, often into the
+# ground before its engines caught it, and its neighbours flew into it.
 # The source save runs survival hunger: over a long run the player starves and respawns far away
 set world FoodConsumptionRate=0
 set player food=100
@@ -30,7 +32,7 @@ removeall Target Grid
 # Flat ground (ground.relief: 20 m over 400 m, no 25 m step steeper than 6 degrees)
 move player 53716,25400,12153
 move player ground
-chat /MES.SDE.GVK-Test-SpawnGroup-Hovers
+chat /MES.SDE.GVK-Test-SpawnGroup-Cannon
 until "NUN [GAAL] Light Assault Cannon" exists=true within=60
 expect player relation:GAALSIEN=Enemies
 # GAALSIEN Units this close to Crossroads call COALITION Strike Fighters in a few seconds: clear them, or the numbers are a dogfight
@@ -100,7 +102,7 @@ removeall Target Grid
 # Flat ground (ground.relief: 20 m over 400 m, no 25 m step steeper than 6 degrees)
 move player 53716,25400,12153
 move player ground
-chat /MES.SDE.GVK-Test-SpawnGroup-Hovers
+chat /MES.SDE.GVK-Test-SpawnGroup-Cannon
 until "NUN [GAAL] Light Assault Cannon" exists=true within=60
 expect player relation:GAALSIEN=Enemies
 # GAALSIEN Units this close to Crossroads call COALITION Strike Fighters in a few seconds: clear them, or the numbers are a dogfight
@@ -170,7 +172,7 @@ removeall Target Grid
 # Flat ground (ground.relief: 20 m over 400 m, no 25 m step steeper than 6 degrees)
 move player 53716,25400,12153
 move player ground
-chat /MES.SDE.GVK-Test-SpawnGroup-Hovers
+chat /MES.SDE.GVK-Test-SpawnGroup-Cannon
 until "NUN [GAAL] Light Assault Cannon" exists=true within=60
 expect player relation:GAALSIEN=Enemies
 # GAALSIEN Units this close to Crossroads call COALITION Strike Fighters in a few seconds: clear them, or the numbers are a dogfight
