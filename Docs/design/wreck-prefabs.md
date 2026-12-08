@@ -16,7 +16,7 @@ checked: 2026-12-07
 
 ## Note 38
 
-Base-game `P*` planetary encounters (`P1_SupplyPost` to `P30_AbandonedFarmstead`) are disabled in `GVK-Universal-SpawnGroup-VanillaPlanetaryDisabled.sbc`, so they stay out of the wreck pools (se-dev-mes `spawning_and_conditions.md` explains why MES loads them). Their prefabs stay loaded and can still be used in GVK spawn groups. When a game update adds new `P*` groups, copy them into that file.
+Base-game `P*` planetary encounters (`P1_SupplyPost` to `P30_AbandonedFarmstead`) are disabled in `GVK-Universal-SpawnGroup-VanillaPlanetaryDisabled.sbc`, so they stay out of the wreck pools (se-dev-mes `spawning_and_conditions.md` explains why MES loads them). Their prefabs stay loaded and can still be used in GVK spawn groups. When a game update adds new `P*` groups, copy them into that file, add `<Enabled>false</Enabled>` and swap any `<FactionTypes>` for `<Factions><SubtypeId>Unknown</SubtypeId></Factions>`, as the others have. BuildInfo flags "Could not resolve owner" when the world has no faction of a listed type, and an empty list counts as Pirate.
 
 ## Note 39
 

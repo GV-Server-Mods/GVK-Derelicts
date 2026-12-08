@@ -2,7 +2,11 @@
 <Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
 	<!-- Base-game planetary encounters (SpawnGroups_PlanetaryEncounters.sbc), redefined with Enabled = false.
 	     MES turns every base-game IsPlanetaryEncounter group into a Planetary Installation and skips disabled
-	     spawn groups (SpawnGroupManager.cs:606). Copied from the base game; only Enabled was added. -->
+	     spawn groups (SpawnGroupManager.cs:606); vanilla skips them too (MyPlanetaryEncountersGenerator.cs:57).
+	     Copied from the base game with Enabled added, and FactionTypes swapped for the Unknown faction the
+	     P16-P30 groups already use. BuildInfo resolves an owner for every planetary group
+	     (MySpawnGroupDefinition.TryGetOwnerId; no FactionTypes means Pirate) and flags "Could not resolve
+	     owner" when the world has no faction of that type. -->
 	<SpawnGroups>
         <SpawnGroup>
             <Id>
@@ -17,9 +21,9 @@
                 <Prefab SubtypeId="P1_SupplyPost">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Builder</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Alien</PlanetName>
@@ -56,9 +60,9 @@
                 <Prefab SubtypeId="P1_SupplyPost">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Builder</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Europa</PlanetName>
@@ -83,9 +87,9 @@
                 <Prefab SubtypeId="P1_SupplyPost_Moon">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Builder</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Moon</PlanetName>
@@ -108,9 +112,9 @@
                 <Prefab SubtypeId="P2_StorageDepot">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Builder</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Alien</PlanetName>
@@ -147,9 +151,9 @@
                 <Prefab SubtypeId="P2_StorageDepot">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Builder</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Europa</PlanetName>
@@ -173,9 +177,9 @@
                 <Prefab SubtypeId="P2_StorageDepot_Moon">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Builder</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Moon</PlanetName>
@@ -199,9 +203,9 @@
                 <Prefab SubtypeId="P3_ManufacturingFacility">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Builder</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Alien</PlanetName>
@@ -239,9 +243,9 @@
                 <Prefab SubtypeId="P3_ManufacturingFacility">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Builder</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Europa</PlanetName>
@@ -266,9 +270,9 @@
                 <Prefab SubtypeId="P3_ManufacturingFacility_Moon">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Builder</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Moon</PlanetName>
@@ -291,9 +295,9 @@
                 <Prefab SubtypeId="P4_ProcessingPlant">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Miner</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
             <PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Alien</PlanetName>
@@ -330,9 +334,9 @@
                 <Prefab SubtypeId="P4_ProcessingPlant">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Miner</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Europa</PlanetName>
@@ -356,9 +360,9 @@
                 <Prefab SubtypeId="P4_ProcessingPlant_Moon">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Miner</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
             <PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Moon</PlanetName>
@@ -381,9 +385,9 @@
                 <Prefab SubtypeId="P5_ProspectingStation">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Miner</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Alien</PlanetName>
@@ -420,9 +424,9 @@
                 <Prefab SubtypeId="P5_ProspectingStation">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Miner</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Europa</PlanetName>
@@ -446,9 +450,9 @@
                 <Prefab SubtypeId="P5_ProspectingStation_Moon">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Miner</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Moon</PlanetName>
@@ -472,9 +476,9 @@
                 <Prefab SubtypeId="P6_OreProcessingFacility">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Miner</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Alien</PlanetName>
@@ -512,9 +516,9 @@
                 <Prefab SubtypeId="P6_OreProcessingFacility">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Miner</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Europa</PlanetName>
@@ -539,9 +543,9 @@
                 <Prefab SubtypeId="P6_OreProcessingFacility_Moon">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Miner</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Moon</PlanetName>
@@ -564,9 +568,9 @@
                 <Prefab SubtypeId="P7_FieldResearchOutpost">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Trader</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Alien</PlanetName>
@@ -603,9 +607,9 @@
                 <Prefab SubtypeId="P7_FieldResearchOutpost">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Trader</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Europa</PlanetName>
@@ -629,9 +633,9 @@
                 <Prefab SubtypeId="P7_FieldResearchOutpost_Moon">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Trader</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Moon</PlanetName>
@@ -654,9 +658,9 @@
                 <Prefab SubtypeId="P8_ShippingPlatform">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Trader</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Alien</PlanetName>
@@ -693,9 +697,9 @@
                 <Prefab SubtypeId="P8_ShippingPlatform">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Trader</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Europa</PlanetName>
@@ -719,9 +723,9 @@
                 <Prefab SubtypeId="P8_ShippingPlatform_Moon">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Trader</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Moon</PlanetName>
@@ -745,9 +749,9 @@
                 <Prefab SubtypeId="P9_RegionalHeadquarters">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Trader</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Alien</PlanetName>
@@ -785,9 +789,9 @@
                 <Prefab SubtypeId="P9_RegionalHeadquarters">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Trader</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Europa</PlanetName>
@@ -812,9 +816,9 @@
                 <Prefab SubtypeId="P9_RegionalHeadquarters_Moon">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Trader</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Moon</PlanetName>
@@ -837,9 +841,9 @@
                 <Prefab SubtypeId="P10_MilitaryBarracks">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Military</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Alien</PlanetName>
@@ -876,9 +880,9 @@
                 <Prefab SubtypeId="P10_MilitaryBarracks">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Military</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Europa</PlanetName>
@@ -902,9 +906,9 @@
                 <Prefab SubtypeId="P10_MilitaryBarracks_Moon">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Military</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Moon</PlanetName>
@@ -927,9 +931,9 @@
                 <Prefab SubtypeId="P11_VanguardOutpost">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Military</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Alien</PlanetName>
@@ -966,9 +970,9 @@
                 <Prefab SubtypeId="P11_VanguardOutpost">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Military</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Europa</PlanetName>
@@ -992,9 +996,9 @@
                 <Prefab SubtypeId="P11_VanguardOutpost_Moon">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Military</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Moon</PlanetName>
@@ -1017,9 +1021,9 @@
                 <Prefab SubtypeId="P12_MilitaryWatchtower">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Military</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Alien</PlanetName>
@@ -1056,9 +1060,9 @@
                 <Prefab SubtypeId="P12_MilitaryWatchtower">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Military</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Europa</PlanetName>
@@ -1082,9 +1086,9 @@
                 <Prefab SubtypeId="P12_MilitaryWatchtower_Moon">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Military</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Moon</PlanetName>
@@ -1107,9 +1111,9 @@
                 <Prefab SubtypeId="P13_PirateRelayPost">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Pirate</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Alien</PlanetName>
@@ -1147,9 +1151,9 @@
                 <Prefab SubtypeId="P13_PirateRelayPostFrozen">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Pirate</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
 			<PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Europa</PlanetName>
@@ -1174,9 +1178,9 @@
                 <Prefab SubtypeId="P14_SalvageYard">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Pirate</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
             <PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Alien</PlanetName>
@@ -1212,9 +1216,9 @@
                 <Prefab SubtypeId="P14_FrozenSalvageYard">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Pirate</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
             <PlanetaryInstallationSettings>
                 <Planets>
                     <PlanetName>Europa</PlanetName>
@@ -1241,9 +1245,9 @@
                 <Prefab SubtypeId="P15_PirateStronghold">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Pirate</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
             <PlanetaryInstallationSettings>
 				<Planets>
 					<PlanetName>Alien</PlanetName>
@@ -1280,9 +1284,9 @@
                 <Prefab SubtypeId="P15_PirateStrongholdFrozen">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Pirate</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
             <PlanetaryInstallationSettings>
                 <Planets>
                     <PlanetName>Europa</PlanetName>
@@ -1910,9 +1914,9 @@
                 <Prefab SubtypeId="P29_WreckedHopper">
                 </Prefab>
             </Prefabs>
-            <FactionTypes>
-                <Type>Trader</Type>
-            </FactionTypes>
+            <Factions>
+                <SubtypeId>Unknown</SubtypeId>
+            </Factions>
             <RandomizedPaint>true</RandomizedPaint>
             <PlanetaryInstallationSettings>
                 <RandomizedOrientation PitchLimitMin="0" PitchLimitMax="-0.20" RollLimitMin="-0.40" RollLimitMax="0.40" />
