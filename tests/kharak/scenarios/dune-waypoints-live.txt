@@ -1,8 +1,20 @@
 # needs the game: C27 (hub #731) (c) for a rover, with real Havok. dune-waypoints.txt runs (a) and the hover at a grid in the
 # engine, where the rovers mostly stand still. With [CollisionTimeTrigger:2] a ground Unit still reacts to a grid in its
-# way: about 2 s out it turns off; it may bump it once, never again and again. track (tests/kharak/commands/Tracking.cs)
-# samples the rover once a second; obstacle puts a wall of armor 120 m ahead of it, across its path, and counts contacts;
-# tracklog writes what it saw to the game log (setk live log).
+# way: about 2 s before it would reach the grid its waypoint changes and it turns off; it may bump it once, never again
+# and again.
+# pathwall (tests/kharak/commands/Tracking.cs) reads the LAV's MES waypoint twice a second (/MES.IGGB, which also fills
+# the clipboard and puts notices on screen) and puts a wall of armor (27.5 m wide, 7.5 m high, 1 m in the ground) across
+# its path to that waypoint, 120 m ahead: at the first reading where it heads within 8 deg of a fresh waypoint far enough
+# away that it reaches the wall before it arrives or its 10 s abandon timer re-rolls the waypoint. A waypoint change
+# that is not the wall's doing (too far out, at the abandon timer, or not heading at the wall) puts the wall down again,
+# up to 4 times. Every tick counts contacts box against box. Each reading goes to the game log (setk live log):
+# GVK_Derelicts pathwall Rover: +<s since the wall went down>, speed, gap, time to the wall, heading and waypoint in
+# degrees left of the line the wall went across. tracklog then writes the result as three lines: pathwall (the waypoint
+# change), pathwall turn (the turn and the hit), pathwall result (closest, contacts and the verdicts).
+# Pass: track.staged (the rover came within 25 m of the wall: at 25-35 m/s the 2 s window opens 50-70 m out and turning
+# off carries it another 30-45 m), track.reaction (its waypoint changed 0.75-4.5 s before it would have reached the
+# wall, before touching it, and its heading then turned 20 deg or more before it touched the wall: a bounce or a stop
+# against it is no turn), and track.contacts<=1.
 # (b), the cliff, stays an in-game step. Round 54596,31310,11804 the ground is a steep mountainside (349 m of relief in
 # 400 m; the steepest 10 m step, a 47 m rise, at 55010,31447,11382), not a face with flat ground before it. A Unit moved
 # there drops the grid it was engaging and goes back to its patrol, or tips over on the slope, so nothing drives it at the
@@ -31,13 +43,16 @@ wait 1
 removeall NUN [
 track Rover
 until Rover speed>3 within=120
-build "Wall" LargeBlockArmorBlock@-4,0,0 LargeBlockArmorBlock@-3,0,0 LargeBlockArmorBlock@-2,0,0 LargeBlockArmorBlock@-1,0,0 LargeBlockArmorBlock@0,0,0 LargeBlockArmorBlock@1,0,0 LargeBlockArmorBlock@2,0,0 LargeBlockArmorBlock@3,0,0 LargeBlockArmorBlock@4,0,0 LargeBlockArmorBlock@-4,1,0 LargeBlockArmorBlock@-3,1,0 LargeBlockArmorBlock@-2,1,0 LargeBlockArmorBlock@-1,1,0 LargeBlockArmorBlock@0,1,0 LargeBlockArmorBlock@1,1,0 LargeBlockArmorBlock@2,1,0 LargeBlockArmorBlock@3,1,0 LargeBlockArmorBlock@4,1,0 at=player+0,50,0 station noplate
-obstacle Rover 120 Wall
+build "Wall" LargeBlockArmorBlock@-5,0,0 LargeBlockArmorBlock@-4,0,0 LargeBlockArmorBlock@-3,0,0 LargeBlockArmorBlock@-2,0,0 LargeBlockArmorBlock@-1,0,0 LargeBlockArmorBlock@0,0,0 LargeBlockArmorBlock@1,0,0 LargeBlockArmorBlock@2,0,0 LargeBlockArmorBlock@3,0,0 LargeBlockArmorBlock@4,0,0 LargeBlockArmorBlock@5,0,0 LargeBlockArmorBlock@-5,1,0 LargeBlockArmorBlock@-4,1,0 LargeBlockArmorBlock@-3,1,0 LargeBlockArmorBlock@-2,1,0 LargeBlockArmorBlock@-1,1,0 LargeBlockArmorBlock@0,1,0 LargeBlockArmorBlock@1,1,0 LargeBlockArmorBlock@2,1,0 LargeBlockArmorBlock@3,1,0 LargeBlockArmorBlock@4,1,0 LargeBlockArmorBlock@5,1,0 LargeBlockArmorBlock@-5,2,0 LargeBlockArmorBlock@-4,2,0 LargeBlockArmorBlock@-3,2,0 LargeBlockArmorBlock@-2,2,0 LargeBlockArmorBlock@-1,2,0 LargeBlockArmorBlock@0,2,0 LargeBlockArmorBlock@1,2,0 LargeBlockArmorBlock@2,2,0 LargeBlockArmorBlock@3,2,0 LargeBlockArmorBlock@4,2,0 LargeBlockArmorBlock@5,2,0 at=player+0,50,0 station noplate
+pathwall Rover 120 Wall
+until Rover track.placed=yes within=180
 view Rover
-wait 15
-shot c27-rover-grid
-wait 15
+wait 3
+shot c27-rover-wall
+until Rover track.done=yes within=150
 tracklog C27 grid rover
+expect Rover track.staged=yes
+expect Rover track.reaction=yes
 expect Rover track.contacts<=1
 remove Rover
 remove Wall
