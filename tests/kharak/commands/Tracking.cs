@@ -17,7 +17,7 @@ namespace GVKDerelicts.Tests
 	/// pathwall (C27 (c)) reads the Unit's MES waypoint twice a second: it asks MES for /MES.IGGB through MES's API and
 	/// reads the report off MES's own network channel, where MES sends it back for the player's clipboard (the game's
 	/// script whitelist refuses the reflection MesTargets.cs uses). Each /MES.IGGB also puts the report on the Windows
-	/// clipboard and a notice on screen.
+	/// clipboard and a notice on screen. waypoints (C27 (a)) reads the same way for a set time and sorts each waypoint change.
 	/// Test code only: setk compiles it into its engine copy of the mod and never into the published one.
 	/// </summary>
 	[MySessionComponentDescriptor(MyUpdateOrder.AfterSimulation)]
@@ -32,14 +32,11 @@ namespace GVKDerelicts.Tests
 		const int MesChatCommand = 3;
 
 		// C27 (c). A Patrol Unit re-rolls its waypoint once its velocity line meets a grid less than [CollisionTimeTrigger:]
-		// seconds out (2 on the LAV) and that line runs within 15 deg of its waypoint (MES Behavior/Patrol.cs,
+		// seconds out (3 on the LAV, hub #731) and that line runs within 15 deg of its waypoint (MES Behavior/Patrol.cs,
 		// AutoPilotSystem.IsWaypointThroughVelocityCollision). Patrol checks once a second and pathwall reads every half
-		// second, so "about 2 s before the wall" is taken as 0.75 to 4.5 s.
+		// second, so a change at the trigger is taken as 0.75 to 4.5 s before the wall.
+		const double TriggerSeconds = 3;
 		const double LeadMin = 0.75, LeadMax = 4.5;
-		// At 25-35 m/s the 2 s window opens 50-70 m out and the once-a-second check fires 25-70 m out. Turning off at
-		// about 1 rad/s carries the Unit another 30-45 m toward the wall, so a run that reached the window ends within
-		// about 25 m of it; the inconclusive 2026-12-07 run stayed 95.6 m away.
-		const double StagedGap = 25;
 		// Degrees the Unit's heading must turn in the 3 s after its waypoint changes
 		const double TurnAway = 20;
 		// GVK-Unit-All-Autopilot-LAV-Passive: WaypointAbandonTimeTrigger and WaypointTolerance
@@ -48,6 +45,8 @@ namespace GVKDerelicts.Tests
 		const double GroundStep = 4;
 		// Times pathwall puts the wall down, counting again after a waypoint change that was not the wall's doing
 		const int MaxPlacements = 4;
+		// C27 (a): a waypoint change that is neither an arrival nor the abandon timer, below this speed, is a dune re-pick
+		const double SlowSpeed = 25;
 
 		readonly Dictionary<long, Track> tracks = new Dictionary<long, Track>();
 		readonly Vector3D[] corners = new Vector3D[8];
@@ -59,8 +58,13 @@ namespace GVKDerelicts.Tests
 		bool listening, armed, blind;
 		Track pathUnit;
 		IMyCubeGrid pathWall;
-		double pathMetres, armedAt, placedAt = -1, lastChangeAt = -1;
+		double pathMetres, armedAt, placedAt = -1, lastChangeAt = -1, windowAt = -1;
 		int placements, readings;
+		// waypoints
+		bool watching;
+		double watchUntil, moving;
+		int arrivals, abandons, slowRepicks, fastRepicks;
+		string repickList = "";
 		string waiting = "no waypoint from MES yet", note = "";
 		Vector3D ahead;
 		Reading last;
@@ -186,11 +190,7 @@ namespace GVKDerelicts.Tests
 				double metres;
 				IMyCubeGrid wall;
 				Parse(words, "pathwall", out unit, out metres, out wall);
-				if (!listening)
-				{
-					MyAPIGateway.Multiplayer.RegisterSecureMessageHandler(MesNetwork, OnMesNetwork);
-					listening = true;
-				}
+				Listen();
 				ResetPath();
 				obstacle = null;
 				pathUnit = unit;
@@ -200,6 +200,34 @@ namespace GVKDerelicts.Tests
 				armedAt = Now();
 				return "waiting to put " + wall.CustomName + " " + metres + " m ahead of " + unit.Grid.CustomName + " on its path";
 			});
+
+			On("waypoints", "waypoints <tracked grid name> <seconds>", "reads the tracked grid's MES waypoint twice a second (/MES.IGGB) for that many seconds and sorts each change: an arrival, its abandon timer, or a re-pick; logs every change (tracklog adds the result)", words =>
+			{
+				double seconds;
+				if (words.Count < 2 || !double.TryParse(words[words.Count - 1], out seconds))
+					throw new Exception("usage: waypoints <tracked grid name> <seconds>");
+				string name = string.Join(" ", words.GetRange(0, words.Count - 1));
+				Track unit = null;
+				foreach (var t in tracks.Values)
+					if (t.Grid.CustomName == name)
+						unit = t;
+				if (unit == null)
+					throw new Exception(name + " is not tracked");
+				Listen();
+				ResetPath();
+				obstacle = null;
+				pathUnit = unit;
+				watching = true;
+				armedAt = Now();
+				watchUntil = armedAt + seconds;
+				return "reading " + name + "'s waypoints for " + seconds + " s";
+			});
+			Adds<IMyCubeGrid>("track.watched", "waypoints: yes once its time is up, else no and how long is left", grid =>
+				!Watched(grid) ? "no, waypoints not run for this grid"
+				: Now() >= watchUntil ? "yes" : string.Format("no, {0:0} s left", watchUntil - Now()));
+			Adds<IMyCubeGrid>("track.repicks", "waypoints: changes below " + SlowSpeed + " m/s that were neither an arrival nor its " + AbandonSeconds + " s abandon timer (dune re-picks)", grid => Watched(grid) ? slowRepicks : -1);
+			Adds<IMyCubeGrid>("track.judged", "waypoints: waypoint changes sorted (all but the first, whose age is unknown)", grid => Watched(grid) ? arrivals + abandons + slowRepicks + fastRepicks : -1);
+			Adds<IMyCubeGrid>("track.moving", "waypoints: seconds of readings at 5 m/s or more", grid => Watched(grid) ? Math.Round(moving) : -1);
 
 			Adds<IMyCubeGrid>("track.contacts", "how many times the grid's box met the obstacle's since the obstacle last went down (apart 1 s or more in between)", grid => Of(grid).Contacts);
 			Adds<IMyCubeGrid>("track.closest", "metres between the grid's box and the obstacle's box at the closest tick since the obstacle last went down", grid => Math.Round(Of(grid).Closest, 1));
@@ -213,7 +241,7 @@ namespace GVKDerelicts.Tests
 				double since = Now() - placedAt;
 				return since >= 15 ? "yes" : string.Format("no, {0:0.0} s since the wall went down", since);
 			});
-			Adds<IMyCubeGrid>("track.staged", "pathwall: yes when the wall is down and the grid came within " + StagedGap + " m of it; else no, not staged, and why", grid => OnPath(grid) ? Staged() : "no, pathwall not run for this grid");
+			Adds<IMyCubeGrid>("track.staged", "pathwall: yes when the wall is down and the grid, heading at it, came within " + TriggerSeconds + " s of it (MES's window opened), its waypoint changed with the wall close ahead, or it touched the wall; else no, not staged, and why", grid => OnPath(grid) ? Staged() : "no, pathwall not run for this grid");
 			Adds<IMyCubeGrid>("track.reaction", "pathwall: yes when its waypoint changed " + LeadMin + "-" + LeadMax + " s before it would have reached the wall, before touching it, and its heading then turned " + TurnAway + " deg or more (moving 3 m/s or more, within 3 s) before it touched the wall; else why not (partial when MES sent no waypoint)", grid => OnPath(grid) ? Verdict() : "no, pathwall not run for this grid");
 			Adds<IMyCubeGrid>("track.lead", "pathwall: seconds before the projected contact that its waypoint changed, or -1", grid => OnPath(grid) && reaction != null ? Math.Round(reaction.Lead, 2) : -1);
 
@@ -249,10 +277,28 @@ namespace GVKDerelicts.Tests
 			{
 				string label = string.Join(" ", words);
 				foreach (var t in tracks.Values)
+				{
 					Log("track " + label + ": " + t.Grid.CustomName + ": " + Summary(t)
 						+ (obstacle == null ? "" : "; contacts " + t.Contacts + ", closest " + Math.Round(t.Closest, 1) + " m"));
+					if (!t.Grid.MarkedForClose)
+					{
+						string list, lost;
+						Log("track " + label + ": " + t.Grid.CustomName + ": " + Intact(t.Grid, out list, out lost));
+						if (list != "")
+							Log("track " + label + ": " + t.Grid.CustomName + ": damaged: " + list);
+						if (lost != "")
+							Log("track " + label + ": " + t.Grid.CustomName + ": lost since first logged: " + lost);
+					}
+				}
 				// Three lines: setk live log cuts a line at 240 characters
-				if (pathUnit != null)
+				if (pathUnit != null && watching)
+				{
+					string head = "track " + label + ": " + pathUnit.Grid.CustomName + ": waypoints";
+					Log(head + ": " + WatchSummary());
+					if (repickList != "")
+						Log(head + " re-picks: " + repickList);
+				}
+				else if (pathUnit != null)
 				{
 					string head = "track " + label + ": " + pathUnit.Grid.CustomName + ": pathwall";
 					Log(head + ": " + PathSummary());
@@ -267,6 +313,7 @@ namespace GVKDerelicts.Tests
 				return Summary(Of(grid));
 			});
 			Adds<IMyCubeGrid>("track.seconds", "how many seconds track sampled the grid", grid => Of(grid).Samples);
+			Adds<IMyCubeGrid>("track.wheels", "suspensions on the grid with a wheel on them", grid => Wheels(grid));
 			Adds<IMyCubeGrid>("track.turns", "how many samples turned " + HardTurn + " degrees a second or more", grid => Of(grid).Turns);
 			Adds<IMyCubeGrid>("track.speed.avg", "average m/s along the ground", grid => Math.Round(Of(grid).SpeedSum / Math.Max(1, Of(grid).Samples), 1));
 			Adds<IMyCubeGrid>("track.turnspeed.min", "lowest m/s along the ground in a hard turn, or -1 without one", grid => Of(grid).Turns == 0 ? -1 : Math.Round(Of(grid).TurnSpeedMin, 1));
@@ -336,17 +383,34 @@ namespace GVKDerelicts.Tests
 			pathUnit = null;
 			pathWall = null;
 			armed = blind = false;
-			placedAt = lastChangeAt = -1;
+			placedAt = lastChangeAt = windowAt = -1;
 			placements = readings = 0;
 			waiting = "no waypoint from MES yet";
 			note = "";
 			last = null;
 			reaction = null;
+			watching = false;
+			moving = 0;
+			arrivals = abandons = slowRepicks = fastRepicks = 0;
+			repickList = "";
+		}
+
+		void Listen()
+		{
+			if (listening)
+				return;
+			MyAPIGateway.Multiplayer.RegisterSecureMessageHandler(MesNetwork, OnMesNetwork);
+			listening = true;
 		}
 
 		bool OnPath(IMyCubeGrid grid)
 		{
-			return pathUnit != null && pathUnit.Grid == grid;
+			return pathUnit != null && pathUnit.Grid == grid && !watching;
+		}
+
+		bool Watched(IMyCubeGrid grid)
+		{
+			return pathUnit != null && pathUnit.Grid == grid && watching;
 		}
 
 		static string Summary(Track t)
@@ -357,6 +421,60 @@ namespace GVKDerelicts.Tests
 				t.Samples, t.SpeedSum / Math.Max(1, t.Samples), t.SpeedMin, t.SpeedMax, t.Turns, t.TurnMax,
 				t.Turns == 0 ? "-" : (t.TurnSpeedSum / t.Turns).ToString("0.0"), t.Turns == 0 ? "-" : t.TurnSpeedMin.ToString("0.0"),
 				t.HeightMin, t.HeightMax, t.TiltMax, t.LongestStop);
+		}
+
+		static int Wheels(IMyCubeGrid grid)
+		{
+			var found = new List<IMySlimBlock>();
+			grid.GetBlocks(found, b =>
+			{
+				var suspension = b.FatBlock as IMyMotorSuspension;
+				return suspension != null && suspension.IsAttached;
+			});
+			return found.Count;
+		}
+
+		// Whether the grid is still whole: a grid thrown about or wrecked loses wheels and integrity
+		// Block counts by type when Intact first saw each grid, to name what broke off later
+		static readonly Dictionary<long, Dictionary<string, int>> firstCounts = new Dictionary<long, Dictionary<string, int>>();
+
+		static string Intact(IMyCubeGrid grid, out string list, out string lost)
+		{
+			var found = new List<IMySlimBlock>();
+			grid.GetBlocks(found);
+			int damaged = 0;
+			var names = new List<string>();
+			var counts = new Dictionary<string, int>();
+			foreach (var block in found)
+			{
+				string type = block.BlockDefinition.Id.SubtypeName;
+				if (type == "")
+					type = block.BlockDefinition.Id.TypeId.ToString();
+				int count;
+				counts.TryGetValue(type, out count);
+				counts[type] = count + 1;
+				if (block.Integrity < block.MaxIntegrity)
+				{
+					damaged++;
+					if (names.Count < 12)
+						names.Add(string.Format("{0} {1:0}%", type, 100 * block.Integrity / block.MaxIntegrity));
+				}
+			}
+			list = string.Join(", ", names);
+			var gone = new List<string>();
+			Dictionary<string, int> first;
+			if (!firstCounts.TryGetValue(grid.EntityId, out first))
+				firstCounts[grid.EntityId] = counts;
+			else
+				foreach (var pair in first)
+				{
+					int now;
+					counts.TryGetValue(pair.Key, out now);
+					if (now < pair.Value)
+						gone.Add(pair.Key + " " + (pair.Value - now));
+				}
+			lost = string.Join(", ", gone);
+			return string.Format("intact: {0} of {1} blocks damaged, {2} wheels on", damaged, found.Count, Wheels(grid));
 		}
 
 		Track Of(IMyCubeGrid grid)
@@ -482,7 +600,7 @@ namespace GVKDerelicts.Tests
 		{
 			if (reaction != null && now - reaction.At <= 3)
 				Turn(now);
-			bool asking = armed || (placedAt >= 0 && now - placedAt <= 20);
+			bool asking = armed || (placedAt >= 0 && now - placedAt <= 20) || (watching && now < watchUntil);
 			if (!asking || ++askTick < 30)
 				return;
 			askTick = 0;
@@ -542,6 +660,11 @@ namespace GVKDerelicts.Tests
 			reading.Current = current;
 			reading.Offset = offset;
 			readings++;
+			if (watching)
+			{
+				Watch(reading);
+				return;
+			}
 			bool changed = last != null && Changed(last, reading);
 			double since = lastChangeAt < 0 ? -1 : reading.Time - lastChangeAt;
 			if (changed)
@@ -557,8 +680,72 @@ namespace GVKDerelicts.Tests
 			}
 			else if (changed && placedAt >= 0 && reaction == null)
 				Judge(last, reading, since);
+			Window(reading);
 			Write(reading, changed);
 			last = reading;
+		}
+
+		// track.staged: the first reading after the wall went down that heads at it with TriggerSeconds or less to go
+		void Window(Reading r)
+		{
+			if (windowAt < 0 && placedAt >= 0 && r.Time >= placedAt && r.TimeToWall >= 0 && r.TimeToWall <= TriggerSeconds)
+				windowAt = r.Time;
+		}
+
+		/// <summary>
+		/// waypoints: sorts a waypoint change. Patrol (MES Behavior/Patrol.cs) gives a new waypoint on arriving within
+		/// WaypointTolerance of it, when its abandon timer runs out, or when its velocity line meets something within
+		/// [CollisionTimeTrigger:] seconds; only the last re-picks on dunes.
+		/// </summary>
+		void Watch(Reading r)
+		{
+			if (last != null && r.Speed >= 5)
+				moving += Math.Min(1, r.Time - last.Time);
+			// Patrol heads for its offset waypoint; it stands still at the current waypoint only while it waits at one
+			if (last == null || r.Offset == Vector3D.Zero || last.Offset == Vector3D.Zero || Vector3D.Distance(last.Offset, r.Offset) <= 10)
+			{
+				last = r;
+				return;
+			}
+			var up = Up(r.Position);
+			double since = lastChangeAt < 0 ? -1 : r.Time - lastChangeAt;
+			double left = Flat(last.Offset - r.Position, up).Length();
+			string kind;
+			if (since < 0)
+				kind = "first seen, age unknown";
+			else if (left <= ArrivalMetres + 5)
+			{
+				kind = "arrival";
+				arrivals++;
+			}
+			else if (since >= AbandonSeconds - 0.7)
+			{
+				kind = "abandon timer";
+				abandons++;
+			}
+			else if (last.Speed < SlowSpeed)
+			{
+				kind = "RE-PICK";
+				slowRepicks++;
+				repickList += string.Format("{0}{1:0.0} s at {2:0.0} m/s, {3:0} m short", repickList == "" ? "" : "; ", since, last.Speed, left);
+			}
+			else
+			{
+				kind = "re-pick at speed";
+				fastRepicks++;
+			}
+			lastChangeAt = r.Time;
+			Log(string.Format("waypoints {0}: +{1:0.0} s: changed after {2} s at {3:0.0} m/s, {4:0} m short of the old one: {5}",
+				pathUnit.Grid.CustomName, r.Time - armedAt, since < 0 ? "?" : since.ToString("0.0"), last.Speed, left, kind));
+			last = r;
+		}
+
+		string WatchSummary()
+		{
+			if (readings == 0)
+				return "no waypoint from MES (" + (mesChat == null ? "no MES API" : "no /MES.IGGB reply") + ")";
+			return string.Format("{0} readings, {1:0} s moving 5 m/s or more; {2} changes sorted: {3} arrivals, {4} abandon timer, {5} re-picks below {6:0} m/s, {7} at speed",
+				readings, moving, arrivals + abandons + slowRepicks + fastRepicks, arrivals, abandons, slowRepicks, SlowSpeed, fastRepicks);
 		}
 
 		// MES writes each one as GPS:<name>:x:y:z:#FF82F175:
@@ -603,8 +790,9 @@ namespace GVKDerelicts.Tests
 			double toOffset = r.Offset == Vector3D.Zero ? double.MaxValue : Flat(r.Offset - r.Position, up).Length();
 			double off = r.Speed < 1 ? 180 : Math.Abs(Yaw(r.Heading, toWaypoint, up));
 			double since = r.Time - lastChangeAt;
-			// Seconds until it is 2 s from the wall, plus 1.5 s for MES to see it: all before its abandon timer re-rolls the waypoint
-			double needed = r.Speed < 1 ? double.MaxValue : (pathMetres - 2 * r.Speed) / r.Speed + 1.5;
+			// Seconds until it is TriggerSeconds from the wall, plus 1.5 s for MES to see it: all before its abandon timer
+			// re-rolls the waypoint
+			double needed = r.Speed < 1 ? double.MaxValue : (pathMetres - TriggerSeconds * r.Speed) / r.Speed + 1.5;
 			if (toWaypoint.LengthSquared() < 1)
 			{
 				waiting = "no current waypoint";
@@ -655,6 +843,7 @@ namespace GVKDerelicts.Tests
 			obstacle = pathWall;
 			ResetContacts(pathUnit);
 			placedAt = r.Time;
+			windowAt = -1;
 			placements++;
 			armed = false;
 			reaction = null;
@@ -740,6 +929,7 @@ namespace GVKDerelicts.Tests
 			if (placedAt >= 0 && reaction == null && last != null && last.Time >= placedAt && r.Contacts == 0
 				&& Math.Abs(Yaw(ahead, r.Heading, Up(r.Position))) >= TurnAway && last.TimeToWall >= 0)
 				reaction = new Reaction { At = r.Time, Lead = last.TimeToWall, Gap = r.Gap, Speed = last.Speed, Heading = last.Heading };
+			Window(r);
 			Write(r, false);
 			last = r;
 		}
@@ -769,8 +959,9 @@ namespace GVKDerelicts.Tests
 				return "no, not staged: the wall never went down (" + waiting + ")";
 			if (placedAt < 0)
 				return "no, not staged: waiting to put the wall down again (" + waiting + ")";
-			if (pathUnit.Closest >= StagedGap)
-				return string.Format("no, not staged: closest {0:0.0} m, never within {1:0} m of the wall", pathUnit.Closest, StagedGap);
+			// A waypoint change with the wall close ahead (reaction) can come a moment before a reading inside the window
+			if (windowAt < 0 && pathUnit.Contacts == 0 && reaction == null)
+				return string.Format("no, not staged: never headed at the wall with {0:0} s or less to go (closest {1:0.0} m)", TriggerSeconds, pathUnit.Closest);
 			return "yes";
 		}
 

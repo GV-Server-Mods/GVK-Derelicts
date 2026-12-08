@@ -491,6 +491,35 @@
 				</Prefab>
 			</Prefabs>
 		</SpawnGroup>
+		<!-- /MES.Spawn.DroneEncounter.GVK-Test-SpawnGroup-LAV: one SOBAN LAV, set down whole (the setk live rover tests, runbook C27) -->
+		<SpawnGroup>
+			<Id>
+				<TypeId>SpawnGroupDefinition</TypeId>
+				<SubtypeId>GVK-Test-SpawnGroup-LAV</SubtypeId>
+			</Id>
+			<Description>
+				[Modular Encounters SpawnGroup]
+				[IgnoreCleanupRules:true]
+				[ReplenishSystems:true]
+				[ManipulationProfiles:GVK-Unit-All-Manipulation-Hover]
+				[ManipulationProfiles:GVK-Universal-Manipulation-Large3x3StandardTurrets]
+				[SpawnConditionsProfiles:GVK-Test-SpawnCondition-LAV]
+			</Description>
+			<IsPirate>true</IsPirate>
+			<Frequency>0.1</Frequency>
+			<Prefabs>
+				<Prefab SubtypeId="NUN [SOBA] LAV">
+					<Position>
+						<X>0.0</X>
+						<Y>0.0</Y>
+						<Z>0.0</Z>
+					</Position>
+					<Speed>0</Speed>
+					<BeaconText>Test LAV</BeaconText>
+					<Behaviour>GVK-Unit-All-Behavior-LAV-SOBAN</Behaviour>
+				</Prefab>
+			</Prefabs>
+		</SpawnGroup>
 		<!-- /MES.Spawn.DroneEncounter.GVK-Test-SpawnGroup-StrikeFightersCOALITION: the COALITION version of the group below -->
 		<SpawnGroup>
 			<Id>
@@ -880,6 +909,27 @@
 			[//Battlecruiser is the biggest: 40 m clears a slope under it without a long drop]
 			[MinDroneAltitude:40]
 			[MaxDroneAltitude:40]
+			[FactionOwner:SOBAN]
+			[ReactorsOn:true]
+			[SkipVoxelSpawnChecks:true]
+			[SkipGridSpawnChecks:false]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Test-SpawnCondition-LAV</SubtypeId>
+			</Id>
+			<Description>
+			[MES Spawn Conditions]
+			[DroneEncounter:true]
+			[AdminSpawnOnly:true]
+			[SandboxVariables:GVK_TestSpawns]
+			[MinDroneDistance:200]
+			[MaxDroneDistance:300]
+			[//MES puts the spawn centre this high over the ground under it (Spawning/PathPlacements.cs). The Rovers group (40 m, its LAV 35 m off the centre) wrecked the LAV on dunes in the real game (2026-12-07); a lone LAV at the centre only needs to clear its own wheels. It rides about 2.3 m up on them, and from 6 m it landed with 4 truss blocks damaged]
+			[MinDroneAltitude:4]
+			[MaxDroneAltitude:4]
 			[FactionOwner:SOBAN]
 			[ReactorsOn:true]
 			[SkipVoxelSpawnChecks:true]
