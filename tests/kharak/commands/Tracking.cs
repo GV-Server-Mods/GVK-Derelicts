@@ -21,7 +21,7 @@ namespace GVKDerelicts.Tests
 	/// Test code only: setk compiles it into its engine copy of the mod and never into the published one.
 	/// </summary>
 	[MySessionComponentDescriptor(MyUpdateOrder.AfterSimulation)]
-	public class Tracking : SETestKit.ModCommands
+	public partial class Tracking : SETestKit.ModCommands
 	{
 		// A turn counts as hard from this many degrees of heading a second, measured only above 3 m/s
 		const double HardTurn = 15;
@@ -275,6 +275,8 @@ namespace GVKDerelicts.Tests
 			// Scenarios print only failures: this puts the numbers where setk sim log reads them
 			On("tracklog", "tracklog <label>", "writes each tracked grid's track.summary to the game log as GVK_Derelicts track <label>: <grid>: <summary>, and the pathwall result", words =>
 			{
+				if (skipping)
+					return "skipped: a clean run already decided";
 				string label = string.Join(" ", words);
 				foreach (var t in tracks.Values)
 				{
@@ -321,6 +323,7 @@ namespace GVKDerelicts.Tests
 			Adds<IMyCubeGrid>("track.height.max", "highest metres from the grid's centre down to the ground", grid => Math.Round(Of(grid).HeightMax, 1));
 			Adds<IMyCubeGrid>("track.tilt.max", "most degrees between the Remote Control's up and straight up", grid => Math.Round(Of(grid).TiltMax, 1));
 			Adds<IMyCubeGrid>("track.stop", "longest run of seconds below 1 m/s along the ground", grid => Of(grid).LongestStop);
+			RegisterCleanRun();
 		}
 
 		void Parse(List<string> words, string verb, out Track unit, out double metres, out IMyCubeGrid wall)
@@ -520,6 +523,7 @@ namespace GVKDerelicts.Tests
 		public override void UpdateAfterSimulation()
 		{
 			double now = Now();
+			CleanWatch();
 			if (obstacle != null && !obstacle.MarkedForClose)
 				foreach (var t in tracks.Values)
 					if (Live(t))
