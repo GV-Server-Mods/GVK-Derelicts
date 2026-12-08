@@ -2,15 +2,18 @@
 # its 15-30 m hover height. track (tests/kharak/commands/Tracking.cs) samples each GAALSIEN hover once a second: speed along
 # the ground, speed in hard turns (15 degrees of heading a second or more), height above ground, tilt. GVK target profiles
 # take grids only, so a powered grid stands in for the player and jumps to a new side of the Cannon every 15 s, which
-# turns it hard. The first runs record the numbers (tracklog writes them to the
-# game log: setk sim log); the checks only catch a Unit that stalls, grounds or tips over
-# until the owner sets thresholds.
-# Clean runs only (commands/CleanRun.cs): a try counts as clean with 5 or fewer damaged blocks (a scrape), more is a crash
-# and is thrown out. setk's physics sometimes crashes the Cannon (thrown into the air, most blocks damaged), and setk loads no Torch plugins, so PhysicsOptimizations' Grid Defender, which blocks crash damage on the
-# server, is missing. A try where the Cannon took damage is thrown out (cleanrun end logs "C26 try N ... thrown out" with
-# the damage count) and the block below plays again, up to 3 tries; the first clean try decides the checks at the end.
-# If all 3 are damaged the test fails (cleanrun verdict). Scenarios have no loop, so the block is written three times:
-# once a try was clean, the later ones skip their waits (hold), their logs and their cleanrun lines.
+# turns it hard: jump (commands/GridValues.cs) puts it on the ground 300-600 m from the Cannon, on a new bearing each time.
+# setk's move ... ground puts a grid on the ground under the player instead, so never use it for this: the target would
+# sit beside the player, or 31 km off after the player respawns, and the Cannon would only patrol. After each jump the
+# scenario checks the target is within 1 km of the Cannon. The first runs record the numbers (tracklog writes them to the
+# game log: setk sim log); the checks only catch a Unit that stalls, grounds or tips over until the owner sets thresholds.
+# Clean runs only (commands/CleanRun.cs): setk's physics sometimes crashes the Cannon (thrown into the air, most blocks
+# damaged), and setk loads no Torch plugins, so PhysicsOptimizations' Grid Defender, which blocks crash damage on the
+# server, is missing. A try where the Cannon took more than 5 damaged blocks (5 or fewer is a scrape) is thrown out
+# (cleanrun end logs "C26 try N ... thrown out" with the damage count) and the block below plays again, up to 3 tries;
+# the first clean try decides the checks at the end. If all 3 are crashes the test fails (cleanrun verdict). Scenarios
+# have no loop, so the block is written three times: once a try was clean, the later ones skip their waits (hold), their
+# logs and their cleanrun lines.
 # The Cannon spawns alone and 25 m up (GVK-Test-SpawnGroup-Cannon): in the four-hover group it dropped 75 m, often into the
 # ground before its engines caught it, and its neighbours flew into it.
 # The source save runs survival hunger: over a long run the player starves and respawns far away
@@ -47,45 +50,45 @@ until world held=yes within=100
 tracklog C26 patrol try 1
 cleanrun patrol
 
-# Fight: the target grid lands 300 m off a new side of the Cannon every 15 s
+# Fight: the target grid lands 300-600 m off a new side of the Cannon every 15 s
 # A beacon and an antenna lift it over the target profile's MinTargetValue 10 (MES EntityEvaluator.GridTargetValue)
 build "Target Grid" LargeBlockBatteryBlock@0,0,0 LargeBlockCockpitSeat@0,1,0 LargeBlockBeacon@1,0,0 LargeBlockRadioAntenna@-1,0,0 at=player+0,2,10 station noplate
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+300,0,0
-move "Target Grid" ground
+jump "Target Grid" to 300 from "NUN [GAAL] Light Assault Cannon" at 0
 # Its first target evaluation comes within 15 s (TimeUntilNextEvaluation); npc.target reads only targets at actions
 hold 20
 until world held=yes within=30
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
 track NUN [GAAL]
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+0,0,300
-move "Target Grid" ground
+jump "Target Grid" to 450 from "NUN [GAAL] Light Assault Cannon" at 135
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+-300,0,0
-move "Target Grid" ground
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
+jump "Target Grid" to 600 from "NUN [GAAL] Light Assault Cannon" at 270
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+0,0,-300
-move "Target Grid" ground
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
+jump "Target Grid" to 350 from "NUN [GAAL] Light Assault Cannon" at 45
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+300,0,0
-move "Target Grid" ground
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
+jump "Target Grid" to 500 from "NUN [GAAL] Light Assault Cannon" at 180
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+0,0,300
-move "Target Grid" ground
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
+jump "Target Grid" to 400 from "NUN [GAAL] Light Assault Cannon" at 315
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+-300,0,0
-move "Target Grid" ground
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
+jump "Target Grid" to 550 from "NUN [GAAL] Light Assault Cannon" at 90
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+0,0,-300
-move "Target Grid" ground
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
+jump "Target Grid" to 300 from "NUN [GAAL] Light Assault Cannon" at 225
 hold 15
 until world held=yes within=25
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
 tracklog C26 fight try 1
 cleanrun end
 
@@ -117,45 +120,45 @@ until world held=yes within=100
 tracklog C26 patrol try 2
 cleanrun patrol
 
-# Fight: the target grid lands 300 m off a new side of the Cannon every 15 s
+# Fight: the target grid lands 300-600 m off a new side of the Cannon every 15 s
 # A beacon and an antenna lift it over the target profile's MinTargetValue 10 (MES EntityEvaluator.GridTargetValue)
 build "Target Grid" LargeBlockBatteryBlock@0,0,0 LargeBlockCockpitSeat@0,1,0 LargeBlockBeacon@1,0,0 LargeBlockRadioAntenna@-1,0,0 at=player+0,2,10 station noplate
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+300,0,0
-move "Target Grid" ground
+jump "Target Grid" to 300 from "NUN [GAAL] Light Assault Cannon" at 0
 # Its first target evaluation comes within 15 s (TimeUntilNextEvaluation); npc.target reads only targets at actions
 hold 20
 until world held=yes within=30
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
 track NUN [GAAL]
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+0,0,300
-move "Target Grid" ground
+jump "Target Grid" to 450 from "NUN [GAAL] Light Assault Cannon" at 135
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+-300,0,0
-move "Target Grid" ground
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
+jump "Target Grid" to 600 from "NUN [GAAL] Light Assault Cannon" at 270
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+0,0,-300
-move "Target Grid" ground
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
+jump "Target Grid" to 350 from "NUN [GAAL] Light Assault Cannon" at 45
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+300,0,0
-move "Target Grid" ground
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
+jump "Target Grid" to 500 from "NUN [GAAL] Light Assault Cannon" at 180
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+0,0,300
-move "Target Grid" ground
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
+jump "Target Grid" to 400 from "NUN [GAAL] Light Assault Cannon" at 315
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+-300,0,0
-move "Target Grid" ground
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
+jump "Target Grid" to 550 from "NUN [GAAL] Light Assault Cannon" at 90
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+0,0,-300
-move "Target Grid" ground
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
+jump "Target Grid" to 300 from "NUN [GAAL] Light Assault Cannon" at 225
 hold 15
 until world held=yes within=25
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
 tracklog C26 fight try 2
 cleanrun end
 
@@ -187,45 +190,45 @@ until world held=yes within=100
 tracklog C26 patrol try 3
 cleanrun patrol
 
-# Fight: the target grid lands 300 m off a new side of the Cannon every 15 s
+# Fight: the target grid lands 300-600 m off a new side of the Cannon every 15 s
 # A beacon and an antenna lift it over the target profile's MinTargetValue 10 (MES EntityEvaluator.GridTargetValue)
 build "Target Grid" LargeBlockBatteryBlock@0,0,0 LargeBlockCockpitSeat@0,1,0 LargeBlockBeacon@1,0,0 LargeBlockRadioAntenna@-1,0,0 at=player+0,2,10 station noplate
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+300,0,0
-move "Target Grid" ground
+jump "Target Grid" to 300 from "NUN [GAAL] Light Assault Cannon" at 0
 # Its first target evaluation comes within 15 s (TimeUntilNextEvaluation); npc.target reads only targets at actions
 hold 20
 until world held=yes within=30
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
 track NUN [GAAL]
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+0,0,300
-move "Target Grid" ground
+jump "Target Grid" to 450 from "NUN [GAAL] Light Assault Cannon" at 135
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+-300,0,0
-move "Target Grid" ground
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
+jump "Target Grid" to 600 from "NUN [GAAL] Light Assault Cannon" at 270
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+0,0,-300
-move "Target Grid" ground
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
+jump "Target Grid" to 350 from "NUN [GAAL] Light Assault Cannon" at 45
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+300,0,0
-move "Target Grid" ground
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
+jump "Target Grid" to 500 from "NUN [GAAL] Light Assault Cannon" at 180
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+0,0,300
-move "Target Grid" ground
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
+jump "Target Grid" to 400 from "NUN [GAAL] Light Assault Cannon" at 315
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+-300,0,0
-move "Target Grid" ground
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
+jump "Target Grid" to 550 from "NUN [GAAL] Light Assault Cannon" at 90
 hold 15
 until world held=yes within=25
-move "Target Grid" "NUN [GAAL] Light Assault Cannon"+0,0,-300
-move "Target Grid" ground
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
+jump "Target Grid" to 300 from "NUN [GAAL] Light Assault Cannon" at 225
 hold 15
 until world held=yes within=25
+expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
 tracklog C26 fight try 3
 cleanrun end
 

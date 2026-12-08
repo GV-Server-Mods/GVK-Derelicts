@@ -1015,6 +1015,28 @@ namespace GVKDerelicts.Tests
 			return string.Format("closest {0:0.0} m, contacts {1}; staged: {2}; reaction: {3}", pathUnit.Closest, pathUnit.Contacts, Staged(), Verdict());
 		}
 
+		/// <summary>How far the grid named Target Grid is from the Unit, how many of its blocks are damaged (the Unit's shots land there), and how far the Unit is from the player.</summary>
+		static string TargetNote(IMyCubeGrid unit)
+		{
+			IMyCubeGrid target = null;
+			MyAPIGateway.Entities.GetEntities(null, e =>
+			{
+				var grid = e as IMyCubeGrid;
+				if (grid != null && !grid.MarkedForClose && grid.CustomName == "Target Grid")
+					target = grid;
+				return false;
+			});
+			if (target == null)
+				return "no Target Grid";
+			var found = new List<IMySlimBlock>();
+			target.GetBlocks(found);
+			int damaged = 0;
+			foreach (var block in found)
+				if (block.Integrity < block.MaxIntegrity)
+					damaged++;
+			return string.Format("Target Grid {0:0} m away with {1} of {2} blocks damaged", Vector3D.Distance(unit.WorldAABB.Center, target.WorldAABB.Center), damaged, found.Count);
+		}
+
 		void Sample(Track t)
 		{
 			var position = t.Remote.GetPosition();
@@ -1035,8 +1057,14 @@ namespace GVKDerelicts.Tests
 			t.HeightMin = Math.Min(t.HeightMin, height);
 			t.HeightMax = Math.Max(t.HeightMax, height);
 			t.TiltMax = Math.Max(t.TiltMax, tilt);
+			int stoppedBefore = t.Stopped;
 			t.Stopped = speed < 1 ? t.Stopped + 1 : 0;
 			t.LongestStop = Math.Max(t.LongestStop, t.Stopped);
+			// What the Unit does while it stands still (the C26 stop check): its pose, its spin, how far the target is, and whether the target is being shot
+			if (t.Stopped == 5 || t.Stopped == 10 || (stoppedBefore >= 5 && t.Stopped == 0))
+				Log("stop " + t.Grid.CustomName + ": " + (t.Stopped == 0 ? "ended after " + stoppedBefore + " s" : "stopped " + t.Stopped + " s") + ", "
+					+ string.Format("height {0:0.0} m, tilt {1:0} deg, vertical {2:0.0} m/s, spin {3:0} deg/s, ", height, tilt, Vector3D.Dot(t.Grid.Physics.LinearVelocity, up), MathHelper.ToDegrees(t.Grid.Physics.AngularVelocity.Length()))
+					+ TargetNote(t.Grid));
 
 			if (speed < 3)
 			{
