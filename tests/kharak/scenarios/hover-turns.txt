@@ -5,8 +5,8 @@
 # turns it hard. The first runs record the numbers (tracklog writes them to the
 # game log: setk sim log); the checks only catch a Unit that stalls, grounds or tips over
 # until the owner sets thresholds.
-# Clean runs only (commands/CleanRun.cs): setk's physics sometimes crashes the Cannon (thrown into the air, most blocks
-# damaged), and setk loads no Torch plugins, so PhysicsOptimizations' Grid Defender, which blocks crash damage on the
+# Clean runs only (commands/CleanRun.cs): a try counts as clean with 5 or fewer damaged blocks (a scrape), more is a crash
+# and is thrown out. setk's physics sometimes crashes the Cannon (thrown into the air, most blocks damaged), and setk loads no Torch plugins, so PhysicsOptimizations' Grid Defender, which blocks crash damage on the
 # server, is missing. A try where the Cannon took damage is thrown out (cleanrun end logs "C26 try N ... thrown out" with
 # the damage count) and the block below plays again, up to 3 tries; the first clean try decides the checks at the end.
 # If all 3 are damaged the test fails (cleanrun verdict). Scenarios have no loop, so the block is written three times:

@@ -16,8 +16,9 @@ namespace GVKDerelicts.Tests
 	/// </summary>
 	public partial class Tracking
 	{
-		// Blocks of the Unit that may be below full integrity or gone and the run still counts as clean
-		const int DamagedAllowed = 0;
+		// Blocks of the Unit that may be below full integrity or gone and the run still counts as clean: the owner's
+		// rule (2026-12-08) filters out crashes (30 to 146 blocks), not scrapes (1 to 3 blocks)
+		const int DamagedAllowed = 5;
 
 		// Tries thrown out: how many blocks were damaged or lost, of how many
 		readonly List<string> thrownOut = new List<string>();
