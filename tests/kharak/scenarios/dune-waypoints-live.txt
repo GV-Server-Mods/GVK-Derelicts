@@ -1,7 +1,7 @@
 # needs the game: C27 (hub #731) (c) for a rover, with real Havok. dune-waypoints.txt runs (a) and the hover at a grid in the
-# engine, where the rovers mostly stand still. With [CollisionTimeTrigger:2] a ground Unit still reacts to a grid in its
-# way: about 2 s before it would reach the grid its waypoint changes and it turns off; it may bump it once, never again
-# and again.
+# engine, where the rovers mostly stand still (rover-dunes-live.txt runs (a) for the rover). With [CollisionTimeTrigger:3]
+# on the LAV (2 on the other ground Units) a rover still reacts to a grid in its way: about 3 s before it would reach the
+# grid its waypoint changes and it turns off; it may bump it once, never again and again.
 # pathwall (tests/kharak/commands/Tracking.cs) reads the LAV's MES waypoint twice a second (/MES.IGGB, which also fills
 # the clipboard and puts notices on screen) and puts a wall of armor (27.5 m wide, 7.5 m high, 1 m in the ground) across
 # its path to that waypoint, 120 m ahead: at the first reading where it heads within 8 deg of a fresh waypoint far enough
@@ -11,10 +11,10 @@
 # GVK_Derelicts pathwall Rover: +<s since the wall went down>, speed, gap, time to the wall, heading and waypoint in
 # degrees left of the line the wall went across. tracklog then writes the result as three lines: pathwall (the waypoint
 # change), pathwall turn (the turn and the hit), pathwall result (closest, contacts and the verdicts).
-# Pass: track.staged (the rover came within 25 m of the wall: at 25-35 m/s the 2 s window opens 50-70 m out and turning
-# off carries it another 30-45 m), track.reaction (its waypoint changed 0.75-4.5 s before it would have reached the
-# wall, before touching it, and its heading then turned 20 deg or more before it touched the wall: a bounce or a stop
-# against it is no turn), and track.contacts<=1.
+# Pass: track.staged (heading at the wall, the rover came within 3 s of it, so MES's window opened; or its waypoint
+# changed with the wall close ahead, or it touched the wall), track.reaction (its waypoint changed 0.75-4.5 s before it
+# would have reached the wall, before touching it, and its heading then turned 20 deg or more before it touched the wall:
+# a bounce or a stop against it is no turn), and track.contacts<=1.
 # (b), the cliff, stays an in-game step. Round 54596,31310,11804 the ground is a steep mountainside (349 m of relief in
 # 400 m; the steepest 10 m step, a 47 m rise, at 55010,31447,11382), not a face with flat ground before it. A Unit moved
 # there drops the grid it was engaging and goes back to its patrol, or tips over on the slope, so nothing drives it at the
@@ -34,14 +34,24 @@ removeall Rover
 # Flat ground in Zone 1 (ground.relief 20 m over 400 m)
 move player 53716,25400,12153
 move player ground
-chat /MES.SDE.GVK-Test-SpawnGroup-Rovers
+# One LAV set down 4 m over the ground. The Rovers group drops a Battlecruiser, a Baserunner and the LAV from 40 m, and
+# removing the other two left their wheels flying about (2026-12-07)
+chat /MES.SDE.GVK-Test-SpawnGroup-LAV
 until "NUN [SOBA] LAV" exists=true within=60
-wait 10
-rename NUN [SOBA] LAV as Rover
-# The real game applies a new grid name a moment later: removeall in the same tick still sees the old one
 wait 1
-removeall NUN [
+rename NUN [SOBA] LAV as Rover
+# The real game applies a new grid name a moment later
+wait 1
 track Rover
+# It arrived whole: the prefab's main grid has 250 blocks at full integrity on 4 wheels. Logged as it appears and 10 s on,
+# with damaged and lost blocks listed. Set down from 4 m, up to 4 of its 20 small truss blocks lose a little integrity
+# (to 78%); a thrown or wrecked spawn has more. It drives off at once, and at speed the trusses take more damage and
+# break off (2026-12-07), so only the first reading is checked
+tracklog C27 spawned
+expect Rover blocks.damaged<=4
+wait 10
+tracklog C27 settled
+expect Rover track.wheels=4
 until Rover speed>3 within=120
 build "Wall" LargeBlockArmorBlock@-5,0,0 LargeBlockArmorBlock@-4,0,0 LargeBlockArmorBlock@-3,0,0 LargeBlockArmorBlock@-2,0,0 LargeBlockArmorBlock@-1,0,0 LargeBlockArmorBlock@0,0,0 LargeBlockArmorBlock@1,0,0 LargeBlockArmorBlock@2,0,0 LargeBlockArmorBlock@3,0,0 LargeBlockArmorBlock@4,0,0 LargeBlockArmorBlock@5,0,0 LargeBlockArmorBlock@-5,1,0 LargeBlockArmorBlock@-4,1,0 LargeBlockArmorBlock@-3,1,0 LargeBlockArmorBlock@-2,1,0 LargeBlockArmorBlock@-1,1,0 LargeBlockArmorBlock@0,1,0 LargeBlockArmorBlock@1,1,0 LargeBlockArmorBlock@2,1,0 LargeBlockArmorBlock@3,1,0 LargeBlockArmorBlock@4,1,0 LargeBlockArmorBlock@5,1,0 LargeBlockArmorBlock@-5,2,0 LargeBlockArmorBlock@-4,2,0 LargeBlockArmorBlock@-3,2,0 LargeBlockArmorBlock@-2,2,0 LargeBlockArmorBlock@-1,2,0 LargeBlockArmorBlock@0,2,0 LargeBlockArmorBlock@1,2,0 LargeBlockArmorBlock@2,2,0 LargeBlockArmorBlock@3,2,0 LargeBlockArmorBlock@4,2,0 LargeBlockArmorBlock@5,2,0 at=player+0,50,0 station noplate
 pathwall Rover 120 Wall
@@ -54,5 +64,7 @@ tracklog C27 grid rover
 expect Rover track.staged=yes
 expect Rover track.reaction=yes
 expect Rover track.contacts<=1
+# remove closes only the main grid: its four wheels are grids of their own
 remove Rover
+removeall Small Grid
 remove Wall

@@ -1,0 +1,56 @@
+# needs the game: C27 (hub #731) (a) for a rover, with real Havok. In the engine the rovers mostly stand still, so
+# dune-waypoints.txt checks only the hovers on dunes. With [CollisionTimeTrigger:3] on the LAV, MES re-picks its waypoint
+# when it sees terrain on its path less than 3 s out. MES reports terrain 50 m out at the nearest, so dunes can't re-pick
+# it below about 17 m/s; above that they can.
+# waypoints (tests/kharak/commands/Tracking.cs) reads the LAV's MES waypoint twice a second for 180 s (/MES.IGGB, which
+# also fills the clipboard and puts notices on screen) and sorts each change: an arrival (within 80 m of the old waypoint),
+# its 10 s abandon timer, or a re-pick. Each change goes to the game log (setk live log) as GVK_Derelicts waypoints Rover:
+# ...; tracklog adds the totals, the re-picks and track's speed, height and tilt.
+# Pass: no re-pick below 25 m/s (track.repicks=0), with 8 or more changes sorted and 90 s or more moving, so the rover
+# really crossed the dunes, and it never rolled (tilt under 60 deg). Re-picks at speed are logged, not judged: above
+# about 17 m/s on 3 s (25 on 2 s) MES sees the dunes ahead as terrain in its way.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100 dmgmod=0
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+# Every NPC and wreck first: a far move with NPCs loaded can crash the engine on NaN thrust
+removeall N
+removeall Large Grid
+removeall Small Grid
+removeall Wall
+removeall Rover
+
+# Dunes in Zone 2, the hovers' dunes in dune-waypoints.txt (ground.relief 40 m over 400 m, steepest 25 m step 19 deg)
+move player 40145,37004,3687
+move player ground
+# One LAV, set down 4 m over the ground: with other rovers it can pair up as an escort wing, whose waypoint follows its
+# leader. The Rovers group drops three grids from 40 m, and on these dunes its LAV was wrecked on landing (2026-12-07)
+chat /MES.SDE.GVK-Test-SpawnGroup-LAV
+until "NUN [SOBA] LAV" exists=true within=60
+wait 1
+rename NUN [SOBA] LAV as Rover
+# The real game applies a new grid name a moment later
+wait 1
+track Rover
+# It arrived whole: the prefab's main grid has 250 blocks at full integrity on 4 wheels. Logged as it appears and 10 s on,
+# with damaged and lost blocks listed. Set down from 4 m, up to 4 of its 20 small truss blocks lose a little integrity
+# (to 78%); a thrown or wrecked spawn has more. It drives off at once, and at speed the trusses take more damage and
+# break off (2026-12-07), so only the first reading is checked
+tracklog C27 spawned
+expect Rover blocks.damaged<=4
+wait 10
+tracklog C27 settled
+expect Rover track.wheels=4
+until Rover speed>3 within=120
+waypoints Rover 180
+until Rover track.watched=yes within=200
+tracklog C27 dunes rover
+# At 30-45 m/s the LAV leaps dune crests and can roll over and lose blocks, on 2 s and 3 s alike (2026-12-07). Its
+# waypoints while it tumbles say nothing about dunes, so a run where it rolled is no pass
+expect Rover track.tilt.max<60
+expect Rover track.judged>=8
+expect Rover track.moving>=90
+expect Rover track.repicks=0
+# remove closes only the main grid: its four wheels are grids of their own
+remove Rover
+removeall Small Grid
