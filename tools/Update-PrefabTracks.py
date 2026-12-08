@@ -26,13 +26,15 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from sibling_repo import sibling_repo
+
 ARGS = argparse.ArgumentParser()
 ARGS.add_argument("--check", action="store_true")
 CHECK = ARGS.parse_args().check
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "Content/Data"
-TANK_TRACKS_INI = ROOT.parent / "GVK_Suspension/Content/Data/TankTracks.ini"
+TANK_TRACKS_INI = sibling_repo(ROOT, "GVK_Suspension") / "Content/Data/TankTracks.ini"
 KEY = "1b597013-2bd3-4de5-a591-f0b0ee9ec513"     # Tank Tracks' mod storage key (SerializedTrack, protobuf)
 RUBBER, DOUBLE = "GVK_RubberTrack_Large", "KharakDoubleTread_Large"
 XSI = "{http://www.w3.org/2001/XMLSchema-instance}type"
