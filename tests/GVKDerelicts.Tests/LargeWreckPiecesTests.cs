@@ -88,6 +88,17 @@ namespace GVKDerelicts.Tests
             Assert.DoesNotContain("RemoteControlCode", d);
         }
 
+        // Without a [WeaponSystem:], Passive falls back to MES-Weapons-GenericPassive (Passive.cs): 10 refills of 15 magazines
+        // for a dry turret, where the main piece's profile refills without end (WeaponSystem.Data, BaseWeapon.ReplenishAmmo).
+        [Fact]
+        public void A_piece_uses_the_main_pieces_weapon_system()
+        {
+            string chunk = Description("GVK-PlanetaryInstallation-Large-Behavior.sbc", Chunk);
+            string main = Description("GVK-PlanetaryInstallation-Large-Behavior.sbc", "GVK-PlanetaryInstallation-Large-Behavior");
+            Assert.False(string.IsNullOrEmpty(Tag(main, "WeaponSystem")));
+            Assert.Equal(Tag(main, "WeaponSystem"), Tag(chunk, "WeaponSystem"));
+        }
+
         [Fact]
         public void A_piece_times_out_with_the_main_piece()
         {

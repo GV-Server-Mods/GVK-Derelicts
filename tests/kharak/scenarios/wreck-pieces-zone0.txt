@@ -21,6 +21,9 @@ until "NWL Skywarden Back" exists=true within=10
 # Every piece is standing before the move
 expect "NWL Skywarden Front" exists=true
 expect "NWL Skywarden Back" exists=true
+# Every piece runs the main piece's weapon system (refills a dry turret without end), not Passive's default
+until "NWL Skywarden Front" npc.weapons=GVK-Universal-Weapons-All within=30
+until "NWL Skywarden Back" npc.weapons=GVK-Universal-Weapons-All within=30
 move "NWL Skywarden Front" 59785,22534,23633
 move "NWL Skywarden Back" 59845,22534,23633
 until "NWL Skywarden Front" exists=false within=90
@@ -37,6 +40,10 @@ until "NWL Odin Port Wing" exists=true within=10
 expect "NWL Odin Mid" exists=true
 expect "NWL Odin Front" exists=true
 expect "NWL Odin Port Wing" exists=true
+# Every piece runs the main piece's weapon system (refills a dry turret without end), not Passive's default
+until "NWL Odin Mid" npc.weapons=GVK-Universal-Weapons-All within=30
+until "NWL Odin Front" npc.weapons=GVK-Universal-Weapons-All within=30
+until "NWL Odin Port Wing" npc.weapons=GVK-Universal-Weapons-All within=30
 move "NWL Odin Mid" 59785,22534,23633
 move "NWL Odin Front" 59845,22534,23633
 move "NWL Odin Port Wing" 59905,22534,23633
@@ -53,6 +60,9 @@ until "NWL Crusader front" exists=true within=10
 # Every piece is standing before the move
 expect "NWL Crusader back" exists=true
 expect "NWL Crusader front" exists=true
+# Every piece runs the main piece's weapon system (refills a dry turret without end), not Passive's default
+until "NWL Crusader back" npc.weapons=GVK-Universal-Weapons-All within=30
+until "NWL Crusader front" npc.weapons=GVK-Universal-Weapons-All within=30
 move "NWL Crusader back" 59785,22534,23633
 move "NWL Crusader front" 59845,22534,23633
 until "NWL Crusader back" exists=false within=90
@@ -67,6 +77,9 @@ until "NWL EVE Tempest 2" exists=true within=10
 # Every piece is standing before the move
 expect "NWL EVE Tempest 1" exists=true
 expect "NWL EVE Tempest 2" exists=true
+# Every piece runs the main piece's weapon system (refills a dry turret without end), not Passive's default
+until "NWL EVE Tempest 1" npc.weapons=GVK-Universal-Weapons-All within=30
+until "NWL EVE Tempest 2" npc.weapons=GVK-Universal-Weapons-All within=30
 move "NWL EVE Tempest 1" 59785,22534,23633
 move "NWL EVE Tempest 2" 59845,22534,23633
 until "NWL EVE Tempest 1" exists=false within=90
@@ -81,6 +94,9 @@ until "NWL Land Carrier Back" exists=true within=10
 # Every piece is standing before the move
 expect "NWL Land Carrier Front" exists=true
 expect "NWL Land Carrier Back" exists=true
+# Every piece runs the main piece's weapon system (refills a dry turret without end), not Passive's default
+until "NWL Land Carrier Front" npc.weapons=GVK-Universal-Weapons-All within=30
+until "NWL Land Carrier Back" npc.weapons=GVK-Universal-Weapons-All within=30
 move "NWL Land Carrier Front" 59785,22534,23633
 move "NWL Land Carrier Back" 59845,22534,23633
 until "NWL Land Carrier Front" exists=false within=90

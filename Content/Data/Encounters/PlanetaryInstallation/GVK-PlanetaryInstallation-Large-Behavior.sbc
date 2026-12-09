@@ -63,7 +63,7 @@
 				BountyOnKill=20000000;
 			</Description>
 		</EntityComponent>
-		<!-- The other pieces of a multi-part wreck (hub #727). A despawn removes only the grid that runs it, so each piece carries the zone despawns and the same timer as the main piece. No target, weapons, chat or leash: the main piece does those, and the RemoteControlCode is the main piece's one-at-a-time lock. -->
+		<!-- The other pieces of a multi-part wreck (hub #727). A despawn removes only the grid that runs it, so each piece carries the zone despawns and the same timer as the main piece. No target, chat or leash: the main piece does those, and the RemoteControlCode is the main piece's one-at-a-time lock. The weapon system is the main piece's: without it Passive falls back to MES-Weapons-GenericPassive, which refills a dry turret 10 times (15 magazines each) where GVK-Universal-Weapons-All refills it without end. -->
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
 			<Id>
 				<TypeId>Inventory</TypeId>
@@ -72,6 +72,7 @@
 			<Description>
 				[RivalAI Behavior]
 				[BehaviorName:Passive]
+				[WeaponSystem:GVK-Universal-Weapons-All]
 				[UsePlayerDistanceTimer:true]
 				[PlayerDistanceTimerTrigger:3600]
 				[PlayerDistanceTrigger:6000]
