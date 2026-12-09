@@ -41,7 +41,7 @@ Checked 2026-11 for hub #694: the MES NPC reactor, thruster and turret copies ha
 
 ## Profiles a group doesn't apply
 
-Covered is not applied. Besides the weapons profile (above), `GVK-Replacer-ProprietaryReactors` is missing from the GVK-CargoShip, PlanetaryCargoShip and GaalsienCarrierGroup manipulations, and `[IgnoreGlobalBlockReplacer:true]` in a GVK manipulation profile does nothing (MES runs the spawn group's own Description as manipulation profile 0, without the tag; put the tag in the group's Description to opt a group out).
+Covered is not applied. Besides the weapons profile (above), `GVK-Replacer-ProprietaryReactors` is missing from the Freighter (`GVK-Manipulation-CargoShip-Trader`), PlanetaryCargoShip (Air and Land) and GaalsienCarrierGroup lead manipulations. It changes nothing on the server today: the server's global block replacer (`Config-Grids.xml`, `GlobalBlockReplacerProfiles`) lists the profile, and `[IgnoreGlobalBlockReplacer:true]` in a GVK manipulation profile does nothing, because MES runs the spawn group's own Description as manipulation profile 0, without the tag, and applies the global replacer then (put the tag in the group's Description to opt a group out). Checked in the engine 2026-12-09: the Carrier's and the Land Cargo Cruiser's Warfare2 reactors spawn as `ProprietaryLargeBlockLargeGenerator`. A world without the profile in its global list would leave those groups' reactors as player blocks.
 
 ## Keeping it current
 
