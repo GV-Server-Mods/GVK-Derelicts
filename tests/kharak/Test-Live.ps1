@@ -9,7 +9,7 @@ It packs this repository with MDK2 into out\pack\GVK_Derelicts first, and the ru
 Mods\GVK_Derelicts: a branch or workspace tests its own SBC. A pack from a workspace adds it to MDK2 Hub's project list;
 remove that entry when the workspace goes.
 The game compiles the test commands, so its script whitelist applies: this copies commands\*.cs, except the
-engine-only MesTargets.cs and StoreBuy.cs (both use reflection), to out\live-commands, which setk-live.ini names.
+engine-only Cliffs.cs, MesTargets.cs and StoreBuy.cs (all use reflection), to out\live-commands, which setk-live.ini names.
 Shots land in out\setk\<name>.png.
 
 .EXAMPLE
@@ -25,7 +25,7 @@ if (Test-Path -LiteralPath $commands) { Remove-Item -LiteralPath $commands -Recu
 New-Item -ItemType Directory -Force $commands | Out-Null
 [IO.File]::WriteAllText((Join-Path $here 'out\.gitignore'), "*`r`n")
 Get-ChildItem -LiteralPath (Join-Path $here 'commands') -Filter *.cs |
-    Where-Object Name -notin 'MesTargets.cs', 'StoreBuy.cs' |
+    Where-Object Name -notin 'Cliffs.cs', 'MesTargets.cs', 'StoreBuy.cs' |
     Copy-Item -Destination $commands
 
 # MDK2 deploys to <output>\GVK_Derelicts, so Mods\GVK_Derelicts stays as it is
