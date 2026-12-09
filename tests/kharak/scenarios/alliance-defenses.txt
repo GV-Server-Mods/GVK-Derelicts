@@ -1,0 +1,47 @@
+# A7b (hub #653): a Base's defense wave spawns only when the Base has a target, and a new Base Site lists Claim Base Site once.
+# GVK-Universal-Trigger-DefensesManualSpawn-AllianceBase and -AllianceOutpost carry GVK-Universal-Condition-DefensesHasTarget:
+# with no target MES used to run the spawn anyway, EncounterWaypoint.CalculateWaypoint returned null and
+# BehaviorSpawnHelper.SpawningParallelChecks threw on a worker thread. A trigger whose condition fails never runs its
+# action, so the action's name in npc.actions is the check. The wave with a target is alliance-defenses-target.
+# The board: MES's ClearBlockContracts hands each removal to the game thread (InvokeOnGameThread) but adds a new contract
+# at once, so two refreshes in one pass list both for a moment. A new site refreshes several times in its first seconds
+# (session start, the Territory check, the hostile-player check), so Claim Base Site shows twice for under 3 s.
+set world FoodConsumptionRate=0
+set player food=100
+removeall NST [UNKN] Base Site
+removeall NAS [
+removeall NUN [
+removeall Decoy
+
+# Site 06, inside SOBAN's Territory, no Base. The player is Friendly with SOBAN, so it is no target for the Base.
+set player rep:SOBAN=500
+move player 47371,29565,6933
+move player ground
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-06
+chat /MES.SSE.GVK-Alliance-PresetBases-Site-SpawnGroup-06
+until "NST [UNKN] Base Site" exists=true within=60
+move player "NST [UNKN] Base Site"+0,0,30
+move player ground
+until "NST [UNKN] Base Site" contracts.offered~"Claim Base Site - SOBAN" within=120
+# The doubled listing clears in seconds; the single one then stays through the periodic refresh path
+until "NST [UNKN] Base Site" contracts.count=1 within=3
+wait 60
+expect "NST [UNKN] Base Site" contracts.count=1 contracts.offered~"Claim Base Site - SOBAN"
+
+# Claim the site: the SOBAN Base spawns
+acceptcontract Claim Base Site - SOBAN at NST [UNKN] Base Site
+until world chat~"New SOBAN Base constructed" within=120
+until "NAS [SOBA] Base 1" exists=true within=60
+
+# No target: damage calls a defense wave, the spawn trigger's condition fails and nothing spawns
+damageblocks NAS [SOBA] Base 1
+until "NAS [SOBA] Base 1" npc.actions~Action-DefensesManual within=60
+wait 20
+expect "NAS [SOBA] Base 1" npc.actions!~DefensesManualSpawn-AllianceBase
+expect world grids.all!~"NUN [SOBA]"
+
+removeall NAS [
+removeall NUN [
+removeall NST [UNKN] Base Site
+# The world holds the Base: save again without it, or the next scenario loads it
+save

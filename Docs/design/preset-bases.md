@@ -43,6 +43,8 @@ While a player hostile to an alliance (reputation below 0) is within 2 km of the
 - **Claim:** +50 to the Base's alliance once, guarded by a local boolean, because Session triggers fire on every load.
 - **Kill:** the existing rule (-50 to the owner, +50 to the rival) applies when an enemy or neutral player damaged the Base. Any other kill now costs the owner 50 too, which closes the claim-and-kill farm.
 - **Despawns:** the abandon rule (`GVK-Alliance-TriggerGroup-InsideOutsideZone`) and other rule despawns cost nothing and start no lock.
+- **Defense waves:** a damaged Base (or Outpost) calls its wave only while it has a target. `GVK-Universal-Trigger-DefensesManualSpawn-AllianceBase` and `-AllianceOutpost` carry `GVK-Universal-Condition-DefensesHasTarget`, since the wave spawns relative to the target and MES throws with none (owner, 2026-12-06). The call still counts against `DefenseSpawn_Limit`. Tests: `tests/kharak/scenarios/alliance-defenses*.txt`.
+- **Board refresh overlap:** MES hands the purge of the old contracts to the game thread but adds the new ones at once, so two refreshes in one pass list a contract twice for under 3 s. A new Base Site refreshes several times in its first seconds. A claim accepted in that window failed once in the engine test; players are unlikely to hit it.
 
 ### Limits to test in game
 - The Base Site's foundation is wider than the old tower's: check at a site or two that it sits on the ground, not buried or floating on a slope.

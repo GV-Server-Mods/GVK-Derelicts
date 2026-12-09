@@ -1,0 +1,40 @@
+# A7c (hub #653): a damaged Base with a target still spawns its defense wave (the HasTarget condition on
+# GVK-Universal-Trigger-DefensesManualSpawn-AllianceBase passes). The no-target case is alliance-defenses.
+set world FoodConsumptionRate=0
+set player food=100
+removeall NST [UNKN] Base Site
+removeall NAS [
+removeall NUN [
+removeall Decoy
+
+# Site 06, inside SOBAN's Territory
+set player rep:SOBAN=500
+move player 47371,29565,6933
+move player ground
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-06
+chat /MES.SSE.GVK-Alliance-PresetBases-Site-SpawnGroup-06
+until "NST [UNKN] Base Site" exists=true within=60
+move player "NST [UNKN] Base Site"+0,0,30
+move player ground
+until "NST [UNKN] Base Site" contracts.offered~"Claim Base Site - SOBAN" within=120
+until "NST [UNKN] Base Site" contracts.count=1 within=3
+# A GAALSIEN grid 2.5 km out is inside the Base's 3 km target range. It stands before the Base does: a Base claimed
+# first never found it within 240 s.
+build "Decoy" LargeBlockBatteryBlock@0,0,0 LargeBlockArmorBlock@0,1,0 at=player+0,50,0 station noplate
+move Decoy "NST [UNKN] Base Site"+0,0,2500
+move Decoy ground
+ownby GAALSIEN Decoy
+
+acceptcontract Claim Base Site - SOBAN at NST [UNKN] Base Site
+until world chat~"New SOBAN Base constructed" within=120
+until "NAS [SOBA] Base 1" exists=true within=60
+damageblocks NAS [SOBA] Base 1
+until "NAS [SOBA] Base 1" npc.actions~DefensesManualSpawn-AllianceBase within=60
+until world grids.all~"NUN [SOBA]" within=90
+
+removeall Decoy
+removeall NAS [
+removeall NUN [
+removeall NST [UNKN] Base Site
+# The world holds the Base: save again without it, or the next scenario loads it
+save
