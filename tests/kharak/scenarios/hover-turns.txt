@@ -1,7 +1,8 @@
 # C26 (hub #731): the Light Assault Cannon (MediumHoverPatrolFighter, HoverUpAngle 25) keeps its speed in hard turns and
 # its 15-30 m hover height. track (tests/kharak/commands/Tracking.cs) samples each GAALSIEN hover once a second: speed along
 # the ground, speed in hard turns (15 degrees of heading a second or more), height above ground, tilt. GVK target profiles
-# take grids only, so a powered grid stands in for the player and jumps to a new side of the Cannon every 15 s, which
+# take grids only, so a powered grid stands in for the player (who walks 2 km off: the interior turret would shoot a player
+# on foot, and MES would then chase the player) and jumps to a new side of the Cannon every 15 s, which
 # turns it hard: jump (commands/GridValues.cs) puts it on the ground 300-600 m from the Cannon, on a new bearing each time.
 # setk's move ... ground puts a grid on the ground under the player instead, so never use it for this: the target would
 # sit beside the player, or 31 km off after the player respawns, and the Cannon would only patrol. After each jump the
@@ -42,12 +43,18 @@ expect player relation:GAALSIEN=Enemies
 hold 10
 until world held=yes within=20
 removeall NUN [COAL]
+# The Cannon's interior turret shoots players on foot within 700 m, and its TurretTarget trigger then makes MES chase
+# the player instead of the target grid: walk 2 km off (MES despawns it only past 4 km)
+mark cannonspawn player
+move player cannonspawn+2000,0,0
+move player ground
 
 # Patrol, nothing to fight
 track NUN [GAAL]
 hold 90
 until world held=yes within=100
 tracklog C26 patrol try 1
+expect player distance:"NUN [GAAL] Light Assault Cannon">700
 cleanrun patrol
 
 # Fight: the target grid lands 300-600 m off a new side of the Cannon every 15 s
@@ -91,6 +98,7 @@ expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
 hold 15
 until world held=yes within=25
 tracklog C26 fight try 1
+expect player distance:"NUN [GAAL] Light Assault Cannon">700
 cleanrun end
 
 # ---- Try 2 ----
@@ -113,12 +121,18 @@ expect player relation:GAALSIEN=Enemies
 hold 10
 until world held=yes within=20
 removeall NUN [COAL]
+# The Cannon's interior turret shoots players on foot within 700 m, and its TurretTarget trigger then makes MES chase
+# the player instead of the target grid: walk 2 km off (MES despawns it only past 4 km)
+mark cannonspawn player
+move player cannonspawn+2000,0,0
+move player ground
 
 # Patrol, nothing to fight
 track NUN [GAAL]
 hold 90
 until world held=yes within=100
 tracklog C26 patrol try 2
+expect player distance:"NUN [GAAL] Light Assault Cannon">700
 cleanrun patrol
 
 # Fight: the target grid lands 300-600 m off a new side of the Cannon every 15 s
@@ -162,6 +176,7 @@ expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
 hold 15
 until world held=yes within=25
 tracklog C26 fight try 2
+expect player distance:"NUN [GAAL] Light Assault Cannon">700
 cleanrun end
 
 # ---- Try 3 ----
@@ -184,12 +199,18 @@ expect player relation:GAALSIEN=Enemies
 hold 10
 until world held=yes within=20
 removeall NUN [COAL]
+# The Cannon's interior turret shoots players on foot within 700 m, and its TurretTarget trigger then makes MES chase
+# the player instead of the target grid: walk 2 km off (MES despawns it only past 4 km)
+mark cannonspawn player
+move player cannonspawn+2000,0,0
+move player ground
 
 # Patrol, nothing to fight
 track NUN [GAAL]
 hold 90
 until world held=yes within=100
 tracklog C26 patrol try 3
+expect player distance:"NUN [GAAL] Light Assault Cannon">700
 cleanrun patrol
 
 # Fight: the target grid lands 300-600 m off a new side of the Cannon every 15 s
@@ -233,6 +254,7 @@ expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
 hold 15
 until world held=yes within=25
 tracklog C26 fight try 3
+expect player distance:"NUN [GAAL] Light Assault Cannon">700
 cleanrun end
 
 # ---- Try 4 ----
@@ -255,12 +277,18 @@ expect player relation:GAALSIEN=Enemies
 hold 10
 until world held=yes within=20
 removeall NUN [COAL]
+# The Cannon's interior turret shoots players on foot within 700 m, and its TurretTarget trigger then makes MES chase
+# the player instead of the target grid: walk 2 km off (MES despawns it only past 4 km)
+mark cannonspawn player
+move player cannonspawn+2000,0,0
+move player ground
 
 # Patrol, nothing to fight
 track NUN [GAAL]
 hold 90
 until world held=yes within=100
 tracklog C26 patrol try 4
+expect player distance:"NUN [GAAL] Light Assault Cannon">700
 cleanrun patrol
 
 # Fight: the target grid lands 300-600 m off a new side of the Cannon every 15 s
@@ -304,6 +332,7 @@ expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
 hold 15
 until world held=yes within=25
 tracklog C26 fight try 4
+expect player distance:"NUN [GAAL] Light Assault Cannon">700
 cleanrun end
 
 # ---- Try 5 ----
@@ -326,12 +355,18 @@ expect player relation:GAALSIEN=Enemies
 hold 10
 until world held=yes within=20
 removeall NUN [COAL]
+# The Cannon's interior turret shoots players on foot within 700 m, and its TurretTarget trigger then makes MES chase
+# the player instead of the target grid: walk 2 km off (MES despawns it only past 4 km)
+mark cannonspawn player
+move player cannonspawn+2000,0,0
+move player ground
 
 # Patrol, nothing to fight
 track NUN [GAAL]
 hold 90
 until world held=yes within=100
 tracklog C26 patrol try 5
+expect player distance:"NUN [GAAL] Light Assault Cannon">700
 cleanrun patrol
 
 # Fight: the target grid lands 300-600 m off a new side of the Cannon every 15 s
@@ -375,6 +410,7 @@ expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
 hold 15
 until world held=yes within=25
 tracklog C26 fight try 5
+expect player distance:"NUN [GAAL] Light Assault Cannon">700
 cleanrun end
 
 removeall NUN [
