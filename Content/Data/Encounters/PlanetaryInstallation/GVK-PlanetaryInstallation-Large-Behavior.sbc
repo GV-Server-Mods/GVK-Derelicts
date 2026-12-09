@@ -63,6 +63,24 @@
 				BountyOnKill=20000000;
 			</Description>
 		</EntityComponent>
+		<!-- The other pieces of a multi-part wreck (hub #727). A despawn removes only the grid that runs it, so each piece carries the zone despawns and the same timer as the main piece. No target, weapons, chat or leash: the main piece does those, and the RemoteControlCode is the main piece's one-at-a-time lock. -->
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-PlanetaryInstallation-Large-Behavior-Chunk</SubtypeId>
+			</Id>
+			<Description>
+				[RivalAI Behavior]
+				[BehaviorName:Passive]
+				[UsePlayerDistanceTimer:true]
+				[PlayerDistanceTimerTrigger:3600]
+				[PlayerDistanceTrigger:6000]
+				[UseNoTargetTimer:false]
+				[UseRetreatTimer:false]
+				[Triggers:GVK-Universal-Trigger-DespawnInZ0]
+				[TriggerGroups:GVK-Universal-TriggerGroup-DespawnInKOTH]
+			</Description>
+		</EntityComponent>
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
 			<Id>
 				<TypeId>Inventory</TypeId>
