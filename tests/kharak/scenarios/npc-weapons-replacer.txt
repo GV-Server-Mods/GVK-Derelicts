@@ -1,0 +1,25 @@
+# Hub #694 (GVK-Settings#694): GVK-Replacer-NPCWeapons swaps the player weapons a prefab still holds for their GVK_Weapons _NPC copies.
+# The replacer is off in every production group (the owner re-enables it only after this test, as the #681 double-swap check), so this
+# runs on the test group GVK-Test-SpawnGroup-NPCWeaponsReplacer: the NWS Salvage Yard, which holds one player LargeFlareLauncher at
+# cell -2,3,1, under GVK-Test-Manipulation-NPCWeapons with the global block replacer on. A row added in #694 (LargeFlareLauncher ->
+# LargeFlareLauncher_NPC, same block type) must have swapped it, and a row that was already there (the Salvage Yard's turrets) must
+# still swap (its LargeInteriorTurret at cell 4,2,-2). The first spawn is the bare prefab, so the test cannot pass by the prefab already holding the NPC block.
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+removeall NWS
+move player 40145,37004,3687
+move player ground
+spawn Bare "NWS Salvage Yard" station
+until Bare exists=true within=60
+expect "Bare/@-2,3,1" subtype=LargeFlareLauncher
+expect "Bare/@4,2,-2" subtype=LargeInteriorTurret
+remove Bare
+chat /MES.SDE.GVK-Test-SpawnGroup-NPCWeaponsReplacer
+until "NWS Salvage Yard" exists=true within=60
+rename NWS Salvage Yard as Yard
+wait 10
+expect "Yard/@-2,3,1" subtype=LargeFlareLauncher_NPC
+expect "Yard/@-2,3,1" type=SmallMissileLauncher
+expect "Yard/@4,2,-2" subtype=LargeInteriorTurret_NPC
+removeall NWS

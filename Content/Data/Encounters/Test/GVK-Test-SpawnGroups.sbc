@@ -908,8 +908,52 @@
 				</Prefab>
 			</Prefabs>
 		</SpawnGroup>
+		<!-- /MES.Spawn.DroneEncounter.GVK-Test-SpawnGroup-NPCWeaponsReplacer: the NWS Salvage Yard (one player LargeFlareLauncher) under GVK-Replacer-NPCWeapons
+		     together with the global replacer, which is the double swap of GVK-Settings#681. The replacer is off in every production group (GVK-Settings#694) -->
+		<SpawnGroup>
+			<Id>
+				<TypeId>SpawnGroupDefinition</TypeId>
+				<SubtypeId>GVK-Test-SpawnGroup-NPCWeaponsReplacer</SubtypeId>
+			</Id>
+			<Description>
+				[Modular Encounters SpawnGroup]
+				[IgnoreCleanupRules:true]
+				[ReplenishSystems:true]
+				[ManipulationProfiles:GVK-Test-Manipulation-NPCWeapons]
+				[SpawnConditionsProfiles:GVK-Test-SpawnCondition-Cruisers]
+			</Description>
+			<IsPirate>true</IsPirate>
+			<Frequency>0.1</Frequency>
+			<Prefabs>
+				<Prefab SubtypeId="NWS Salvage Yard">
+					<Position>
+						<X>0.0</X>
+						<Y>0.0</Y>
+						<Z>0.0</Z>
+					</Position>
+					<Speed>0</Speed>
+					<BeaconText>Test NPC Weapons Replacer</BeaconText>
+				</Prefab>
+			</Prefabs>
+		</SpawnGroup>
 	</SpawnGroups>
 	<EntityComponents>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Test-Manipulation-NPCWeapons</SubtypeId>
+			</Id>
+			<Description>
+			[MES Manipulation]
+			[ManipulationChance:100]
+			[ClearAuthorship:true]
+			[EraseIngameScripts:true]
+			[UseBlockReplacer:true]
+			[IgnoreGlobalBlockReplacer:false]
+			[UseBlockReplacerProfile:true]
+			[BlockReplacerProfileNames:GVK-Replacer-NPCWeapons]
+			</Description>
+		</EntityComponent>
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
 			<Id>
 				<TypeId>Inventory</TypeId>
