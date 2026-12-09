@@ -18,7 +18,7 @@ Every `_NPC` block GVK_Weapons defines for a weapon with a player twin now has a
 
 Prefabs that still hold a player weapon with a row: `LargeInteriorTurret` (46 blocks, 24 prefabs), the two flare launchers (7 blocks, 6 prefabs) and the reskin turrets. Only the flare launchers and the other rows used by no prefab are new; nothing else changes until a group turns the profile on.
 
-The profile is off everywhere: `[//BlockReplacerProfileNames:GVK-Replacer-NPCWeapons]` is commented out in 8 manipulation files. The owner wants it back as a safety net (hub #694, 2026-12-06), first checked on one test group next to the global replacer, the #681 double swap. `GVK-Test-SpawnGroup-NPCWeaponsReplacer` is that group (the NWS Salvage Yard under `GVK-Test-Manipulation-NPCWeapons`); `tests/kharak/scenarios/npc-weapons-replacer.txt` spawns it and reads the swapped blocks. Turning the profile on in production groups is the owner's next step.
+The profile is off everywhere: `[//BlockReplacerProfileNames:GVK-Replacer-NPCWeapons]` is commented out in 8 manipulation files. The owner wants it back as a safety net (hub #694, 2026-12-06), first checked on one test group next to the global replacer, the #681 double swap. `GVK-Test-SpawnGroup-NPCWeaponsReplacer` is that group (the NWS Salvage Yard under `GVK-Test-Manipulation-NPCWeapons`); `tests/kharak/scenarios/npc-weapons-replacer.txt` spawns it and reads the swapped blocks, then the weapons' ranges after the production max-range request and again after a save and reload (runbook F7, F8: every weapon at its WeaponCore maximum, none at 0 m). Turning the profile on in production groups is the owner's next step.
 
 ## Gaps: no NPC version and no replacer row
 

@@ -991,6 +991,7 @@
 					</Position>
 					<Speed>0</Speed>
 					<BeaconText>Test NPC Weapons Replacer</BeaconText>
+					<Behaviour>GVK-Test-Behavior-NPCWeapons</Behaviour>
 				</Prefab>
 			</Prefabs>
 		</SpawnGroup>
@@ -1006,10 +1007,26 @@
 			[ManipulationChance:100]
 			[ClearAuthorship:true]
 			[EraseIngameScripts:true]
+			[UseRivalAi:true]
+			[RivalAiReplaceRemoteControl:true]
 			[UseBlockReplacer:true]
 			[IgnoreGlobalBlockReplacer:false]
 			[UseBlockReplacerProfile:true]
 			[BlockReplacerProfileNames:GVK-Replacer-NPCWeapons]
+			</Description>
+		</EntityComponent>
+		<!-- Runs the production max-range request (5 s after spawn), as the Turret Post and the wreck behaviors do, so the weapons the replacer swapped are read at their WeaponCore maximum (hub #694, #681) -->
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Test-Behavior-NPCWeapons</SubtypeId>
+			</Id>
+			<Description>
+			[RivalAI Behavior]
+			[BehaviorName:Passive]
+			[UseNoTargetTimer:false]
+			[UseRetreatTimer:false]
+			[Triggers:GVK-Universal-Trigger-WeaponsToMaxRange]
 			</Description>
 		</EntityComponent>
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
