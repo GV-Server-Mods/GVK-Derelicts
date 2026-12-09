@@ -159,7 +159,8 @@ namespace GVKDerelicts.Tests
 		protected override void Register()
 		{
 			Adds<IMyCubeGrid>("contracts.offered", "titles of the contracts the grid's contract blocks offer, or none", grid => Titles(Available(grid)));
-			Adds<IMyCubeGrid>("contracts.active", "titles of the accepted contracts from the grid's blocks, or none", grid => Titles(Active(grid)));
+			Adds<IMyCubeGrid>("contracts.count", "how many contracts the grid's contract blocks offer, one per listing, so a title offered twice counts twice", grid => Available(grid).Count);
+			Adds<IMyCubeGrid>("contracts.active","titles of the accepted contracts from the grid's blocks, or none", grid => Titles(Active(grid)));
 			Adds<IMyCubeGrid>("contracts.minutes", "minutes left on the grid's accepted contract with the most time left, or -1", grid =>
 			{
 				int most = -1;
