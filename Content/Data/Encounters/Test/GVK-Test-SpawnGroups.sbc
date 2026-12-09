@@ -684,6 +684,64 @@
 				</Prefab>
 			</Prefabs>
 		</SpawnGroup>
+		<!-- /MES.SDE.GVK-Test-SpawnGroup-KHAAProductionCruiser: the KHAANEPH Production Cruiser alone, with the manipulations and behavior of GVK-Unit-Defense-SpawnGroup-KHAANEPH-LargeHover (hub #671; that group picks one of its three cruisers at random) -->
+		<SpawnGroup>
+			<Id>
+				<TypeId>SpawnGroupDefinition</TypeId>
+				<SubtypeId>GVK-Test-SpawnGroup-KHAAProductionCruiser</SubtypeId>
+			</Id>
+			<Description>
+				[Modular Encounters SpawnGroup]
+				[IgnoreCleanupRules:true]
+				[ReplenishSystems:true]
+				[ManipulationProfiles:GVK-Universal-Manipulation-Large3x3HeavyTurrets]
+				[ManipulationProfiles:GVK-Unit-All-Manipulation-Hover]
+				[SpawnConditionsProfiles:GVK-Test-SpawnCondition-KHAAProductionCruiser]
+			</Description>
+			<IsPirate>true</IsPirate>
+			<Frequency>0.1</Frequency>
+			<Prefabs>
+				<Prefab SubtypeId="NUN [KHAA] Production Cruiser">
+					<Position>
+						<X>0.0</X>
+						<Y>10.0</Y>
+						<Z>0.0</Z>
+					</Position>
+					<Speed>0</Speed>
+					<BeaconText>Production Cruiser</BeaconText>
+					<Behaviour>GVK-Unit-All-Behavior-ProductionCruiser-KHAANEPH</Behaviour>
+				</Prefab>
+			</Prefabs>
+		</SpawnGroup>
+		<!-- /MES.SDE.GVK-Test-SpawnGroup-GAALProductionCruiser: the Small Convoy lead's prefab and manipulations (its reactors, batteries and block swaps) on the plain Production Cruiser behavior, to drain its batteries without the lead's route (hub #828) -->
+		<SpawnGroup>
+			<Id>
+				<TypeId>SpawnGroupDefinition</TypeId>
+				<SubtypeId>GVK-Test-SpawnGroup-GAALProductionCruiser</SubtypeId>
+			</Id>
+			<Description>
+				[Modular Encounters SpawnGroup]
+				[IgnoreCleanupRules:true]
+				[ReplenishSystems:true]
+				[ManipulationProfiles:MES-Manipulation-RivalAi]
+				[ManipulationProfiles:GVK-Convoy-Lead-Manipulation-GAALSIENSmallConvoy]
+				[SpawnConditionsProfiles:GVK-Test-SpawnCondition-Hovers]
+			</Description>
+			<IsPirate>true</IsPirate>
+			<Frequency>0.1</Frequency>
+			<Prefabs>
+				<Prefab SubtypeId="NUN [GAAL] Production Cruiser">
+					<Position>
+						<X>0.0</X>
+						<Y>10.0</Y>
+						<Z>0.0</Z>
+					</Position>
+					<Speed>0</Speed>
+					<BeaconText>Production Cruiser</BeaconText>
+					<Behaviour>GVK-Unit-All-Behavior-ProductionCruiser-GAALSIEN</Behaviour>
+				</Prefab>
+			</Prefabs>
+		</SpawnGroup>
 		<!-- /MES.Spawn.DroneEncounter.GVK-Test-SpawnGroup-SmallConvoyRouteEnd: the small convoy lead on the last two Route D points only, to test its route end in minutes. Stand at GPS:Route D46:29484.54:5220.27:43497.92: -->
 		<SpawnGroup>
 			<Id>
@@ -1134,6 +1192,26 @@
 			[MinDroneAltitude:75]
 			[MaxDroneAltitude:75]
 			[FactionOwner:GAALSIEN]
+			[ReactorsOn:true]
+			[SkipVoxelSpawnChecks:true]
+			[SkipGridSpawnChecks:false]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Test-SpawnCondition-KHAAProductionCruiser</SubtypeId>
+			</Id>
+			<Description>
+			[MES Spawn Conditions]
+			[DroneEncounter:true]
+			[AdminSpawnOnly:true]
+			[SandboxVariables:GVK_TestSpawns]
+			[MinDroneDistance:400]
+			[MaxDroneDistance:600]
+			[MinDroneAltitude:75]
+			[MaxDroneAltitude:75]
+			[FactionOwner:KHAANEPH]
 			[ReactorsOn:true]
 			[SkipVoxelSpawnChecks:true]
 			[SkipGridSpawnChecks:false]
