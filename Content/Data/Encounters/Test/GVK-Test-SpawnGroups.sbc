@@ -203,6 +203,35 @@
 				</Prefab>
 			</Prefabs>
 		</SpawnGroup>
+		<!-- /MES.SDE.GVK-Test-SpawnGroup-Cannon: the Light Assault Cannon alone, 25 m up (runbook C26). In the four-hover group it dropped 75 m and its neighbours collided with it, which wrecked about half of the engine runs -->
+		<SpawnGroup>
+			<Id>
+				<TypeId>SpawnGroupDefinition</TypeId>
+				<SubtypeId>GVK-Test-SpawnGroup-Cannon</SubtypeId>
+			</Id>
+			<Description>
+				[Modular Encounters SpawnGroup]
+				[IgnoreCleanupRules:true]
+				[ReplenishSystems:true]
+				[ManipulationProfiles:GVK-Unit-All-Manipulation-Hover]
+				[ManipulationProfiles:GVK-Universal-Manipulation-Large3x3StandardTurrets]
+				[SpawnConditionsProfiles:GVK-Test-SpawnCondition-Cannon]
+			</Description>
+			<IsPirate>true</IsPirate>
+			<Frequency>0.1</Frequency>
+			<Prefabs>
+				<Prefab SubtypeId="NUN [GAAL] Light Assault Cannon">
+					<Position>
+						<X>0.0</X>
+						<Y>0.0</Y>
+						<Z>0.0</Z>
+					</Position>
+					<Speed>0</Speed>
+					<BeaconText>Test Assault Cannon</BeaconText>
+					<Behaviour>GVK-Unit-All-Behavior-MediumHoverPatrolFighter-GAALSIEN</Behaviour>
+				</Prefab>
+			</Prefabs>
+		</SpawnGroup>
 		<!-- /MES.Spawn.DroneEncounter.GVK-Test-SpawnGroup-Aircraft: GAALSIEN Bomber, Orion (MediumFlyer), Chad Shuttle (LargeFlyer) and Foxhound (SmallFlyer) -->
 		<SpawnGroup>
 			<Id>
@@ -517,6 +546,35 @@
 					<Speed>0</Speed>
 					<BeaconText>Test LAV</BeaconText>
 					<Behaviour>GVK-Unit-All-Behavior-LAV-SOBAN</Behaviour>
+				</Prefab>
+			</Prefabs>
+		</SpawnGroup>
+		<!-- /MES.SDE.GVK-Test-SpawnGroup-CannonCliff: the Light Assault Cannon alone, 25 m up, for the cliff test (runbook C27 b). In the four-hover group it dropped 75 m and its neighbours collided with it, which wrecked about half of the engine runs (PR #97 adds the same group as -Cannon) -->
+		<SpawnGroup>
+			<Id>
+				<TypeId>SpawnGroupDefinition</TypeId>
+				<SubtypeId>GVK-Test-SpawnGroup-CannonCliff</SubtypeId>
+			</Id>
+			<Description>
+				[Modular Encounters SpawnGroup]
+				[IgnoreCleanupRules:true]
+				[ReplenishSystems:true]
+				[ManipulationProfiles:GVK-Unit-All-Manipulation-Hover]
+				[ManipulationProfiles:GVK-Universal-Manipulation-Large3x3StandardTurrets]
+				[SpawnConditionsProfiles:GVK-Test-SpawnCondition-CannonCliff]
+			</Description>
+			<IsPirate>true</IsPirate>
+			<Frequency>0.1</Frequency>
+			<Prefabs>
+				<Prefab SubtypeId="NUN [GAAL] Light Assault Cannon">
+					<Position>
+						<X>0.0</X>
+						<Y>0.0</Y>
+						<Z>0.0</Z>
+					</Position>
+					<Speed>0</Speed>
+					<BeaconText>Test Assault Cannon</BeaconText>
+					<Behaviour>GVK-Unit-All-Behavior-MediumHoverPatrolFighter-GAALSIEN</Behaviour>
 				</Prefab>
 			</Prefabs>
 		</SpawnGroup>
@@ -976,6 +1034,27 @@
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
 			<Id>
 				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Test-SpawnCondition-CannonCliff</SubtypeId>
+			</Id>
+			<Description>
+			[MES Spawn Conditions]
+			[DroneEncounter:true]
+			[AdminSpawnOnly:true]
+			[SandboxVariables:GVK_TestSpawns]
+			[MinDroneDistance:400]
+			[MaxDroneDistance:600]
+			[//Inside the hover height (15-30 m), so the Cannon is not dropped 75 m before its engines catch it]
+			[MinDroneAltitude:25]
+			[MaxDroneAltitude:25]
+			[FactionOwner:GAALSIEN]
+			[ReactorsOn:true]
+			[SkipVoxelSpawnChecks:true]
+			[SkipGridSpawnChecks:false]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
 				<SubtypeId>GVK-Test-SpawnCondition-LAV</SubtypeId>
 			</Id>
 			<Description>
@@ -1009,6 +1088,27 @@
 			[//Same as the cruiser test: hover engines pull the hull down onto the terrain below]
 			[MinDroneAltitude:75]
 			[MaxDroneAltitude:75]
+			[FactionOwner:GAALSIEN]
+			[ReactorsOn:true]
+			[SkipVoxelSpawnChecks:true]
+			[SkipGridSpawnChecks:false]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Test-SpawnCondition-Cannon</SubtypeId>
+			</Id>
+			<Description>
+			[MES Spawn Conditions]
+			[DroneEncounter:true]
+			[AdminSpawnOnly:true]
+			[SandboxVariables:GVK_TestSpawns]
+			[MinDroneDistance:400]
+			[MaxDroneDistance:600]
+			[//Inside the hover height (15-30 m), so the Cannon is not dropped 75 m before its engines catch it]
+			[MinDroneAltitude:25]
+			[MaxDroneAltitude:25]
 			[FactionOwner:GAALSIEN]
 			[ReactorsOn:true]
 			[SkipVoxelSpawnChecks:true]

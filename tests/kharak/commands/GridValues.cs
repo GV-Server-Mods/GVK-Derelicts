@@ -388,6 +388,34 @@ namespace GVKDerelicts.Tests
 				return "moved";
 			});
 
+			// bring keeps the side the grid is on; jump puts it on a chosen bearing, for a target that goes round a Unit (runbook C26).
+			// setk's own move ... ground puts a grid on the ground under the player, not under the grid, so it cannot do this.
+			On("jump", "jump <grid name> to <metres> from <grid name> at <degrees>", "moves the first grid onto the ground that many metres from the second, on that bearing about up (0 = the way the second grid faces, 90 = its right); fails when it lands within 100 m of it", words =>
+			{
+				string[] parts = string.Join(" ", words).Split(new[] { " to ", " from ", " at " }, System.StringSplitOptions.None);
+				if (parts.Length != 4)
+					throw new System.Exception("usage: jump <grid name> to <metres> from <grid name> at <degrees>");
+				var moved = GridNamed(parts[0]);
+				var around = GridNamed(parts[2]);
+				var anchor = around.WorldAABB.Center;
+				var planet = MyGamePruningStructure.GetClosestPlanet(anchor);
+				if (planet == null)
+					throw new System.Exception("no planet");
+				var up = Vector3D.Normalize(anchor - planet.PositionComp.GetPosition());
+				var heading = around.WorldMatrix.Forward;
+				heading -= up * heading.Dot(up);
+				var turn = MatrixD.CreateFromAxisAngle(up, MathHelper.ToRadians(double.Parse(parts[3])));
+				var way = Vector3D.Normalize(Vector3D.TransformNormal(Vector3D.Normalize(heading), turn));
+				var spot = planet.GetClosestSurfacePointGlobal(anchor + way * double.Parse(parts[1]));
+				var matrix = moved.WorldMatrix;
+				matrix.Translation = spot + Vector3D.Normalize(spot - planet.PositionComp.GetPosition()) * 3;
+				moved.Teleport(matrix);
+				double apart = Vector3D.Distance(moved.WorldAABB.Center, anchor);
+				if (apart < 100)
+					throw new System.Exception(moved.CustomName + " landed " + System.Math.Round(apart) + " m from " + around.CustomName);
+				return "moved " + System.Math.Round(apart) + " m";
+			});
+
 			On("removeall", "removeall <text>", "removes every grid whose name holds the text (setk's remove takes one grid)", words =>
 			{
 				string text = string.Join(" ", words);
