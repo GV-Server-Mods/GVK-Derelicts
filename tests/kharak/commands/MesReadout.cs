@@ -31,6 +31,7 @@ namespace GVKDerelicts.Tests
 			[ProtoMember(1)] public int Mode;
 			[ProtoMember(3)] public Dictionary<string, bool> StoredCustomBooleans;
 			[ProtoMember(4)] public Dictionary<string, int> StoredCustomCounters;
+			[ProtoMember(35)] public string WeaponsSystemProfile;
 		}
 
 		readonly List<IMySlimBlock> blocks = new List<IMySlimBlock>();
@@ -44,6 +45,13 @@ namespace GVKDerelicts.Tests
 					return "unsaved";
 				int mode = stored.Mode;
 				return mode >= 0 && mode < Modes.Length ? Modes[mode] : mode.ToString();
+			});
+			Adds<IMyCubeGrid>("npc.weapons", "the grid's MES weapon system profile (the behavior's [WeaponSystem:], or its subclass default)", grid =>
+			{
+				var stored = Read(grid);
+				if (stored == null)
+					return "unsaved";
+				return string.IsNullOrEmpty(stored.WeaponsSystemProfile) ? "none" : stored.WeaponsSystemProfile;
 			});
 			Adds<IMyCubeGrid>("npc.counters", "the grid's MES behavior counters, as name=value, sorted", grid =>
 			{

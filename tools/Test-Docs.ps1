@@ -20,6 +20,8 @@
     puts back the Unit's own Secondary autopilot; that every dogfight High copy matches its original apart from
     LimitPitchTurning; and that every Break autopilot matches its Dogfight profile apart from the run distances and a bank
     cap no lower than Dogfight's.
+    Checks that every prefab of an installation spawn group has a <Behaviour>, and that its prefab has a block MES can run
+    it from (a Remote Control, flight AI block or swappable cockpit).
     Checks that no behavior with a KOTH or Zone 0 despawn sends a chat on its spawn pass, before that despawn can stop it.
     Checks that no prefab or store prefab carries the Sections plugin's mod storage key (cd844fa4-...).
     Checks that no prefab that gets GVK loot carries a Keen container type (tools/Strip-WreckContainerTypes.py --check),
@@ -351,6 +353,27 @@ try {
             $locks = @($manips | Where-Object { [string]$profiles[$_] -match "\[${flag}:false\]" })
             if ($locks.Count -and $last -notmatch "\[${flag}:false\]") {
                 $warnings.Add("${sgName}: $($locks[0]) sets [${flag}:false] but $($manips[-1]) runs after it and resets it; list the lock profile last")
+            }
+        }
+    }
+
+    # Every prefab of an installation spawn group needs a <Behaviour>: MES despawns (KOTH, Zone 0, the player-distance timer) only the
+    # grid that runs the behavior, so a piece without one stays behind (hub #727). MES also attaches a behavior only to a Remote Control,
+    # a flight AI block or the two cockpits GVK-Replacer-LargeCockpitToRivalAI swaps (README note 39), and drops it silently otherwise.
+    foreach ($sg in $spawnGroups) {
+        $sgName = if ($sg -match '<SubtypeId>([^<]+)</SubtypeId>') { $Matches[1].Trim() } else { '?' }
+        if ($sgName -notlike 'GVK-PlanetaryInstallation-SpawnGroup-*') { continue }
+        foreach ($p in [regex]::Matches($sg, '(?s)<Prefab SubtypeId="([^"]+)">(.*?)</Prefab>')) {
+            $prefab = $p.Groups[1].Value
+            if ($p.Groups[2].Value -notmatch '<Behaviour>[^<]+</Behaviour>') {
+                $warnings.Add("${sgName}: prefab '$prefab' has no <Behaviour>; a despawn would leave it behind (use GVK-PlanetaryInstallation-Large-Behavior-Chunk for a piece of a Large wreck)")
+                continue
+            }
+            $file = "Content\Data\Prefabs\$prefab.sbc"
+            if (-not (Test-Path -LiteralPath $file)) { continue }
+            $prefabXml = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $file).Path)
+            if ($prefabXml -notmatch 'xsi:type="MyObjectBuilder_(RemoteControl|FlightMovementBlock)"|<SubtypeName>LargeBlockCockpit(Seat|Industrial)</SubtypeName>') {
+                $warnings.Add("${sgName}: prefab '$prefab' has no Remote Control, flight AI block or swappable cockpit, so MES never applies its <Behaviour> (README note 39)")
             }
         }
     }
