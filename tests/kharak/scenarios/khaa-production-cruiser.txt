@@ -1,0 +1,56 @@
+# H1 (hub #671, #828): the KHAANEPH Production Cruiser (NUN [KHAA] Production Cruiser, GVK-Unit-All-Behavior-ProductionCruiser-KHAANEPH)
+# holds hover altitude while armed, has its drone hangars on Shoot On (WC_Shoot Mode 3) and its fighter wave spawns while a player
+# is within 2 km; and the NST [KHAA] Carrier's four hangars are on Shoot On too (owner, 2026-12-06: on Auto they never launch).
+# GVK-Test-SpawnGroup-KHAAProductionCruiser is the Defense group's cruiser alone (that group picks one of three at random).
+# What the engine cannot show: WeaponCore finds no target for a drone bay here (HasTarget stays False), so whether the bays
+# launch on their own at a real target is the owner's in-game check (season 11 test runbook). Here a bay told to shoot launches
+# one drone, which proves the hangar is stocked and works.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+removeall N
+removeall Large Grid
+removeall Small Grid
+removeall Target Grid
+
+# Flat ground (ground.relief: 20 m over 400 m, no 25 m step steeper than 6 degrees)
+move player 53716,25400,12153
+move player ground
+chat /MES.SDE.GVK-Test-SpawnGroup-KHAAProductionCruiser
+until "NUN [KHAA] Production Cruiser" exists=true within=60
+track NUN [KHAA] Production Cruiser
+
+# Hangars: both stocked, on Shoot On (WeaponCore ShootModes.KeyFire = 3; Auto is 0)
+expect "NUN [KHAA] Production Cruiser/ARYX_Small_Sidekick_Hangar_NPC" count=2
+expect "NUN [KHAA] Production Cruiser/ARYX_Small_Sidekick_Hangar_NPC" "WC_Shoot Mode"=3
+expect "NUN [KHAA] Production Cruiser/ARYX_Small_Sidekick_Hangar_NPC" detail~"Loaded 3x"
+expect "NUN [KHAA] Production Cruiser" weapons.functional>0
+
+# Fighter wave: the player is 400 to 600 m off, inside the 2 km PlayerNear trigger; the wave comes in 500 to 1000 m from the cruiser
+expect "NUN [KHAA] Production Cruiser" distance:player<2000
+wait 20
+number "NUN [KHAA] Interceptor"
+expect "NUN [KHAA] Interceptor 1" exists=true
+expect "NUN [KHAA] Interceptor 1" distance:"NUN [KHAA] Production Cruiser"<2000
+
+# A bay told to shoot launches a drone
+press "NUN [KHAA] Production Cruiser/=*NPC-Drone* Falcon Drone Bay 2" Shoot_On
+until "NUN [KHAA] Production Cruiser/=*NPC-Drone* Falcon Drone Bay 2" detail~"Loaded 2x" within=30
+
+# Hover: it sits above the ground, level, for a minute with every weapon fitted (first run: 30 to 62 m up, 39 degrees of tilt at most)
+wait 60
+tracklog H1 hover
+expect "NUN [KHAA] Production Cruiser" track.height.min>10 track.tilt.max<60
+removeall NUN [KHAA]
+removeall Large Grid
+removeall Small Grid
+
+# The NST [KHAA] Carrier's hangars were on Auto
+spawn Carrier "NST [KHAA] Carrier" station
+until Carrier exists=true within=60
+# WeaponCore loads a new grid's weapons a few seconds after it spawns
+wait 5
+expect "Carrier/ARYX_Small_Sidekick_Hangar_NPC" count=4
+expect "Carrier/ARYX_Small_Sidekick_Hangar_NPC" "WC_Shoot Mode"=3
+remove Carrier

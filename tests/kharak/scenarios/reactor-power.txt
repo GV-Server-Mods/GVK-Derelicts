@@ -1,0 +1,54 @@
+# P1 (hub #828): the battery-only NPC grids got reactors (owner, 2026-11-27), so a grid whose batteries run flat keeps its power
+# and its Remote Control stays working: MES's Compromised trigger (CoreBehavior.RemoteCompromiseCheck) fires when the Remote stops
+# working after it worked. The GAALSIEN Production Cruiser (the Small Convoy lead's prefab) spawns on its plain behavior with the
+# lead's manipulations (GVK-Test-SpawnGroup-GAALProductionCruiser): the lead's own group is defeated within 3 s in the engine
+# for a reason that is not power (defeat-tags.txt), so it cannot show this. The drain is done by setting every battery to
+# 0 % charge, the state two laps of Route D would leave it in. With the reactors switched off the same drain must black the grid
+# out, or the test could not fail.
+# GVK-Replacer-ProprietaryReactors swaps the Small Reactors at spawn.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+removeall N
+removeall Large Grid
+removeall Small Grid
+
+# Drain with its reactors on
+move player 16695,43816,9580
+move player ground
+chat /MES.SDE.GVK-Test-SpawnGroup-GAALProductionCruiser
+until "NUN [GAAL] Production Cruiser" exists=true within=60
+wait 5
+expect "NUN [GAAL] Production Cruiser/Reactor" count=2 subtype=ProprietaryLargeBlockSmallGenerator working=true
+expect "NUN [GAAL] Production Cruiser/BatteryBlock" charge>90 working=true
+expect "NUN [GAAL] Production Cruiser" power.state=Ok
+expect "NUN [GAAL] Production Cruiser/RemoteControl" working=true
+# The batteries are being used: the cruiser's load is more than its reactors give
+wait 30
+expect "NUN [GAAL] Production Cruiser/BatteryBlock" charge<100
+set "NUN [GAAL] Production Cruiser/BatteryBlock" charge=0
+wait 30
+expect "NUN [GAAL] Production Cruiser/BatteryBlock" charge<1
+expect "NUN [GAAL] Production Cruiser" power.state=Ok
+expect "NUN [GAAL] Production Cruiser/RemoteControl" working=true
+expect "NUN [GAAL] Production Cruiser/Reactor" working=true output>0
+actionran 0 Compromised "NUN [GAAL] Production Cruiser"
+actionran 0 Disabled "NUN [GAAL] Production Cruiser"
+removeall NUN [GAAL]
+removeall Large Grid
+removeall Small Grid
+
+# The same drain with the reactors off: the grid blacks out and MES runs its Compromised defeat
+chat /MES.SDE.GVK-Test-SpawnGroup-GAALProductionCruiser
+until "NUN [GAAL] Production Cruiser" exists=true within=60
+wait 5
+expect "NUN [GAAL] Production Cruiser/RemoteControl" working=true
+set "NUN [GAAL] Production Cruiser/Reactor" enabled=false
+set "NUN [GAAL] Production Cruiser/BatteryBlock" charge=0
+wait 30
+expect "NUN [GAAL] Production Cruiser" power.state=NoPower
+expect "NUN [GAAL] Production Cruiser/RemoteControl" working=false
+removeall NUN [GAAL]
+removeall Large Grid
+removeall Small Grid
