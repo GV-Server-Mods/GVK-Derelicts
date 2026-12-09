@@ -6,7 +6,8 @@
 # F1: a randomized Unit with RandomizedWeaponsUseFullRange on (the server config has it on; set again here).
 # F2: grids whose behaviors run [SetWeaponsToMaxRange:true] (GVK-Universal-Action-WeaponsToMaxRange, once, 5 s after spawn),
 # and the Turret Post, whose weapons are swapped twice (the global replacer, then GVK-Universal-Manipulation-Large3x3HeavyTurrets).
-# The A8 Transport (convoy contract) and an alliance Base (its site) only spawn through their own flows: left to the game.
+# F5: the F1 Unit and the repaired Turret Post are saved and reloaded, and read again (MES saves each NPC's data with the world).
+# Transport A (convoy contract) is read in transport-ranges.txt (F6). An alliance Base (its site) only spawns through its own flow: left to the game.
 # The source save runs survival hunger: over a long run the player starves and respawns far away
 set world FoodConsumptionRate=0
 set player food=100
@@ -20,6 +21,13 @@ move player ground
 chat /MES.SPI.GVK-Unit-Encounter-SpawnGroup-GAALSIEN-MediumHoverLight
 until "NUN [GAAL]" exists=true within=60
 wait 25
+expect "NUN [GAAL]" weapons>0 ranges.short=none
+
+# F5 (hub #681): after a save and reload the randomized Unit still has every turret at its maximum
+save
+reload
+expect "NUN [GAAL]" exists=true
+wait 30
 expect "NUN [GAAL]" weapons>0 ranges.short=none
 removeall NUN [GAAL]
 
@@ -46,7 +54,24 @@ removeall [COAL]
 move player 53716,25400,12153
 move player ground
 chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-COALITIONTurret
-until "NMI [COAL] Turret Post 1" exists=true within=60
+until "NMI [COAL] Turret Post" exists=true within=60
+rename Turret Post as Post
 wait 25
-expect "NMI [COAL] Turret Post 1" weapons>0 ranges.short=none
-removeall Turret Post
+# Its NPC Turret spawns broken (45% integrity, hub #674): WeaponCore reads its maximum as 0 until it works, and MES's
+# max-range request at 5 s still takes: welded back, it has its full range
+expect Post weapons>0 weapons.functional=0
+nameweapons Post as Test Turret
+set world GameMode=Creative
+construct "Post/Test Turret" weld amount=1000000
+set world GameMode=Survival
+expect Post weapons.functional=1
+wait 15
+expect Post ranges.short=none
+
+# F5 (hub #681): the repaired turret keeps its range after a save and reload
+save
+reload
+expect Post exists=true
+wait 30
+expect Post weapons>0 ranges.short=none
+removeall Post
