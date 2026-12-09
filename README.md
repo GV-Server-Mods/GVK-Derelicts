@@ -48,7 +48,7 @@ Worth copying:
 - **One live base per site.** [Docs/design/preset-bases.md](Docs/design/preset-bases.md).
 - **A checklist for wreck prefabs.** [Docs/design/wreck-prefabs.md](Docs/design/wreck-prefabs.md).
 
-Traps this repo hit and documented: escorts falling into MES's one-way retreat ([escorts and peer wings](Docs/design/escorts-and-peer-wings.md)), Known Player Areas locking an area to one faction ([parent leash](Docs/design/parent-leash.md)), MES unable to keep spawns out of a zone ([KOTH despawn](Docs/design/koth-despawn.md)), terrain checks that read the wrong area ([installation terrain](Docs/design/installation-terrain.md)). General MES lessons are in the se-dev-mes skill, not here.
+Traps this repo hit and documented: escorts falling into MES's one-way retreat ([escorts and peer wings](Docs/design/escorts-and-peer-wings.md)), Known Player Areas locking an area to one faction ([parent leash](Docs/design/parent-leash.md)), MES unable to keep spawns out of a zone ([KOTH despawn](Docs/design/koth-despawn.md)), terrain checks that read the wrong area ([installation terrain](Docs/design/installation-terrain.md)), a despawn that removes only the grid running it, so every piece of a multi-part wreck needs a behavior ([wreck prefabs](Docs/design/wreck-prefabs.md)). General MES lessons are in the se-dev-mes skill, not here.
 
 ## Folder map
 | Path | What is in it |

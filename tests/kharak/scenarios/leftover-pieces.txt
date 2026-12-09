@@ -1,6 +1,7 @@
 # D2 (hub #727): a wreck in several pieces leaves no piece behind for good once its main piece goes. The Skywarden spawns
-# NWL Skywarden Front (the main piece, with the behavior) and NWL Skywarden Back (no behavior). A KOTH or Zone 0 despawn
-# deletes only the main piece: remove does the same here. The Back keeps its disposable beacon, which the D11 timer then
+# NWL Skywarden Front (the main piece) and NWL Skywarden Back (the Chunk behavior, which despawns it with the Front in a
+# KOTH zone or Zone 0: wreck-pieces-koth.txt, wreck-pieces-zone0.txt). Here the Front is removed on its own, as a defeat or
+# a cleanup would: remove deletes only the main piece. The Back keeps its disposable beacon, which the D11 timer then
 # removes once no player has been within 2 km (MES BlockLogic/DisposableBeaconLogic.cs); with no beacon, the hourly
 # Essentials cleanup on the server deletes the grid. That last part needs Torch: the runbook keeps it for sitting 4.
 # The Back's turrets (randomized on spawn, all named ... Turret) are switched off so they don't shoot the player; that does not touch the beacon.

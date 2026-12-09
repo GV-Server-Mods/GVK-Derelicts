@@ -1,0 +1,103 @@
+# Hub #727: a Large wreck of several pieces despawns whole in Zone 0. MES places a Large wreck only in Zone 3 and its ForceDespawn
+# removes just the grid whose behavior runs it, so each piece carries GVK-PlanetaryInstallation-Large-Behavior-Chunk
+# (DespawnInKOTH and DespawnInZ0, the same player-distance timer as the main piece). Every wreck spawns from one Zone 3 point,
+# then each piece is teleported into Zone 0, a 20,000 m sphere round Crossroads Tower: 59785,22534,23633 is 15 km from it (setup-places.txt).
+# Each piece must despawn on its own trigger (every one named below is a separate grid), so a piece that kept no behavior
+# stays and fails its line. The main piece alone carries the one-at-a-time lock (RemoteControlCode GVK-LargeDerelict), so the
+# next wreck spawns only once the last one is gone: a leftover piece fails that spawn too.
+# The trigger checks every 10 s (GVK-Universal-Trigger-DespawnIn*, MinCooldownMs 10000).
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+removeall NWL
+
+# Skywarden
+move player 16236,38084,7939
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-Skywarden
+until "NWL Skywarden Front" exists=true within=60
+until "NWL Skywarden Back" exists=true within=10
+# Every piece is standing before the move
+expect "NWL Skywarden Front" exists=true
+expect "NWL Skywarden Back" exists=true
+# Every piece runs the main piece's weapon system (refills a dry turret without end), not Passive's default
+until "NWL Skywarden Front" npc.weapons=GVK-Universal-Weapons-All within=30
+until "NWL Skywarden Back" npc.weapons=GVK-Universal-Weapons-All within=30
+move "NWL Skywarden Front" 59785,22534,23633
+move "NWL Skywarden Back" 59845,22534,23633
+until "NWL Skywarden Front" exists=false within=90
+until "NWL Skywarden Back" exists=false within=90
+
+# Odin
+move player 16236,38084,7939
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-Odin
+until "NWL Odin Mid" exists=true within=60
+until "NWL Odin Front" exists=true within=10
+until "NWL Odin Port Wing" exists=true within=10
+# Every piece is standing before the move
+expect "NWL Odin Mid" exists=true
+expect "NWL Odin Front" exists=true
+expect "NWL Odin Port Wing" exists=true
+# Every piece runs the main piece's weapon system (refills a dry turret without end), not Passive's default
+until "NWL Odin Mid" npc.weapons=GVK-Universal-Weapons-All within=30
+until "NWL Odin Front" npc.weapons=GVK-Universal-Weapons-All within=30
+until "NWL Odin Port Wing" npc.weapons=GVK-Universal-Weapons-All within=30
+move "NWL Odin Mid" 59785,22534,23633
+move "NWL Odin Front" 59845,22534,23633
+move "NWL Odin Port Wing" 59905,22534,23633
+until "NWL Odin Mid" exists=false within=90
+until "NWL Odin Front" exists=false within=90
+until "NWL Odin Port Wing" exists=false within=90
+
+# Crusader
+move player 16236,38084,7939
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-Crusader
+until "NWL Crusader back" exists=true within=60
+until "NWL Crusader front" exists=true within=10
+# Every piece is standing before the move
+expect "NWL Crusader back" exists=true
+expect "NWL Crusader front" exists=true
+# Every piece runs the main piece's weapon system (refills a dry turret without end), not Passive's default
+until "NWL Crusader back" npc.weapons=GVK-Universal-Weapons-All within=30
+until "NWL Crusader front" npc.weapons=GVK-Universal-Weapons-All within=30
+move "NWL Crusader back" 59785,22534,23633
+move "NWL Crusader front" 59845,22534,23633
+until "NWL Crusader back" exists=false within=90
+until "NWL Crusader front" exists=false within=90
+
+# EVE Tempest
+move player 16236,38084,7939
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-EVE Tempest
+until "NWL EVE Tempest 1" exists=true within=60
+until "NWL EVE Tempest 2" exists=true within=10
+# Every piece is standing before the move
+expect "NWL EVE Tempest 1" exists=true
+expect "NWL EVE Tempest 2" exists=true
+# Every piece runs the main piece's weapon system (refills a dry turret without end), not Passive's default
+until "NWL EVE Tempest 1" npc.weapons=GVK-Universal-Weapons-All within=30
+until "NWL EVE Tempest 2" npc.weapons=GVK-Universal-Weapons-All within=30
+move "NWL EVE Tempest 1" 59785,22534,23633
+move "NWL EVE Tempest 2" 59845,22534,23633
+until "NWL EVE Tempest 1" exists=false within=90
+until "NWL EVE Tempest 2" exists=false within=90
+
+# Land_Carrier
+move player 16236,38084,7939
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-Land_Carrier
+until "NWL Land Carrier Front" exists=true within=60
+until "NWL Land Carrier Back" exists=true within=10
+# Every piece is standing before the move
+expect "NWL Land Carrier Front" exists=true
+expect "NWL Land Carrier Back" exists=true
+# Every piece runs the main piece's weapon system (refills a dry turret without end), not Passive's default
+until "NWL Land Carrier Front" npc.weapons=GVK-Universal-Weapons-All within=30
+until "NWL Land Carrier Back" npc.weapons=GVK-Universal-Weapons-All within=30
+move "NWL Land Carrier Front" 59785,22534,23633
+move "NWL Land Carrier Back" 59845,22534,23633
+until "NWL Land Carrier Front" exists=false within=90
+until "NWL Land Carrier Back" exists=false within=90
