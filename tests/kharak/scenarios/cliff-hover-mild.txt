@@ -1,14 +1,11 @@
 # needs the engine: cliffplace, patrolto and cliffwatch reach MES's autopilot by reflection, which the game's script whitelist forbids
-# C27 (b), hub #731: a hover leads toward a steep voxel face. Kharak 48.8k,54.5k,19.7k (about 34 km from Crossroads Tower, Zone 1/2):
-# level ground, then a face 107 m high at about 70 degrees (ground heights along the line: 35 m over the 200 m before it, then
-# +107 m in 35 m, then a long gentle top). The Light Assault Cannon (MediumHoverPatrolFighter, abandon timer 6 s, hover height
-# 15-30 m, HoverUpAngle 25) is set down 25 m up, 63 m before the foot, facing the far side and already flying at its patrol speed (29 m/s), with its first MES
-# waypoint put on the far side, 90 m past the top (patrolto in tests/kharak/commands/Cliffs.cs). From then on MES picks its own waypoints round the
-# top of the face. cliffwatch logs its way every 5 s and every waypoint change, and the totals: seconds in the band round the face,
-# the longest stop in it, the highest climb above the foot, whether it got past the top (cliffreport, tracklog: setk sim log).
-# Expected: it climbs the face; it may push into it until the abandon timer (6 s) picks a new waypoint. Fail: a stop against the
-# face longer than the abandon timer. No expect lines: setk's Bepu physics throws and tips grids Havok would not, so a run where
-# the grid took more than 5 blocks of damage before it reached the face is read by hand and thrown out (hub #731, PR #97).
+# C27 (b), hub #731: a hover comes at a voxel face from far off. Kharak 48k,55k,19.7k (about 34 km from Crossroads Tower): a milder face 72 m high at 46 degrees: ground falling gently 12 m over the first 350 m after the start, then the face (it rises 85 m in 100 m) and a flat top.
+# The Light Assault Cannon (MediumHoverPatrolFighter, abandon timer 6 s, [CollisionTimeTrigger:2], hover height 15-30 m) is set down at rest, 25 m up,
+# 410 m before the foot, facing the face, with its first MES waypoint on the top (patrolto in tests/kharak/commands/Cliffs.cs); MES then drives it up to
+# cruise and picks its own later waypoints round the top. cliffwatch logs its way every 5 s and every waypoint change, the speed and distance to the foot at
+# the first waypoint change and the first hard turn, and the totals (cliffreport, tracklog: setk sim log).
+# Expected: it climbs the face; it may push into it until the abandon timer (6 s) picks a new waypoint. Fail: a stop against the face longer than the abandon timer.
+# No expect lines: setk's Bepu physics throws and tips grids Havok would not, so a run where the grid took more than 5 blocks of damage before it reached the face is read by hand and thrown out (hub #731, PR #97).
 set world FoodConsumptionRate=0
 set player food=100 dmgmod=0
 chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
@@ -18,11 +15,10 @@ removeall Large Grid
 removeall Small Grid
 removeall Rover
 removeall Cannon
-# The player stands 2.4 km off, past the Units' 2 km target range: GAALSIEN hovers close in on the player's character
-move player 51050,53350,19000
+# The player stands about 2.5 km off, past the Units' 2 km target range: GAALSIEN hovers close in on the player's character
+move player 50300,53600,19100
 move player ground
-# The face: foot and top as cliffscan and cliffprofile found them (a 70 degree face, 107 m high, 35 m across the slope)
-cliff 48816,54520,19694 48859,54613,19654
+cliff 47969,55042,19754 47948,55137,19726
 # run 1
 removeall N
 removeall Cannon
@@ -31,18 +27,18 @@ until "NUN [GAAL] Light Assault Cannon" exists=true within=60
 rename NUN [GAAL] Light Assault Cannon as Cannon1
 # Set down 2 s after the spawn, before it has looked for a target: its spawn is 400-600 m from the player, who is a target to it there
 wait 2
-cliffplace Cannon1 48826,54457,19698 25 48858,54703,19640 29
-patrolto Cannon1 48858,54703,19640
+cliffplace Cannon1 48300,54802,19732 25 47921,55168,19723 0
+patrolto Cannon1 47921,55168,19723
 until Cannon1 patrol.set=yes within=60
 track Cannon1
 cliffwatch Cannon1
-tracklog C27b hover 1 start
+tracklog C27b hover mild 1 start
 # GAALSIEN Units this far from Crossroads can call COALITION Strike Fighters: clear them, or the Cannon fights them
 wait 10
 removeall NUN [COAL]
-wait 80
-cliffreport C27b hover 1
-tracklog C27b hover 1
+wait 110
+cliffreport C27b hover mild 1
+tracklog C27b hover mild 1
 removeall Cannon
 removeall NUN [
 # run 2
@@ -53,18 +49,18 @@ until "NUN [GAAL] Light Assault Cannon" exists=true within=60
 rename NUN [GAAL] Light Assault Cannon as Cannon2
 # Set down 2 s after the spawn, before it has looked for a target: its spawn is 400-600 m from the player, who is a target to it there
 wait 2
-cliffplace Cannon2 48826,54457,19698 25 48858,54703,19640 29
-patrolto Cannon2 48858,54703,19640
+cliffplace Cannon2 48300,54802,19732 25 47921,55168,19723 0
+patrolto Cannon2 47921,55168,19723
 until Cannon2 patrol.set=yes within=60
 track Cannon2
 cliffwatch Cannon2
-tracklog C27b hover 2 start
+tracklog C27b hover mild 2 start
 # GAALSIEN Units this far from Crossroads can call COALITION Strike Fighters: clear them, or the Cannon fights them
 wait 10
 removeall NUN [COAL]
-wait 80
-cliffreport C27b hover 2
-tracklog C27b hover 2
+wait 110
+cliffreport C27b hover mild 2
+tracklog C27b hover mild 2
 removeall Cannon
 removeall NUN [
 # run 3
@@ -75,18 +71,18 @@ until "NUN [GAAL] Light Assault Cannon" exists=true within=60
 rename NUN [GAAL] Light Assault Cannon as Cannon3
 # Set down 2 s after the spawn, before it has looked for a target: its spawn is 400-600 m from the player, who is a target to it there
 wait 2
-cliffplace Cannon3 48826,54457,19698 25 48858,54703,19640 29
-patrolto Cannon3 48858,54703,19640
+cliffplace Cannon3 48300,54802,19732 25 47921,55168,19723 0
+patrolto Cannon3 47921,55168,19723
 until Cannon3 patrol.set=yes within=60
 track Cannon3
 cliffwatch Cannon3
-tracklog C27b hover 3 start
+tracklog C27b hover mild 3 start
 # GAALSIEN Units this far from Crossroads can call COALITION Strike Fighters: clear them, or the Cannon fights them
 wait 10
 removeall NUN [COAL]
-wait 80
-cliffreport C27b hover 3
-tracklog C27b hover 3
+wait 110
+cliffreport C27b hover mild 3
+tracklog C27b hover mild 3
 removeall Cannon
 removeall NUN [
 # run 4
@@ -97,18 +93,18 @@ until "NUN [GAAL] Light Assault Cannon" exists=true within=60
 rename NUN [GAAL] Light Assault Cannon as Cannon4
 # Set down 2 s after the spawn, before it has looked for a target: its spawn is 400-600 m from the player, who is a target to it there
 wait 2
-cliffplace Cannon4 48826,54457,19698 25 48858,54703,19640 29
-patrolto Cannon4 48858,54703,19640
+cliffplace Cannon4 48300,54802,19732 25 47921,55168,19723 0
+patrolto Cannon4 47921,55168,19723
 until Cannon4 patrol.set=yes within=60
 track Cannon4
 cliffwatch Cannon4
-tracklog C27b hover 4 start
+tracklog C27b hover mild 4 start
 # GAALSIEN Units this far from Crossroads can call COALITION Strike Fighters: clear them, or the Cannon fights them
 wait 10
 removeall NUN [COAL]
-wait 80
-cliffreport C27b hover 4
-tracklog C27b hover 4
+wait 110
+cliffreport C27b hover mild 4
+tracklog C27b hover mild 4
 removeall Cannon
 removeall NUN [
 # run 5
@@ -119,17 +115,17 @@ until "NUN [GAAL] Light Assault Cannon" exists=true within=60
 rename NUN [GAAL] Light Assault Cannon as Cannon5
 # Set down 2 s after the spawn, before it has looked for a target: its spawn is 400-600 m from the player, who is a target to it there
 wait 2
-cliffplace Cannon5 48826,54457,19698 25 48858,54703,19640 29
-patrolto Cannon5 48858,54703,19640
+cliffplace Cannon5 48300,54802,19732 25 47921,55168,19723 0
+patrolto Cannon5 47921,55168,19723
 until Cannon5 patrol.set=yes within=60
 track Cannon5
 cliffwatch Cannon5
-tracklog C27b hover 5 start
+tracklog C27b hover mild 5 start
 # GAALSIEN Units this far from Crossroads can call COALITION Strike Fighters: clear them, or the Cannon fights them
 wait 10
 removeall NUN [COAL]
-wait 80
-cliffreport C27b hover 5
-tracklog C27b hover 5
+wait 110
+cliffreport C27b hover mild 5
+tracklog C27b hover mild 5
 removeall Cannon
 removeall NUN [

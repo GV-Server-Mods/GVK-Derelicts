@@ -1,0 +1,109 @@
+# needs the engine: cliffplace, patrolto and cliffwatch reach MES's autopilot by reflection, which the game's script whitelist forbids
+# C27 (b), hub #731: a rover comes at a voxel face from far off. The same face and staging as cliff-hover-steep.txt: a steep face 130 m high at 57 to 70 degrees: level ground (within 1 m) for the first 300 m after the start, a gentle ramp up 60 m over the next 200 m, then the wall (the ground rises 115 m in 40 m) and a flat top.
+# The SOBAN LAV (GVK-Test-SpawnGroup-LAV, abandon timer 10 s, [CollisionTimeTrigger:3]) is set down at rest, 4 m up, wheels down, 450 m before the foot, facing the face,
+# with its first MES waypoint on the top; MES drives it up to cruise. Expected: it may push into the face until its abandon timer (10 s) picks a new waypoint, which is
+# accepted until the MES slope tag (hub #731, #833). Fail: a stop against the face longer than the abandon timer. In setk the rovers often tip over (Bepu, no Grid Defender):
+# cliff.air says when one first left the ground, and a run whose rover was thrown on spawn is thrown out and read by hand.
+set world FoodConsumptionRate=0
+set player food=100 dmgmod=0
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+# Every NPC and wreck first
+removeall N
+removeall Large Grid
+removeall Small Grid
+removeall Rover
+removeall Cannon
+# The player stands about 2.5 km off, past the Units' 2 km target range
+move player 50700,53700,19100
+move player ground
+cliff 48645,54604,19681 48782,54648,19624
+# run 1
+removeall N
+removeall Rover
+chat /MES.SDE.GVK-Test-SpawnGroup-LAV
+until "NUN [SOBA] LAV" exists=true within=60
+rename NUN [SOBA] LAV as Rover1
+wait 3
+cliffplace Rover1 48247,54824,19709 4 48817,54633,19620 0
+patrolto Rover1 48817,54633,19620
+until Rover1 patrol.set=yes within=60
+track Rover1
+cliffwatch Rover1
+tracklog C27b rover steep 1 start
+wait 120
+cliffreport C27b rover steep 1
+tracklog C27b rover steep 1
+removeall Rover
+removeall NUN [
+# run 2
+removeall N
+removeall Rover
+chat /MES.SDE.GVK-Test-SpawnGroup-LAV
+until "NUN [SOBA] LAV" exists=true within=60
+rename NUN [SOBA] LAV as Rover2
+wait 3
+cliffplace Rover2 48247,54824,19709 4 48817,54633,19620 0
+patrolto Rover2 48817,54633,19620
+until Rover2 patrol.set=yes within=60
+track Rover2
+cliffwatch Rover2
+tracklog C27b rover steep 2 start
+wait 120
+cliffreport C27b rover steep 2
+tracklog C27b rover steep 2
+removeall Rover
+removeall NUN [
+# run 3
+removeall N
+removeall Rover
+chat /MES.SDE.GVK-Test-SpawnGroup-LAV
+until "NUN [SOBA] LAV" exists=true within=60
+rename NUN [SOBA] LAV as Rover3
+wait 3
+cliffplace Rover3 48247,54824,19709 4 48817,54633,19620 0
+patrolto Rover3 48817,54633,19620
+until Rover3 patrol.set=yes within=60
+track Rover3
+cliffwatch Rover3
+tracklog C27b rover steep 3 start
+wait 120
+cliffreport C27b rover steep 3
+tracklog C27b rover steep 3
+removeall Rover
+removeall NUN [
+# run 4
+removeall N
+removeall Rover
+chat /MES.SDE.GVK-Test-SpawnGroup-LAV
+until "NUN [SOBA] LAV" exists=true within=60
+rename NUN [SOBA] LAV as Rover4
+wait 3
+cliffplace Rover4 48247,54824,19709 4 48817,54633,19620 0
+patrolto Rover4 48817,54633,19620
+until Rover4 patrol.set=yes within=60
+track Rover4
+cliffwatch Rover4
+tracklog C27b rover steep 4 start
+wait 120
+cliffreport C27b rover steep 4
+tracklog C27b rover steep 4
+removeall Rover
+removeall NUN [
+# run 5
+removeall N
+removeall Rover
+chat /MES.SDE.GVK-Test-SpawnGroup-LAV
+until "NUN [SOBA] LAV" exists=true within=60
+rename NUN [SOBA] LAV as Rover5
+wait 3
+cliffplace Rover5 48247,54824,19709 4 48817,54633,19620 0
+patrolto Rover5 48817,54633,19620
+until Rover5 patrol.set=yes within=60
+track Rover5
+cliffwatch Rover5
+tracklog C27b rover steep 5 start
+wait 120
+cliffreport C27b rover steep 5
+tracklog C27b rover steep 5
+removeall Rover
+removeall NUN [

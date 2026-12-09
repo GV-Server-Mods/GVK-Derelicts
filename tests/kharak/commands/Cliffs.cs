@@ -46,23 +46,27 @@ namespace GVKDerelicts.Tests
 		string abandonTimer = "?";
 		double abandonSeconds = -1;
 		readonly List<string> events = new List<string>();
+		// First change of MES's waypoint after the watch began, first hard turn, and first time the grid left the ground (how fast, how far from the foot)
+		string firstChange = "none", firstTurn = "none", firstAir = "never";
+		Vector3D lastHeading;
+		double lastHeadingSpeed;
 
 		class Face
 		{
-			public Vector3D Foot, Top;
+			public Vector3D Foot, Top, Start;
 			public double Rise, Run, Degrees;
-			public int Steps;
+			public int Steps, Dx, Dy;
 		}
 
 		protected override void Register()
 		{
-			On("cliffscan", "cliffscan <half width m> <step m> [max height m]", "samples the ground in a square round the player and logs the steepest faces: 45 degrees or more and 30 m high or more (and no higher than the maximum, when given), as GPS of the foot and the top", words =>
+			On("cliffscan", "cliffscan <half width m> <step m> <min height m> <max height m> <min degrees> <max degrees> <approach m> [tolerance m]", "samples the ground in a square round the player and logs faces of that height and slope with level ground (within 20 m of the foot's height) for the approach metres before the foot and 50 m on top, as GPS of the foot and the top and the way to start from", words =>
 			{
-				double half, step, max = double.MaxValue;
-				if (words.Count < 2 || words.Count > 3 || !double.TryParse(words[0], out half) || !double.TryParse(words[1], out step) || step < 1
-					|| (words.Count == 3 && !double.TryParse(words[2], out max)))
-					throw new Exception("usage: cliffscan <half width m> <step m> [max height m]");
-				return Scan(half, step, max);
+				double half, step, min, max, low, high, approach, tolerance = 20;
+				if ((words.Count != 7 && words.Count != 8) || (words.Count == 8 && !double.TryParse(words[7], out tolerance)) || !double.TryParse(words[0], out half) || !double.TryParse(words[1], out step) || step < 1
+					|| !double.TryParse(words[2], out min) || !double.TryParse(words[3], out max) || !double.TryParse(words[4], out low) || !double.TryParse(words[5], out high) || !double.TryParse(words[6], out approach))
+					throw new Exception("usage: cliffscan <half width m> <step m> <min height m> <max height m> <min degrees> <max degrees> <approach m>");
+				return Scan(half, step, min, max, low, high, approach, tolerance);
 			});
 
 			On("cliffprofile", "cliffprofile <x,y,z> <x,y,z> <step m>", "logs the ground height along the line between two points, every step metres, as metres above the first point's ground", words =>
@@ -138,6 +142,9 @@ namespace GVKDerelicts.Tests
 				events.Clear();
 				abandonTimer = "?";
 				abandonSeconds = -1;
+				firstChange = firstTurn = "none";
+				firstAir = "never";
+				lastHeading = Vector3D.Zero;
 				return "watching " + watchName;
 			});
 
@@ -149,6 +156,9 @@ namespace GVKDerelicts.Tests
 			Adds<IMyCubeGrid>("cliff.changes", "cliffwatch: how many times its MES waypoint changed", grid => changes);
 			Adds<IMyCubeGrid>("cliff.abandons", "cliffwatch: how many of those came one abandon timer after the last one, with the grid short of the waypoint", grid => abandons);
 			Adds<IMyCubeGrid>("cliff.bandchanges", "cliffwatch: waypoint changes that happened while the grid was in the band", grid => bandChanges);
+			Adds<IMyCubeGrid>("cliff.firstchange", "cliffwatch: speed and distance to the foot of the face when MES first moved its waypoint after the watch began", grid => firstChange);
+			Adds<IMyCubeGrid>("cliff.firstturn", "cliffwatch: speed and distance to the foot of the face when the grid first turned hard (15 degrees a second or more at over 3 m/s)", grid => firstTurn);
+			Adds<IMyCubeGrid>("cliff.air", "cliffwatch: when the grid first got more than 8 m above the ground, with its speed and distance to the foot (a wheeled rover thrown into the air)", grid => firstAir);
 			Adds<IMyCubeGrid>("cliff.abandontimer", "cliffwatch: the abandon timer of the autopilot profile it runs, in seconds", grid => abandonTimer);
 
 			On("cliffreport", "cliffreport <label>", "writes what cliffwatch saw to the game log as GVK_Derelicts cliff <label>: ..., events first", words =>
@@ -156,10 +166,18 @@ namespace GVKDerelicts.Tests
 				string label = string.Join(" ", words);
 				foreach (string line in events)
 					Log("cliff " + label + ": " + watchName + ": " + line);
-				string summary = string.Format("{0}: {1:0.0} s in the band (longest visit {2:0.0} s, longest stop {3:0.0} s with {10} blocks damaged), climb {4:0} m, crossed {5}; {6} waypoint changes ({7} at the abandon timer of {8} s, {9} in the band); blocks damaged or lost: {11} on reaching the band, {12} at the end",
-					watchName, bandSeconds, longestInBand, longestStuck, climbMax, crossedAt < 0 ? "no" : "at +" + Math.Round(crossedAt) + " s", changes, abandons, abandonTimer, bandChanges, stuckDamage, damageAtBand < 0 ? "never reached it" : damageAtBand.ToString(), damageNow);
-				Log("cliff " + label + ": " + summary);
-				return summary;
+				// The game log cuts a line at about 225 characters, so the report goes out as short lines
+				string[] lines =
+				{
+					string.Format("{0:0.0} s in the band (longest visit {1:0.0} s, longest stop {2:0.0} s with {3} blocks damaged), climb {4:0} m, crossed {5}", bandSeconds, longestInBand, longestStuck, stuckDamage, climbMax, crossedAt < 0 ? "no" : "at +" + Math.Round(crossedAt) + " s"),
+					string.Format("{0} waypoint changes ({1} at the abandon timer of {2} s, {3} in the band); blocks damaged or lost: {4} on reaching the band, {5} at the end", changes, abandons, abandonTimer, bandChanges, damageAtBand < 0 ? "never reached it" : damageAtBand.ToString(), damageNow),
+					"first waypoint change " + firstChange,
+					"first hard turn " + firstTurn,
+					"first more than 8 m off the ground " + firstAir
+				};
+				foreach (string line in lines)
+					Log("cliff " + label + ": " + watchName + ": " + line);
+				return string.Join("; ", lines);
 			});
 
 			On("cliffplace", "cliffplace <grid name> <x,y,z> <metres up> <x,y,z> <m/s>", "puts the grid, with its wheels, on the ground at the first point, that many metres up, facing the second point (about up, so it keeps level) and moving that fast along the ground in that direction", words =>
@@ -257,6 +275,37 @@ namespace GVKDerelicts.Tests
 				stuckRun = 0;
 			wasInBand = inBand;
 
+			double toFoot = Math.Sqrt(along * along + side * side);
+			string where = string.Format("{0:0.0} m/s, {1:0} m from the foot of the face ({2:0} m along, {3:0} m to the side), altitude {4:+0;-0} m", speed, toFoot, along, side, altitude);
+			var heading = velocity - Vector3D.Dot(velocity, up) * up;
+			if (speed > 3 && lastHeading != Vector3D.Zero && lastHeadingSpeed > 3 && firstTurn == "none")
+			{
+				double rate = MathHelper.ToDegrees(Math.Acos(MathHelper.Clamp(Vector3D.Dot(Vector3D.Normalize(heading), Vector3D.Normalize(lastHeading)), -1, 1))) / Math.Max(0.1, dt);
+				if (rate >= 15)
+				{
+					firstTurn = string.Format("+{0:0.0} s: {1}, turning {2:0} degrees a second", now - watchStart, where, rate);
+					events.Add("first hard turn " + firstTurn);
+					Log("cliff " + watchName + ": first hard turn " + firstTurn);
+				}
+			}
+			lastHeading = heading;
+			lastHeadingSpeed = speed;
+			if (firstAir == "never")
+			{
+				var ground = position;
+				var planet = MyGamePruningStructure.GetClosestPlanet(position);
+				if (planet != null)
+				{
+					var surface = planet.GetClosestSurfacePointGlobal(ref ground);
+					if (Vector3D.Distance(position, surface) > 8)
+					{
+						firstAir = string.Format("+{0:0.0} s: {1}", now - watchStart, where);
+						events.Add("first off the ground " + firstAir);
+						Log("cliff " + watchName + ": first more than 8 m off the ground " + firstAir);
+					}
+				}
+			}
+
 			if (now >= nextProgress)
 			{
 				nextProgress = now + 5;
@@ -302,6 +351,12 @@ namespace GVKDerelicts.Tests
 					inBand ? "in the band " + Math.Round(along) + " m along" : "outside the band, " + Math.Round(along) + " m along", altitude);
 				events.Add(line);
 				Log("cliff " + watchName + ": " + line);
+				// The first 2 s are MES settling on the waypoint patrolto put there: not a pick of its own
+				if (firstChange == "none" && now - watchStart >= 2)
+				{
+					firstChange = string.Format("+{0:0.0} s: {1}", now - watchStart, where);
+					Log("cliff " + watchName + ": first waypoint change " + firstChange);
+				}
 				lastWaypoint = waypoint;
 				lastChangeAt = now;
 			}
@@ -318,7 +373,7 @@ namespace GVKDerelicts.Tests
 			return null;
 		}
 
-		string Scan(double half, double step, double max)
+		string Scan(double half, double step, double minRise, double maxRise, double minDeg, double maxDeg, double approach, double tolerance)
 		{
 			var centre = MyAPIGateway.Session.Player.GetPosition();
 			var planet = MyGamePruningStructure.GetClosestPlanet(centre);
@@ -358,26 +413,41 @@ namespace GVKDerelicts.Tests
 							double rise = height[tx, ty] - height[x, y];
 							double run = Vector3D.Distance(Flatten(surface[tx, ty], middle, height[x, y]), surface[x, y]);
 							// The face is the stretch between foot and top: 45 degrees or more over 30 m of height or more
-							if (rise >= 30 && rise <= max && rise >= run && (best == null || rise / run > best.Rise / best.Run))
-								best = new Face { Foot = surface[x, y], Top = surface[tx, ty], Rise = rise, Run = run, Degrees = MathHelper.ToDegrees(Math.Atan2(rise, run)), Steps = k };
+							if (rise >= minRise && rise <= maxRise && rise >= run && (best == null || rise / run > best.Rise / best.Run))
+								best = new Face { Foot = surface[x, y], Top = surface[tx, ty], Rise = rise, Run = run, Degrees = MathHelper.ToDegrees(Math.Atan2(rise, run)), Steps = k, Dx = dx[d], Dy = dy[d] };
 						}
 						// A usable face has level ground to drive up to (within 12 m of the foot's height over the 50 m before it) and a level top (within 15 m over the 50 m beyond)
 						if (best != null)
 						{
+							if (best.Degrees < minDeg || best.Degrees > maxDeg)
+								continue;
 							int span = (int)Math.Ceiling(50 / step);
 							int top = best.Steps;
 							bool level = true;
+							double unit = (dx[d] != 0 && dy[d] != 0 ? 1.414 : 1) * step;
 							for (int k = 1; k <= span && level; k++)
 							{
-								int bx = x - dx[d] * k, by = y - dy[d] * k;
 								int px = x + dx[d] * (top + k), py = y + dy[d] * (top + k);
-								if (bx < 0 || by < 0 || bx >= n || by >= n || px < 0 || py < 0 || px >= n || py >= n)
+								if (px < 0 || py < 0 || px >= n || py >= n)
 									level = false;
 								else
-									level = Math.Abs(height[bx, by] - height[x, y]) <= 12 && Math.Abs(height[px, py] - height[x + dx[d] * top, y + dy[d] * top]) <= 15;
+									level = Math.Abs(height[px, py] - height[x + dx[d] * top, y + dy[d] * top]) <= 15;
+							}
+							// Level ground to drive up to: every sample from 150 m to the approach distance before the foot is within 20 m of the foot's height
+							int far = (int)Math.Ceiling(approach / unit), near = (int)Math.Ceiling(150 / unit);
+							for (int k = 1; k <= far && level; k++)
+							{
+								int bx = x - dx[d] * k, by = y - dy[d] * k;
+								if (bx < 0 || by < 0 || bx >= n || by >= n)
+									level = false;
+								else if (k >= near || k * unit <= 50)
+									level = Math.Abs(height[bx, by] - height[x, y]) <= tolerance && (k * unit > 50 || Math.Abs(height[bx, by] - height[x, y]) <= 12);
 							}
 							if (level)
+							{
+								best.Start = surface[x - dx[d] * far, y - dy[d] * far];
 								faces.Add(best);
+							}
 						}
 					}
 
@@ -396,7 +466,7 @@ namespace GVKDerelicts.Tests
 				if (near)
 					continue;
 				kept.Add(face);
-				lines.Add(string.Format("cliff {0}: {1:0} m high over {2:0} m run ({3:0} deg); foot {4}; top {5}", kept.Count, face.Rise, face.Run, face.Degrees, Gps("foot" + kept.Count, face.Foot), Gps("top" + kept.Count, face.Top)));
+				lines.Add(string.Format("cliff {0}: {1:0} m high over {2:0} m run ({3:0} deg); foot {4}; top {5}; start {6}", kept.Count, face.Rise, face.Run, face.Degrees, Gps("foot" + kept.Count, face.Foot), Gps("top" + kept.Count, face.Top), Gps("start" + kept.Count, face.Start)));
 				if (kept.Count == 12)
 					break;
 			}
