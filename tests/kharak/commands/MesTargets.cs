@@ -1,3 +1,5 @@
+// Engine-only test command: reads MES live targets across mod assemblies by reflection (excluded from Test-Live.ps1, never shipped in the mod).
+#pragma warning disable MDK01
 using System;
 using System.Collections.Generic;
 using System.Reflection;
