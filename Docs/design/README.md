@@ -17,6 +17,7 @@ The old README notes live here. Note numbers are kept because hub issues and too
 | [Freighter dispatch and supply depots](freighter-dispatch.md) | 45 | 2 | 2026-11-17 | MES d500922 |
 | [Installation terrain rule](installation-terrain.md) | 48 | 2 | 2026-11-08 | MES d500922 |
 | [KOTH 5 km despawn](koth-despawn.md) | 42 | 2 | 2026-11-14 | MES d500922 |
+| [NPC block coverage (vanilla blocks with no NPC version)](npc-block-coverage.md) |  | 3 | 2026-12-09 | MES 8be6d64 |
 | [Defeated NPC core removal](npc-core-removal.md) | 49 | 2 | 2026-12-07 | MES d500922 |
 | [How NPC relations are read](npc-relations.md) | 47 | 1 | 2026-11-11 | MES 49b3380 |
 | [Parent leash](parent-leash.md) | 46 | 3 | - | MES d500922 |

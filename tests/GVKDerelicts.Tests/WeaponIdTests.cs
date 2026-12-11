@@ -110,5 +110,38 @@ namespace GVKDerelicts.Tests
                 }
             Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems));
         }
+
+        // GVK-Replacer-NPCWeapons is a safety net for a prefab built with player weapons (GVK-Settings#694): every
+        // weapon with an _NPC twin of the same TypeId needs its row, mapping to that twin and keeping the TypeId.
+        [Fact]
+        public void Weapons_replacer_has_a_row_for_every_player_weapon_with_an_NPC_twin()
+        {
+            var text = File.ReadAllText(Path.Combine(Root, "Content", "Data", "Encounters", "GVK-Universal-Replacement.sbc"));
+            var body = Regex.Match(text, @"GVK-Replacer-NPCWeapons</SubtypeId>.*?<Description>(.*?)</Description>", RegexOptions.Singleline).Groups[1].Value;
+            var olds = Regex.Matches(body, @"\[OldBlock:MyObjectBuilder_(\w+)/([^\]]*)\]").Cast<Match>().ToList();
+            var news = Regex.Matches(body, @"\[NewBlock:MyObjectBuilder_(\w+)/([^\]]*)\]").Cast<Match>().ToList();
+            Assert.True(olds.Count > 0 && olds.Count == news.Count, "GVK-Replacer-NPCWeapons has " + olds.Count + " OldBlock and " + news.Count + " NewBlock lines");
+
+            var rows = new Dictionary<string, string>();
+            for (int i = 0; i < olds.Count; i++)
+                rows[olds[i].Groups[1].Value + "/" + olds[i].Groups[2].Value] = news[i].Groups[1].Value + "/" + news[i].Groups[2].Value;
+
+            var problems = new SortedSet<string>();
+            foreach (var id in Weapons.Value.Ids)
+            {
+                int slash = id.IndexOf('/');
+                string type = id.Substring(0, slash), subtype = id.Substring(slash + 1);
+                if (!subtype.EndsWith("_NPC", StringComparison.Ordinal))
+                    continue;
+                string player = type + "/" + subtype.Substring(0, subtype.Length - 4);
+                if (!Weapons.Value.Ids.Contains(player))
+                    continue;
+                if (!rows.TryGetValue(player, out var target))
+                    problems.Add(player + " has no row, its twin is " + id);
+                else if (target != id && !target.EndsWith("_NPC", StringComparison.Ordinal))
+                    problems.Add(player + " maps to " + target + ", not its NPC twin " + id);
+            }
+            Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems));
+        }
     }
 }

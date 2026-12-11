@@ -1,0 +1,48 @@
+---
+title: NPC block coverage (vanilla blocks with no NPC version)
+covers:
+  - Content/Data/Encounters/GVK-Universal-Replacement.sbc
+  - Content/Data/Encounters/Test/GVK-Test-SpawnGroups.sbc
+  - tests/GVKDerelicts.Tests/WeaponIdTests.cs
+checked-against: MES 8be6d64
+checked: 2026-12-09
+---
+
+# NPC block coverage
+
+Which blocks in `Content/Data/Prefabs` MES or GVK swap for an NPC version when a spawn group runs, and which they don't (GVK-Settings#694, Season 12). Built 2026-12-09 from the 284 prefab files (1,093 block kinds), the replacement profiles in the MES clone (`Data/Profiles/Replacement`, MES `8be6d64`), the NPC block definitions in the clone's `Data/Blocks` and in GVK_Weapons, and `GVK-Universal-Replacement.sbc`. A block counts as covered when some replacer profile has an `[OldBlock:]` row for it; whether a group applies that profile is a separate question (see "Profiles a group doesn't apply").
+
+## Weapons: `GVK-Replacer-NPCWeapons`
+
+Every `_NPC` block GVK_Weapons defines for a weapon with a player twin now has a row, so a prefab built with the player weapon gets the NPC one, same block type and size (a fixed gun keeps its saved shoot mode). Rows added in #694: `SmallBlockAutocannon`, `LargeAutoCannonTurret`, `LargeFlareLauncher`, `SmallFlareLauncher`, `ARYXCycloneCannon`, `ARYXHydraTurret` and `Missiles_Rockets_SGReloadableLauncher`. The four Reskin turrets the hub list named already had rows. `ARYXFlakTurret` and `MXA_CoilgunL` are gone from GVK_Weapons (the Mammoth and Corvette use `LargeAutoCannonTurret_NPC` and `LargeCalibreTurretType2_NPC`), so they get none.
+
+Prefabs that still hold a player weapon with a row: `LargeInteriorTurret` (46 blocks, 24 prefabs), the two flare launchers (7 blocks, 6 prefabs) and the reskin turrets. Only the flare launchers and the other rows used by no prefab are new; nothing else changes until a group turns the profile on.
+
+The profile is off everywhere: `[//BlockReplacerProfileNames:GVK-Replacer-NPCWeapons]` is commented out in 8 manipulation files. The owner wants it back as a safety net (hub #694, 2026-12-06), first checked on one test group next to the global replacer, the #681 double swap. `GVK-Test-SpawnGroup-NPCWeaponsReplacer` is that group (the NWS Salvage Yard under `GVK-Test-Manipulation-NPCWeapons`); `tests/kharak/scenarios/npc-weapons-replacer.txt` spawns it and reads the swapped blocks, then the weapons' ranges after the production max-range request and again after a save and reload (runbook F7, F8: every weapon at its WeaponCore maximum, none at 0 m). Turning the profile on in production groups is the owner's next step.
+
+## Gaps: no NPC version and no replacer row
+
+| Block (type) | Blocks / prefabs | Where it belongs |
+| --- | --- | --- |
+| `LargeBlockPrototechThruster` (Thrust) | 1 / 1 (NWL High Profile Transport) | Upstream: MES treats thrusters as Atmospheric, Hydrogen or Ion only; Prototech gets its own MES PR (hub #694) |
+| `LargeBlockPrototechBattery`, `SmallBlockPrototechBattery` | 3 + 3 / 3 (Factorum Logistics Facility, Factorum Warship, Scraptown) | GVK replacer or ModAdjuster; too few for an MES concept |
+| `LargeHydrogenEngine`, `SmallHydrogenEngine` | 75 + 2 / 24 | GVK only: MES has no NPC engine |
+| `LargeBlockBatteryBlock`, `...Warfare2`, `...Reskin`, `SmallBlockBatteryBlock`, `...Warfare2`, `...Reskin` | 2,446 / 236 | Upstream NPC definitions first (MES ships only `MES-NPC-Battery-SmallGrid-Small`, reached through `MES-Energy-SmallBatteryToNpcBattery`, 152 blocks); then a GVK replacer |
+| `LargeTurretControlBlock` (TurretControlBlock) | 16 / 9 (SOBA Base 1, Outposts, Battlecruisers, SOBA Freighter) | MES ships `MES-NpcLargeTurretControlBlock` but no replacement profile maps to it: a GVK replacer row now, or an MES profile |
+| `OKIDesignator` (LargeMissileTurret) | 29 / 24 | OKI's own mod; no `_NPC` copy exists, so GVK would have to define one |
+| `GVK_LargeSalvageBeamTurret`, `LargeShipGrinder`, `LargeShipGrinderReskin`, `LargeWarhead`, `SmallWarhead` | 5 + 55 + 35 | None needed: no NPC concept, and the player blocks do what the NPC grid needs |
+| H2 tanks, conveyors, armor, interiors | everywhere | None |
+
+Already covered, so not gaps (the hub's first list was older than MES `8be6d64`): all vanilla reactors including Warfare2 (`GVK-Replacer-ProprietaryReactors`); ion, SciFi Ion, Warfare2 modular, atmospheric, SciFi atmospheric and hydrogen thrusters; the Core Systems `*HydrogenThrustReskin` thrusters and all eight flat atmospheric thrusters (MES#443 is in the clone: `MES-NpcThrusters-Hydro`, `MES-NpcThrusters-Atmo`); every hover subtype in the prefabs (`GVK-Replacer-NPCHovers`).
+
+## NPC definitions older than the vanilla ones
+
+Checked 2026-11 for hub #694: the MES NPC reactor, thruster and turret copies have no `TargetingGroups` (and the NPC interior turret no `HiddenTargetingOptions`), and the older thruster copies no `TieredUpdateTimes`. The game falls back to the type defaults in `TargetGroups.sbc` (Reactor to PowerSystems, Thrust to Propulsion, Turret to Weapons), so it changes nothing today. Radiation is not missing: reactors get it through `EntityContainers.sbc`. A sync of those fields is an MES candidate for the owner (MES#443 offered one); GVK doesn't carry it.
+
+## Profiles a group doesn't apply
+
+Covered is not applied. Besides the weapons profile (above), `GVK-Replacer-ProprietaryReactors` is missing from the Freighter (`GVK-Manipulation-CargoShip-Trader`), PlanetaryCargoShip (Air and Land) and GaalsienCarrierGroup lead manipulations. It changes nothing on the server today: the server's global block replacer (`Config-Grids.xml`, `GlobalBlockReplacerProfiles`) lists the profile, and `[IgnoreGlobalBlockReplacer:true]` in a GVK manipulation profile does nothing, because MES runs the spawn group's own Description as manipulation profile 0, without the tag, and applies the global replacer then (put the tag in the group's Description to opt a group out). Checked in the engine 2026-12-09: the Carrier's and the Land Cargo Cruiser's Warfare2 reactors spawn as `ProprietaryLargeBlockLargeGenerator`. A world without the profile in its global list would leave those groups' reactors as player blocks.
+
+## Keeping it current
+
+A new weapon with a player twin in GVK_Weapons gets its `_NPC` row in the same commit as the block. The unit test `Weapons_replacer_has_a_row_for_every_player_weapon_with_an_NPC_twin` (`WeaponIdTests`) fails when one has none; it reads the deployed GVK_Weapons, so build that mod first.
