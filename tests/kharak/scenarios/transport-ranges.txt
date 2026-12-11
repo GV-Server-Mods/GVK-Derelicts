@@ -22,6 +22,8 @@ until "NTS [COAL] Base" contracts.offered~"Convoy Contract - Sevastopol (Land)" 
 # The contract sends Transport A
 acceptcontract Convoy Contract - Sevastopol (Land) at NTS [COAL] Base
 until "NCS [COAL] Cargo Cruiser" exists=true within=60
+# Hub #694: land transports keep the proprietary NPC reactor via the global replacer (prefab holds LargeBlockLargeGeneratorWarfare2 at 5,7,3)
+expect "NCS [COAL] Cargo Cruiser/@5,7,3" subtype=ProprietaryLargeBlockLargeGenerator
 # MES starts behaviors a while after a fresh load; the max-range action runs 5 s after the behavior starts
 until "NCS [COAL] Cargo Cruiser" npc.actions~WeaponsToMaxRange within=300
 wait 10
