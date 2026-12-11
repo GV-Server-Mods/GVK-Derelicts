@@ -5,8 +5,8 @@ covers:
   - Content/Data/DialogueBanks/*.xml
   - Docs/dialogue/scripts/*
   - tools/Test-Docs.ps1
-checked-against: MES d500922, GVK_Derelicts 68ad95c
-checked: 2026-11-28
+checked-against: MES d500922, GVK_Derelicts f03f159
+checked: 2026-12-10
 ---
 
 # NPC dialogue banks
