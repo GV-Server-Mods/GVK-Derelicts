@@ -12,7 +12,7 @@ The old README notes live here. Note numbers are kept because hub issues and too
 | --- | --- | --- | --- | --- |
 | [Aerial escort refuelling and station hydrogen](aerial-escort-refuel.md) |  | 3 | - | - |
 | [Alliance territory ladder and influence](alliance-territory-ladder.md) | 28, 35, 36 | 2 | - | - |
-| [NPC dialogue banks](dialogue-banks.md) | 37 | 3 | 2026-11-28 | MES d500922, GVK_Derelicts 68ad95c |
+| [NPC dialogue banks](dialogue-banks.md) | 37 | 3 | 2026-12-10 | MES d500922, GVK_Derelicts f03f159 |
 | [Escorts and peer wings](escorts-and-peer-wings.md) | 40, 41 | 5 | 2026-12-05 | - |
 | [Freighter dispatch and supply depots](freighter-dispatch.md) | 45 | 2 | 2026-11-17 | MES d500922 |
 | [Installation terrain rule](installation-terrain.md) | 48 | 2 | 2026-11-08 | MES d500922 |
@@ -21,7 +21,7 @@ The old README notes live here. Note numbers are kept because hub issues and too
 | [How NPC relations are read](npc-relations.md) | 47 | 1 | 2026-11-11 | MES 49b3380 |
 | [Parent leash](parent-leash.md) | 46 | 3 | - | MES d500922 |
 | [COALITION prefab paint (S'jet palette)](prefab-paint.md) |  | 1 | 2026-11-28 | - |
-| [Prefab suspensions and tracks](prefab-tracks.md) |  | 1 | 2026-11-25 | - |
+| [Prefab suspensions and tracks](prefab-tracks.md) |  | 1 | 2026-12-09 | - |
 | [Preset alliance bases](preset-bases.md) | 30 | 3 | 2026-11-25 | MES d500922 |
 | [Server build requirements (MES release)](server-build-requirements.md) | 43 | 3 | 2026-11-09 | MES a1895d9 |
 | [Wreck prefabs and vanilla encounters](wreck-prefabs.md) | 38, 39 | 8 | 2026-12-07 | MES 13bcb1d |
