@@ -5,7 +5,7 @@ covers:
   - Content/Data/Encounters/Test/GVK-Test-SpawnGroups.sbc
   - tests/GVKDerelicts.Tests/WeaponIdTests.cs
 checked-against: MES 8be6d64
-checked: 2026-12-09
+checked: 2026-12-10
 ---
 
 # NPC block coverage
@@ -16,9 +16,9 @@ Which blocks in `Content/Data/Prefabs` MES or GVK swap for an NPC version when a
 
 Every `_NPC` block GVK_Weapons defines for a weapon with a player twin now has a row, so a prefab built with the player weapon gets the NPC one, same block type and size (a fixed gun keeps its saved shoot mode). Rows added in #694: `SmallBlockAutocannon`, `LargeAutoCannonTurret`, `LargeFlareLauncher`, `SmallFlareLauncher`, `ARYXCycloneCannon`, `ARYXHydraTurret` and `Missiles_Rockets_SGReloadableLauncher`. The four Reskin turrets the hub list named already had rows. `ARYXFlakTurret` and `MXA_CoilgunL` are gone from GVK_Weapons (the Mammoth and Corvette use `LargeAutoCannonTurret_NPC` and `LargeCalibreTurretType2_NPC`), so they get none.
 
-Prefabs that still hold a player weapon with a row: `LargeInteriorTurret` (46 blocks, 24 prefabs), the two flare launchers (7 blocks, 6 prefabs) and the reskin turrets. Only the flare launchers and the other rows used by no prefab are new; nothing else changes until a group turns the profile on.
+Prefabs that still hold a player weapon with a row: `LargeInteriorTurret` (46 blocks, 24 prefabs), the two flare launchers (7 blocks, 6 prefabs) and the reskin turrets.
 
-The profile is off everywhere: `[//BlockReplacerProfileNames:GVK-Replacer-NPCWeapons]` is commented out in 8 manipulation files. The owner wants it back as a safety net (hub #694, 2026-12-06), first checked on one test group next to the global replacer, the #681 double swap. `GVK-Test-SpawnGroup-NPCWeaponsReplacer` is that group (the NWS Salvage Yard under `GVK-Test-Manipulation-NPCWeapons`); `tests/kharak/scenarios/npc-weapons-replacer.txt` spawns it and reads the swapped blocks, then the weapons' ranges after the production max-range request and again after a save and reload (runbook F7, F8: every weapon at its WeaponCore maximum, none at 0 m). Turning the profile on in production groups is the owner's next step.
+The profile is now on in all 8 production manipulation files (owner, 2026-12-10), so production NPC grids spawn with the `_NPC` versions. `GVK-Test-SpawnGroup-NPCWeaponsReplacer` (the NWS Salvage Yard under `GVK-Test-Manipulation-NPCWeapons`) and `tests/kharak/scenarios/npc-weapons-replacer.txt` check both the test group and a production group for the swapped blocks, then the weapons' ranges after the production max-range request and again after a save and reload (runbook F7, F8: every weapon at its WeaponCore maximum, none at 0 m).
 
 ## Gaps: no NPC version and no replacer row
 
@@ -41,7 +41,7 @@ Checked 2026-11 for hub #694: the MES NPC reactor, thruster and turret copies ha
 
 ## Profiles a group doesn't apply
 
-Covered is not applied. Besides the weapons profile (above), `GVK-Replacer-ProprietaryReactors` is missing from the Freighter (`GVK-Manipulation-CargoShip-Trader`), PlanetaryCargoShip (Air and Land) and GaalsienCarrierGroup lead manipulations. It changes nothing on the server today: the server's global block replacer (`Config-Grids.xml`, `GlobalBlockReplacerProfiles`) lists the profile, and `[IgnoreGlobalBlockReplacer:true]` in a GVK manipulation profile does nothing, because MES runs the spawn group's own Description as manipulation profile 0, without the tag, and applies the global replacer then (put the tag in the group's Description to opt a group out). Checked in the engine 2026-12-09: the Carrier's and the Land Cargo Cruiser's Warfare2 reactors spawn as `ProprietaryLargeBlockLargeGenerator`. A world without the profile in its global list would leave those groups' reactors as player blocks.
+Covered is not applied. `GVK-Replacer-ProprietaryReactors` is missing from the Freighter (`GVK-Manipulation-CargoShip-Trader`), PlanetaryCargoShip (Air and Land) and GaalsienCarrierGroup lead manipulations. It changes nothing on the server today: the server's global block replacer (`Config-Grids.xml`, `GlobalBlockReplacerProfiles`) lists the profile, and `[IgnoreGlobalBlockReplacer:true]` in a GVK manipulation profile does nothing, because MES runs the spawn group's own Description as manipulation profile 0, without the tag, and applies the global replacer then (put the tag in the group's Description to opt a group out). The dead `[IgnoreGlobalBlockReplacer:true]` in `GVK-PlanetaryCargoShip-Land-Manipulation` (Coalition Transport A, Double Transport A and Transport B) was deleted (owner, 2026-12-10: land transports keep their NPC reactors and thrusters). Checked in the engine: the Carrier's and the Land Cargo Cruiser's Warfare2 reactors spawn as `ProprietaryLargeBlockLargeGenerator`. A world without the profile in its global list would leave those groups' reactors as player blocks.
 
 ## Keeping it current
 

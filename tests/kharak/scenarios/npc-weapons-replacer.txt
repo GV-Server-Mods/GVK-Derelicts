@@ -1,9 +1,8 @@
 # Hub #694 (GVK-Settings#694): GVK-Replacer-NPCWeapons swaps the player weapons a prefab still holds for their GVK_Weapons _NPC copies.
-# The replacer is off in every production group (the owner turns it on after this test, the #681 double-swap check, F8 below), so this
-# runs on the test group GVK-Test-SpawnGroup-NPCWeaponsReplacer: the NWS Salvage Yard, which holds one player LargeFlareLauncher at
-# cell -2,3,1, under GVK-Test-Manipulation-NPCWeapons with the global block replacer on. A row added in #694 (LargeFlareLauncher ->
-# LargeFlareLauncher_NPC, same block type) must have swapped it, and a row that was already there (the Salvage Yard's turrets) must
-# still swap (its LargeInteriorTurret at cell 4,2,-2). The first spawn is the bare prefab, so the test cannot pass by the prefab already holding the NPC block.
+# The replacer is now on in all 8 production manipulation files. This checks both the test group (GVK-Test-SpawnGroup-NPCWeaponsReplacer)
+# and a production group (GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Salvage Yard): the NWS Salvage Yard holds one player
+# LargeFlareLauncher at cell -2,3,1 and one player LargeInteriorTurret at cell 4,2,-2. The first spawn is the bare prefab, so the test
+# cannot pass by the prefab already holding the NPC block.
 set world FoodConsumptionRate=0
 set player food=100
 chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
@@ -33,4 +32,32 @@ reload
 expect Yard exists=true
 wait 30
 expect Yard weapons>0 ranges.short=none
+removeall NWS
+
+# Production group check (hub #694 round 3): GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Salvage Yard uses
+# GVK-PlanetaryInstallation-Small-Manipulation (swap on) and GVK-PlanetaryInstallation-Small-Behavior (WeaponsToMaxRange).
+# Dereliction damages its weapons on spawn, so weld them back after WeaponsToMaxRange fires and check full range before and after reload.
+move player 53716,25400,12153
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Salvage Yard
+until "NWS Salvage Yard" exists=true within=60
+rename NWS Salvage Yard as ProdYard
+wait 10
+expect "ProdYard/@-2,3,1" subtype=LargeFlareLauncher_NPC
+expect "ProdYard/@-2,3,1" type=SmallMissileLauncher
+expect "ProdYard/@4,2,-2" subtype=LargeInteriorTurret_NPC
+until ProdYard npc.actions~WeaponsToMaxRange within=120
+set world GameMode=Creative
+construct "ProdYard/@-2,3,1" weld amount=1000000
+construct "ProdYard/@4,2,-2" weld amount=1000000
+construct "ProdYard/@2,5,4" weld amount=1000000
+construct "ProdYard/@4,3,2" weld amount=1000000
+set world GameMode=Survival
+wait 15
+expect ProdYard weapons>0 ranges.short=none
+save
+reload
+expect ProdYard exists=true
+wait 30
+expect ProdYard weapons>0 ranges.short=none
 removeall NWS
