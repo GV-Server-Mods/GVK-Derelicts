@@ -11,7 +11,7 @@ covers:
   - Content/Data/Encounters/PlanetaryInstallation/GVK-PlanetaryInstallation-Large-SpawnGroup.sbc
   - tools/Strip-WreckContainerTypes.py
 checked-against: MES 13bcb1d
-checked: 2026-12-07
+checked: 2026-12-13
 ---
 
 # Wreck prefabs and vanilla encounters
@@ -28,6 +28,7 @@ Wreck prefab checklist (Small `NWS` / Medium `NWM`; checked against MES `13bcb1d
 - **Adding containers:** swap a 1x1x1 block for a small cargo container in place (same size only, never remove blocks). Order: remaining conveyor shapes and AI blocks, then timers, event controllers, turret controllers, gyros (keep 1) and reactors (keep 1), batteries last (keep 2). Never swap `MA_Buster_Conveyor`; it holds turrets.
 - **RivalAI block:** needs a Remote Control, a `LargeBlockCockpitSeat`/`LargeBlockCockpitIndustrial`, or a flight AI block (the last two are swapped in by `GVK-Replacer-LargeCockpitToRivalAI`). Without one the wreck behavior is never applied.
 - **Pieces of a multi-part Large wreck (GVK-Settings#727):** a wreck of several prefabs (Skywarden, Odin, Crusader, EVE Tempest, Land_Carrier) spawns each piece as its own grid, not a subgrid. MES's `DespawnGrid()` removes only the grids linked to the one running the behavior (`DespawnSystem.cs`), so a piece with no behavior stays behind after a KOTH, Zone 0 or player-distance despawn. Every piece after the main one therefore sets `<Behaviour>GVK-PlanetaryInstallation-Large-Behavior-Chunk</Behaviour>`: Passive, the same 1 h / 6 km player-distance timer as the main piece, `DespawnInZ0` and `DespawnInKOTH`, and the main piece's `[WeaponSystem:GVK-Universal-Weapons-All]` (Passive's fallback, `MES-Weapons-GenericPassive`, refills a dry turret only 10 times; the main piece's profile never stops), and nothing else (no target, chat or leash; no `RemoteControlCode`, which is the main piece's one-at-a-time lock). Turret range is set per piece at spawn by the weapon randomizer, not by the behavior, so it matches. Each piece needs its own RivalAI block, so `NWL Odin Front`, `NWL Odin Port Wing` and `NWL Land Carrier Front` had an enclosed 1x1x1 gyro swapped for a `LargeBlockRemoteControl` (same cell, orientation and colour, no block removed). A new piece follows the same two steps. `tools/Test-Docs.ps1` flags an installation spawn group prefab with no `<Behaviour>`, or one whose prefab has no block to run it from; `tests/GVKDerelicts.Tests/LargeWreckPiecesTests.cs` checks the same for the Large file, and `tests/kharak/scenarios/wreck-pieces-koth.txt` and `wreck-pieces-zone0.txt` despawn every piece of each wreck in a zone.
+- **Weapons:** since 2026-12-10 the installation manipulation profiles apply `GVK-Replacer-NPCWeapons`, so a wreck spawns with the `_NPC` versions of any player weapon on its prefab (hub #694; `npc-block-coverage.md`).
 - **Beacon:** required for a planetary installation; range 5 km Small, 30 km Medium, no HUD text. Antennas off, welders and projectors off, projector blueprints removed.
 - **Placement:** vehicles use the `Wreck` spawn conditions (random rotation), buildings the `Building` ones (none).
 - **Names:** the file name, prefab `Subtype`, main grid `DisplayName` and the spawn group's `<Prefab SubtypeId>` all match.

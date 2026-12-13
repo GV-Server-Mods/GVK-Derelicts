@@ -5,7 +5,7 @@ covers:
   - Content/Data/Encounters/Test/GVK-Test-SpawnGroups.sbc
   - tests/GVKDerelicts.Tests/WeaponIdTests.cs
 checked-against: MES 8be6d64
-checked: 2026-12-10
+checked: 2026-12-13
 ---
 
 # NPC block coverage
