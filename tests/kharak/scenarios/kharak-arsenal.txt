@@ -11,12 +11,20 @@ expect def:LargeMissileTurret/KharakArsenal_SentinelTurret DisplayName="*Gatling
 expect def:LargeMissileTurret/KharakArsenal_SentinelTurret Components="SteelPlatex78, PrototechMachineryx3, Constructionx470, SmallTubex93, Motorx130, Computerx160, MetalGridx240, SteelPlatex240"
 # BuildTimeSeconds 81: the game welds MaxIntegrity / 81 per second (setk prints it rounded)
 expect def:LargeMissileTurret/KharakArsenal_SentinelTurret MaxIntegrity=59858 IntegrityPointsPerSec=739
-# The legacy block: hidden, Kharak's name and parts, the same weld time
-expect def:LargeMissileTurret/SentinelTurret DisplayName="*Gatling* Sentinel Turret" GuiVisible=false
+# The G menu (hub #869, runbook G22). The text search lists every Public block whose name matches, whatever its GuiVisible or
+# variant group, so a search for "sentinel" must find the player block only: the legacy block is not Public and is not named
+# Sentinel, the NPC block is not Public. gmenu-search, gmenu-tab, in-group: tests/kharak/commands/WeaponParts.cs.
+gmenu-search 1 sentinel
+# The player Sentinel sits in the Gatlings variant group and in no tab of its own: a tab draws every listed block as an icon
+in-group KharakArsenal_SentinelTurret GVK_Ballistics_Gatlings
+gmenu-tab Section1_Position1_LargeBlocks LargeMissileTurret/KharakArsenal_SentinelTurret absent
+gmenu-tab Section1_Position3_Weapons LargeMissileTurret/KharakArsenal_SentinelTurret absent
+# The legacy block: not Public (no search lists it), Kharak's parts, the same weld time. Its name leaves out "Sentinel".
+expect def:LargeMissileTurret/SentinelTurret DisplayName="*Gatling* Legacy Turret" GuiVisible=false Public=false
 expect def:LargeMissileTurret/SentinelTurret Components="SteelPlatex78, PrototechMachineryx3, Constructionx470, SmallTubex93, Motorx130, Computerx160, MetalGridx240, SteelPlatex240"
 expect def:LargeMissileTurret/SentinelTurret MaxIntegrity=59858 IntegrityPointsPerSec=739
 # The NPC block as before: Prototech that grinds to scrap
-expect def:LargeMissileTurret/KharakArsenal_SentinelTurret_NPC DisplayName="*NPC-Gatling* Sentinel Turret" GuiVisible=false
+expect def:LargeMissileTurret/KharakArsenal_SentinelTurret_NPC DisplayName="*NPC-Gatling* Sentinel Turret" GuiVisible=false Public=false
 expect def:LargeMissileTurret/KharakArsenal_SentinelTurret_NPC Components="SteelPlatex78, PrototechMachineryx3, Constructionx470, SmallTubex93, Motorx130, Computerx160, MetalGridx240, SteelPlatex240"
 
 build p LargeBlockBatteryBlock LargeMissileTurret/KharakArsenal_SentinelTurret at=here+0,30,0 station

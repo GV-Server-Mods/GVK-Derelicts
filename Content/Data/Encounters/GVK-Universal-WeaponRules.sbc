@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<EntityComponents>
+		<!-- The NPC Sentinel is not Public, so no G-menu search lists it (the game's text search ignores GuiVisible; hub
+		     GVK-Settings#869). MES's weapon randomizer skips non-Public weapons unless a rule allows them (WeaponRandomizer.cs). -->
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-WeaponRule-SentinelNPC</SubtypeId>
+			</Id>
+			<Description>
+			[MES Weapon Mod Rules]
+			[WeaponBlock:MyObjectBuilder_LargeMissileTurret/KharakArsenal_SentinelTurret_NPC]
+			[AllowIfNonPublic:true]
+			</Description>
+		</EntityComponent>
+	</EntityComponents>
+</Definitions>

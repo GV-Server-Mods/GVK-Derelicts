@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Sandbox.Definitions;
 using Sandbox.ModAPI;
 using VRage.Game.Components;
 
@@ -52,6 +53,50 @@ namespace GVKDerelicts.Tests
 					var def = block.SlimBlock.BlockDefinition;
 					return def.Context == null || def.Context.IsBaseGame ? "game" : def.Context.ModName;
 				});
+
+			// The G menu's text search (MyGuiScreenToolbarConfigBase.AddCubeDefinitionsToBlocks, MySearchByStringCondition): one icon per
+			// BlockPairName that has a Public, enabled block whose name holds every word. GuiVisible and variant groups are not checked.
+			On("gmenu-search", "gmenu-search <icons> <word>...", "fails unless the G menu's text search for the words draws exactly that many icons (hub GVK-Settings#869)", words =>
+			{
+				int expected = int.Parse(words[0]);
+				var terms = words.Skip(1).ToList();
+				var icons = new Dictionary<string, string>();
+				foreach (var def in MyDefinitionManager.Static.GetAllDefinitions().OfType<MyCubeBlockDefinition>())
+				{
+					var name = def.DisplayNameText;
+					if (!def.Public || !def.Enabled || name == null || !terms.All(t => name.IndexOf(t, StringComparison.OrdinalIgnoreCase) >= 0))
+						continue;
+					var key = string.IsNullOrEmpty(def.BlockPairName) ? def.Id.ToString() : def.BlockPairName;
+					icons[key] = def.Id.SubtypeName + " \"" + name + "\"";
+				}
+				var found = string.Join("; ", icons.Values.OrderBy(v => v));
+				if (icons.Count != expected)
+					throw new Exception("search \"" + string.Join(" ", terms) + "\" draws " + icons.Count + " icons, not " + expected + ": " + found);
+				return icons.Count + " icon(s): " + found;
+			});
+
+			// A tab draws every listed block as its own icon (StrictSearch), so a block in a variant group must not be listed
+			On("gmenu-tab", "gmenu-tab <tab name> <TypeId/SubtypeId> <listed|absent>", "fails unless the tab lists (or leaves out) the block", words =>
+			{
+				MyGuiBlockCategoryDefinition tab;
+				if (!MyDefinitionManager.Static.GetCategories().TryGetValue(words[0], out tab))
+					throw new Exception("no tab " + words[0]);
+				bool listed = tab.ItemIds.Contains(words[1]);
+				if (listed != (words[2] == "listed"))
+					throw new Exception("tab " + words[0] + (listed ? " lists " : " does not list ") + words[1]);
+				return "tab " + words[0] + (listed ? " lists " : " leaves out ") + words[1];
+			});
+
+			On("in-group", "in-group <subtype> <variant group>", "fails unless the block is in that variant group, as the game resolved it", words =>
+			{
+				var def = MyDefinitionManager.Static.GetAllDefinitions().OfType<MyCubeBlockDefinition>().FirstOrDefault(d => d.Id.SubtypeName == words[0]);
+				if (def == null)
+					throw new Exception("no block definition " + words[0]);
+				var group = def.BlockVariantsGroup == null ? "none" : def.BlockVariantsGroup.Id.SubtypeName;
+				if (group != words[1])
+					throw new Exception(words[0] + " is in variant group " + group + ", not " + words[1]);
+				return words[0] + " is in " + group;
+			});
 		}
 	}
 }
