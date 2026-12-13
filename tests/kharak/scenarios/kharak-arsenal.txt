@@ -16,23 +16,23 @@ expect def:LargeMissileTurret/SentinelTurret DisplayName="*Gatling* Sentinel Tur
 expect def:LargeMissileTurret/SentinelTurret Components="SteelPlatex78, PrototechMachineryx3, Constructionx470, SmallTubex93, Motorx130, Computerx160, MetalGridx240, SteelPlatex240"
 expect def:LargeMissileTurret/SentinelTurret MaxIntegrity=59858 IntegrityPointsPerSec=739
 # The NPC block as before: Prototech that grinds to scrap
-expect def:LargeMissileTurret/SentinelTurret_NPC DisplayName="*NPC-Gatling* Sentinel Turret" GuiVisible=false
-expect def:LargeMissileTurret/SentinelTurret_NPC Components="SteelPlatex78, PrototechMachineryx3, Constructionx470, SmallTubex93, Motorx130, Computerx160, MetalGridx240, SteelPlatex240"
+expect def:LargeMissileTurret/KharakArsenal_SentinelTurret_NPC DisplayName="*NPC-Gatling* Sentinel Turret" GuiVisible=false
+expect def:LargeMissileTurret/KharakArsenal_SentinelTurret_NPC Components="SteelPlatex78, PrototechMachineryx3, Constructionx470, SmallTubex93, Motorx130, Computerx160, MetalGridx240, SteelPlatex240"
 
 build p LargeBlockBatteryBlock LargeMissileTurret/KharakArsenal_SentinelTurret at=here+0,30,0 station
 build l LargeBlockBatteryBlock LargeMissileTurret/SentinelTurret at=here+30,30,0 station
-build n LargeBlockBatteryBlock LargeMissileTurret/SentinelTurret_NPC at=here+60,30,0 station
+build n LargeBlockBatteryBlock LargeMissileTurret/KharakArsenal_SentinelTurret_NPC at=here+60,30,0 station
 until p/Battery working=true within=5
 until l/Battery working=true within=5
 until n/Battery working=true within=5
 # Each block is registered once under its own id, by the mod that defines it
 expect p/KharakArsenal_SentinelTurret def.mod~Kharak-Arsenal wc.parts="Sentinel Turret"
 expect l/SentinelTurret def.mod~GVK_Weapons wc.parts="Sentinel Turret"
-expect n/SentinelTurret_NPC def.mod~GVK_Weapons wc.parts="Sentinel Turret"
+expect n/KharakArsenal_SentinelTurret_NPC def.mod~GVK_Weapons wc.parts="Sentinel Turret"
 # WeaponCore runs all three turrets, the old block on its grid included: their WC_ controls exist only then
 until p/KharakArsenal_SentinelTurret WC_Grids=true within=10
 until l/SentinelTurret WC_Grids=true within=10
-until n/SentinelTurret_NPC WC_Grids=true within=10
+until n/KharakArsenal_SentinelTurret_NPC WC_Grids=true within=10
 remove p
 remove l
 remove n
