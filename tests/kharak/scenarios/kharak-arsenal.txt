@@ -1,0 +1,27 @@
+# Hub GVK-Settings#864: the player Sentinel moved to Kharak Arsenal (the public weapons mod). On the Kharak mod set it is
+# Kharak Arsenal's block with GVK_Settings' ModAdjuster patch on (CubeBlocks_KharakArsenal.xml: Kharak's Prototech parts,
+# weld time, name and G-menu); the NPC Sentinel is still GVK_Weapons' block, unchanged. Both are one WeaponCore weapon,
+# "Sentinel Turret" (wc.parts and def.mod: tests/kharak/commands/WeaponParts.cs).
+# Both weapon mods load with no definition errors or warnings about the moved block or its shared sounds and particles
+expect world def.errors=none def.warnings!~Sentinel def.warnings!~Kharak-Arsenal def.warnings!~Duplicate
+# The player block: Kharak's name, parts and weld time, and hidden from the vanilla tabs (GVK_Weapons' Gatlings group shows it).
+# The game leaves GuiVisible out of a definition when it is true, so reading it fails if the patch did not set it.
+expect def:LargeMissileTurret/SentinelTurret DisplayName="*Gatling* Sentinel Turret" GuiVisible=false
+expect def:LargeMissileTurret/SentinelTurret Components="SteelPlatex78, PrototechMachineryx3, Constructionx470, SmallTubex93, Motorx130, Computerx160, MetalGridx240, SteelPlatex240"
+# BuildTimeSeconds 81: the game welds MaxIntegrity / 81 per second (setk prints it rounded)
+expect def:LargeMissileTurret/SentinelTurret MaxIntegrity=59858 IntegrityPointsPerSec=739
+# The NPC block as before: Prototech that grinds to scrap
+expect def:LargeMissileTurret/SentinelTurret_NPC DisplayName="*NPC-Gatling* Sentinel Turret" GuiVisible=false
+expect def:LargeMissileTurret/SentinelTurret_NPC Components="SteelPlatex78, PrototechMachineryx3, Constructionx470, SmallTubex93, Motorx130, Computerx160, MetalGridx240, SteelPlatex240"
+
+build p LargeBlockBatteryBlock LargeMissileTurret/SentinelTurret at=here+0,30,0 station
+build n LargeBlockBatteryBlock LargeMissileTurret/SentinelTurret_NPC at=here+30,30,0 station
+until p/Battery working=true within=5
+until n/Battery working=true within=5
+expect p/SentinelTurret def.mod~Kharak-Arsenal wc.parts="Sentinel Turret"
+expect n/SentinelTurret_NPC def.mod~GVK_Weapons wc.parts="Sentinel Turret"
+# WeaponCore runs both turrets: their WC_ controls exist only then
+until p/SentinelTurret WC_Grids=true within=10
+until n/SentinelTurret_NPC WC_Grids=true within=10
+remove p
+remove n

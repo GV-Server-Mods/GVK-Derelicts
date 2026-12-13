@@ -5,10 +5,11 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Xunit;
 
-// Every weapon a prefab places or MES content names must be a block GVK_Weapons defines, under the TypeId it defines.
+// Every weapon a prefab places or MES content names must be a block a GVK weapon mod defines, under the TypeId it defines.
 // A prefab block whose TypeId/SubtypeId pair has no definition passes MES's manipulations untouched, and the game then
 // swaps in the definition with the same subtype and drops the block's name (GVK-Settings#674); a subtype with no
-// definition at all spawns as a hole. GVK_Weapons is read from the copy setk.ini loads (its [mods] extra entry).
+// definition at all spawns as a hole. The weapon mods are GVK_Weapons and Kharak Arsenal (the public weapons mod with the
+// player weapons that left GVK_Weapons, GVK-Settings#864), read from the copies setk.ini loads (its [mods] extra entries).
 namespace GVKDerelicts.Tests
 {
     public class WeaponIdTests
@@ -40,24 +41,26 @@ namespace GVKDerelicts.Tests
             throw new InvalidOperationException("setk.ini not found above " + AppContext.BaseDirectory);
         }
 
-        static string WeaponsData()
+        static readonly string[] WeaponMods = { "GVK_Weapons", "Kharak-Arsenal" };
+
+        static string WeaponsData(string mod)
         {
             var ini = File.ReadAllText(Path.Combine(Root, "setk.ini"));
-            var m = Regex.Match(ini, @"GVK_Weapons=([^,;\r\n]+)");
-            Assert.True(m.Success, "setk.ini [mods] extra has no GVK_Weapons entry");
+            var m = Regex.Match(ini, @"\b" + Regex.Escape(mod) + @"=([^,;\r\n]+)");
+            Assert.True(m.Success, "setk.ini [mods] extra has no " + mod + " entry");
             var data = Path.GetFullPath(Path.Combine(Root, m.Groups[1].Value.Trim(), "Data"));
-            Assert.True(Directory.Exists(data), "GVK_Weapons not found at " + data + ": build and deploy GVK_Weapons first");
+            Assert.True(Directory.Exists(data), mod + " not found at " + data + ": build and deploy " + mod + " first");
             return data;
         }
 
-        // TypeId/SubtypeId pairs GVK_Weapons defines, and the TypeIds each of its subtypes is defined under. A definition
+        // TypeId/SubtypeId pairs the weapon mods define, and the TypeIds each of their subtypes is defined under. A definition
         // with Enabled="false" turns a vanilla block off (the vanilla Warhead, now a ConveyorSorter), so it does not count.
         static readonly Lazy<(HashSet<string> Ids, Dictionary<string, HashSet<string>> TypesBySubtype)> Weapons =
             new Lazy<(HashSet<string>, Dictionary<string, HashSet<string>>)>(() =>
             {
                 var ids = new HashSet<string>();
                 var bySubtype = new Dictionary<string, HashSet<string>>();
-                foreach (var file in Directory.EnumerateFiles(WeaponsData(), "*.sbc", SearchOption.AllDirectories))
+                foreach (var file in WeaponMods.SelectMany(mod => Directory.EnumerateFiles(WeaponsData(mod), "*.sbc", SearchOption.AllDirectories)))
                     foreach (Match m in DefinitionId.Matches(File.ReadAllText(file)))
                     {
                         if (Regex.IsMatch(m.Groups[1].Value, @"Enabled\s*=\s*""false""", RegexOptions.IgnoreCase))
@@ -80,11 +83,11 @@ namespace GVKDerelicts.Tests
             // Vanilla base blocks share the empty subtype across TypeIds, so only named subtypes can be under the wrong one.
             if (subtype.Length > 0 && bySubtype.TryGetValue(subtype, out var types))
                 return id + " should be " + string.Join(" or ", types.OrderBy(t => t)) + "/" + subtype;
-            return GunTypes.Contains(type) ? id + " is not in GVK_Weapons" : null;
+            return GunTypes.Contains(type) ? id + " is not in GVK_Weapons or Kharak Arsenal" : null;
         }
 
         [Fact]
-        public void Prefab_weapons_are_GVK_Weapons_blocks()
+        public void Prefab_weapons_are_GVK_weapon_mod_blocks()
         {
             var problems = new SortedSet<string>();
             foreach (var file in Directory.EnumerateFiles(Path.Combine(Root, "Content", "Data", "Prefabs"), "*.sbc"))
@@ -98,7 +101,7 @@ namespace GVKDerelicts.Tests
         }
 
         [Fact]
-        public void Mes_content_names_weapons_by_their_GVK_Weapons_ids()
+        public void Mes_content_names_weapons_by_their_weapon_mod_ids()
         {
             var problems = new SortedSet<string>();
             foreach (var file in Directory.EnumerateFiles(Path.Combine(Root, "Content", "Data", "Encounters"), "*.sbc", SearchOption.AllDirectories))
