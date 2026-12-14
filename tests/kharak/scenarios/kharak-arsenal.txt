@@ -12,9 +12,10 @@ expect def:LargeMissileTurret/KharakArsenal_SentinelTurret Components="SteelPlat
 # BuildTimeSeconds 81: the game welds MaxIntegrity / 81 per second (setk prints it rounded)
 expect def:LargeMissileTurret/KharakArsenal_SentinelTurret MaxIntegrity=59858 IntegrityPointsPerSec=739
 # The G menu (hub #869, runbook G22). The text search lists every Public block whose name matches, whatever its GuiVisible or
-# variant group, so a search for "sentinel" must find the player block only: the legacy block is not Public and is not named
-# Sentinel, the NPC block is not Public. gmenu-search, gmenu-tab, in-group: tests/kharak/commands/WeaponParts.cs.
-gmenu-search 1 sentinel
+# variant group, so a search for "sentinel" finds the player block and the NPC block (every _NPC gun stays Public: Block
+# Restrictions bans it for players) and not the legacy block, which is not Public and not named Sentinel.
+# gmenu-search, gmenu-tab, in-group: tests/kharak/commands/WeaponParts.cs.
+gmenu-search 2 sentinel
 # The player Sentinel sits in the Gatlings variant group and in no tab of its own: a tab draws every listed block as an icon
 in-group KharakArsenal_SentinelTurret GVK_Ballistics_Gatlings
 gmenu-tab Section1_Position1_LargeBlocks LargeMissileTurret/KharakArsenal_SentinelTurret absent
@@ -24,7 +25,7 @@ expect def:LargeMissileTurret/SentinelTurret DisplayName="*Gatling* Legacy Turre
 expect def:LargeMissileTurret/SentinelTurret Components="SteelPlatex78, PrototechMachineryx3, Constructionx470, SmallTubex93, Motorx130, Computerx160, MetalGridx240, SteelPlatex240"
 expect def:LargeMissileTurret/SentinelTurret MaxIntegrity=59858 IntegrityPointsPerSec=739
 # The NPC block as before: Prototech that grinds to scrap
-expect def:LargeMissileTurret/KharakArsenal_SentinelTurret_NPC DisplayName="*NPC-Gatling* Sentinel Turret" GuiVisible=false Public=false
+expect def:LargeMissileTurret/KharakArsenal_SentinelTurret_NPC DisplayName="*NPC-Gatling* Sentinel Turret" GuiVisible=false
 expect def:LargeMissileTurret/KharakArsenal_SentinelTurret_NPC Components="SteelPlatex78, PrototechMachineryx3, Constructionx470, SmallTubex93, Motorx130, Computerx160, MetalGridx240, SteelPlatex240"
 
 build p LargeBlockBatteryBlock LargeMissileTurret/KharakArsenal_SentinelTurret at=here+0,30,0 station
