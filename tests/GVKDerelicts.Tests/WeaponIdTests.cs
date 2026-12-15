@@ -139,6 +139,10 @@ namespace GVKDerelicts.Tests
                 string player = type + "/" + subtype.Substring(0, subtype.Length - 4);
                 if (!Weapons.Value.Ids.Contains(player))
                     continue;
+                // The hidden legacy Sentinel (GVK_Weapons) is only for players' own old grids and blueprints; no prefab holds it
+                // and the replacer has no row for it (hub GVK-Settings#869, owner: no backwards compatibility for NPC content).
+                if (player == "LargeMissileTurret/SentinelTurret")
+                    continue;
                 if (!rows.TryGetValue(player, out var target))
                     problems.Add(player + " has no row, its twin is " + id);
                 else if (target != id && !target.EndsWith("_NPC", StringComparison.Ordinal))

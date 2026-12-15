@@ -1,27 +1,47 @@
-# Hub GVK-Settings#864: the player Sentinel moved to Kharak Arsenal (the public weapons mod). On the Kharak mod set it is
-# Kharak Arsenal's block with GVK_Settings' ModAdjuster patch on (CubeBlocks_KharakArsenal.xml: Kharak's Prototech parts,
-# weld time, name and G-menu); the NPC Sentinel is still GVK_Weapons' block, unchanged. Both are one WeaponCore weapon,
-# "Sentinel Turret" (wc.parts and def.mod: tests/kharak/commands/WeaponParts.cs).
-# Both weapon mods load with no definition errors or warnings about the moved block or its shared sounds and particles
+# Hub GVK-Settings#864, #869: the player Sentinel is Kharak Arsenal's KharakArsenal_SentinelTurret (the public weapons mod) with
+# GVK_Settings' ModAdjuster patch on (CubeBlocks_KharakArsenal.xml: Kharak's Prototech parts, weld time, name and G-menu).
+# GVK_Weapons keeps the NPC Sentinel and a hidden legacy SentinelTurret, the id Kharak grids and blueprints placed before the
+# rename, with Kharak's parts and name; both ids are mounted on the NPC Sentinel's WeaponCore definition. All three are one
+# WeaponCore weapon, "Sentinel Turret" (wc.parts and def.mod: tests/kharak/commands/WeaponParts.cs).
+# Both weapon mods load with no definition errors or warnings about the Sentinel blocks or the shared sounds and particles
 expect world def.errors=none def.warnings!~Sentinel def.warnings!~Kharak-Arsenal def.warnings!~Duplicate
 # The player block: Kharak's name, parts and weld time, and hidden from the vanilla tabs (GVK_Weapons' Gatlings group shows it).
 # The game leaves GuiVisible out of a definition when it is true, so reading it fails if the patch did not set it.
-expect def:LargeMissileTurret/SentinelTurret DisplayName="*Gatling* Sentinel Turret" GuiVisible=false
-expect def:LargeMissileTurret/SentinelTurret Components="SteelPlatex78, PrototechMachineryx3, Constructionx470, SmallTubex93, Motorx130, Computerx160, MetalGridx240, SteelPlatex240"
+expect def:LargeMissileTurret/KharakArsenal_SentinelTurret DisplayName="*Gatling* Sentinel Turret" GuiVisible=false
+expect def:LargeMissileTurret/KharakArsenal_SentinelTurret Components="SteelPlatex78, PrototechMachineryx3, Constructionx470, SmallTubex93, Motorx130, Computerx160, MetalGridx240, SteelPlatex240"
 # BuildTimeSeconds 81: the game welds MaxIntegrity / 81 per second (setk prints it rounded)
+expect def:LargeMissileTurret/KharakArsenal_SentinelTurret MaxIntegrity=59858 IntegrityPointsPerSec=739
+# The G menu (hub #869, runbook G22). The text search lists every Public block whose name matches, whatever its GuiVisible or
+# variant group, so a search for "sentinel" finds the player block and the NPC block (every _NPC gun stays Public: Block
+# Restrictions bans it for players) and not the legacy block, which is not Public and not named Sentinel.
+# gmenu-search, gmenu-tab, in-group: tests/kharak/commands/WeaponParts.cs.
+gmenu-search 2 sentinel
+# The player Sentinel sits in the Gatlings variant group and in no tab of its own: a tab draws every listed block as an icon
+in-group KharakArsenal_SentinelTurret GVK_Ballistics_Gatlings
+gmenu-tab Section1_Position1_LargeBlocks LargeMissileTurret/KharakArsenal_SentinelTurret absent
+gmenu-tab Section1_Position3_Weapons LargeMissileTurret/KharakArsenal_SentinelTurret absent
+# The legacy block: not Public (no search lists it), Kharak's parts, the same weld time. Its name leaves out "Sentinel".
+expect def:LargeMissileTurret/SentinelTurret DisplayName="*Gatling* Legacy Turret" GuiVisible=false Public=false
+expect def:LargeMissileTurret/SentinelTurret Components="SteelPlatex78, PrototechMachineryx3, Constructionx470, SmallTubex93, Motorx130, Computerx160, MetalGridx240, SteelPlatex240"
 expect def:LargeMissileTurret/SentinelTurret MaxIntegrity=59858 IntegrityPointsPerSec=739
 # The NPC block as before: Prototech that grinds to scrap
-expect def:LargeMissileTurret/SentinelTurret_NPC DisplayName="*NPC-Gatling* Sentinel Turret" GuiVisible=false
-expect def:LargeMissileTurret/SentinelTurret_NPC Components="SteelPlatex78, PrototechMachineryx3, Constructionx470, SmallTubex93, Motorx130, Computerx160, MetalGridx240, SteelPlatex240"
+expect def:LargeMissileTurret/KharakArsenal_SentinelTurret_NPC DisplayName="*NPC-Gatling* Sentinel Turret" GuiVisible=false
+expect def:LargeMissileTurret/KharakArsenal_SentinelTurret_NPC Components="SteelPlatex78, PrototechMachineryx3, Constructionx470, SmallTubex93, Motorx130, Computerx160, MetalGridx240, SteelPlatex240"
 
-build p LargeBlockBatteryBlock LargeMissileTurret/SentinelTurret at=here+0,30,0 station
-build n LargeBlockBatteryBlock LargeMissileTurret/SentinelTurret_NPC at=here+30,30,0 station
+build p LargeBlockBatteryBlock LargeMissileTurret/KharakArsenal_SentinelTurret at=here+0,30,0 station
+build l LargeBlockBatteryBlock LargeMissileTurret/SentinelTurret at=here+30,30,0 station
+build n LargeBlockBatteryBlock LargeMissileTurret/KharakArsenal_SentinelTurret_NPC at=here+60,30,0 station
 until p/Battery working=true within=5
+until l/Battery working=true within=5
 until n/Battery working=true within=5
-expect p/SentinelTurret def.mod~Kharak-Arsenal wc.parts="Sentinel Turret"
-expect n/SentinelTurret_NPC def.mod~GVK_Weapons wc.parts="Sentinel Turret"
-# WeaponCore runs both turrets: their WC_ controls exist only then
-until p/SentinelTurret WC_Grids=true within=10
-until n/SentinelTurret_NPC WC_Grids=true within=10
+# Each block is registered once under its own id, by the mod that defines it
+expect p/KharakArsenal_SentinelTurret def.mod~Kharak-Arsenal wc.parts="Sentinel Turret"
+expect l/SentinelTurret def.mod~GVK_Weapons wc.parts="Sentinel Turret"
+expect n/KharakArsenal_SentinelTurret_NPC def.mod~GVK_Weapons wc.parts="Sentinel Turret"
+# WeaponCore runs all three turrets, the old block on its grid included: their WC_ controls exist only then
+until p/KharakArsenal_SentinelTurret WC_Grids=true within=10
+until l/SentinelTurret WC_Grids=true within=10
+until n/KharakArsenal_SentinelTurret_NPC WC_Grids=true within=10
 remove p
+remove l
 remove n
