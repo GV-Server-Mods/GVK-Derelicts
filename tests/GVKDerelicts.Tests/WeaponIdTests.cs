@@ -8,8 +8,8 @@ using Xunit;
 // Every weapon a prefab places or MES content names must be a block a GVK weapon mod defines, under the TypeId it defines.
 // A prefab block whose TypeId/SubtypeId pair has no definition passes MES's manipulations untouched, and the game then
 // swaps in the definition with the same subtype and drops the block's name (GVK-Settings#674); a subtype with no
-// definition at all spawns as a hole. The weapon mods are GVK_Weapons and Kharak Arsenal (the public weapons mod with the
-// player weapons that left GVK_Weapons, GVK-Settings#864), read from the copies setk.ini loads (its [mods] extra entries).
+// definition at all spawns as a hole. GVK_Weapons is the only weapon mod: it is also the source of Kharak Arsenal, the public
+// weapons mod Kharak never loads (GVK-Settings#871). It is read from the copy setk.ini loads (its [mods] extra entry).
 namespace GVKDerelicts.Tests
 {
     public class WeaponIdTests
@@ -41,7 +41,7 @@ namespace GVKDerelicts.Tests
             throw new InvalidOperationException("setk.ini not found above " + AppContext.BaseDirectory);
         }
 
-        static readonly string[] WeaponMods = { "GVK_Weapons", "Kharak-Arsenal" };
+        static readonly string[] WeaponMods = { "GVK_Weapons" };
 
         static string WeaponsData(string mod)
         {
@@ -83,7 +83,7 @@ namespace GVKDerelicts.Tests
             // Vanilla base blocks share the empty subtype across TypeIds, so only named subtypes can be under the wrong one.
             if (subtype.Length > 0 && bySubtype.TryGetValue(subtype, out var types))
                 return id + " should be " + string.Join(" or ", types.OrderBy(t => t)) + "/" + subtype;
-            return GunTypes.Contains(type) ? id + " is not in GVK_Weapons or Kharak Arsenal" : null;
+            return GunTypes.Contains(type) ? id + " is not in GVK_Weapons" : null;
         }
 
         [Fact]

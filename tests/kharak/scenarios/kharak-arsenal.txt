@@ -1,12 +1,12 @@
-# Hub GVK-Settings#864, #869: the player Sentinel is Kharak Arsenal's KharakArsenal_SentinelTurret (the public weapons mod) with
-# GVK_Settings' ModAdjuster patch on (CubeBlocks_KharakArsenal.xml: Kharak's Prototech parts, weld time, name and G-menu).
-# GVK_Weapons keeps the NPC Sentinel and a hidden legacy SentinelTurret, the id Kharak grids and blueprints placed before the
-# rename, with Kharak's parts and name; both ids are mounted on the NPC Sentinel's WeaponCore definition. All three are one
-# WeaponCore weapon, "Sentinel Turret" (wc.parts and def.mod: tests/kharak/commands/WeaponParts.cs).
-# Both weapon mods load with no definition errors or warnings about the Sentinel blocks or the shared sounds and particles
+# Hub GVK-Settings#869, #871: GVK_Weapons is the only source of Kharak Arsenal's guns; Kharak never loads the public mod.
+# The player Sentinel, KharakArsenal_SentinelTurret, comes from GVK_Weapons with Kharak's Prototech parts, weld time, name
+# and G-menu. GVK_Weapons also has the NPC Sentinel and a hidden legacy SentinelTurret, the id Kharak grids and blueprints
+# placed before the rename. All three are mounted on one WeaponCore definition, "Sentinel Turret" (wc.parts and def.mod:
+# tests/kharak/commands/WeaponParts.cs).
+# The world loads with no definition errors or warnings about the Sentinel blocks, and no second copy of any definition
 expect world def.errors=none def.warnings!~Sentinel def.warnings!~Kharak-Arsenal def.warnings!~Duplicate
 # The player block: Kharak's name, parts and weld time, and hidden from the vanilla tabs (GVK_Weapons' Gatlings group shows it).
-# The game leaves GuiVisible out of a definition when it is true, so reading it fails if the patch did not set it.
+# The game leaves GuiVisible out of a definition when it is true, so reading it fails unless GVK_Weapons sets it false.
 expect def:LargeMissileTurret/KharakArsenal_SentinelTurret DisplayName="*Gatling* Sentinel Turret" GuiVisible=false
 expect def:LargeMissileTurret/KharakArsenal_SentinelTurret Components="SteelPlatex78, PrototechMachineryx3, Constructionx470, SmallTubex93, Motorx130, Computerx160, MetalGridx240, SteelPlatex240"
 # BuildTimeSeconds 81: the game welds MaxIntegrity / 81 per second (setk prints it rounded)
@@ -34,8 +34,8 @@ build n LargeBlockBatteryBlock LargeMissileTurret/KharakArsenal_SentinelTurret_N
 until p/Battery working=true within=5
 until l/Battery working=true within=5
 until n/Battery working=true within=5
-# Each block is registered once under its own id, by the mod that defines it
-expect p/KharakArsenal_SentinelTurret def.mod~Kharak-Arsenal wc.parts="Sentinel Turret"
+# Each block is registered once under its own id, all by GVK_Weapons
+expect p/KharakArsenal_SentinelTurret def.mod~GVK_Weapons wc.parts="Sentinel Turret"
 expect l/SentinelTurret def.mod~GVK_Weapons wc.parts="Sentinel Turret"
 expect n/KharakArsenal_SentinelTurret_NPC def.mod~GVK_Weapons wc.parts="Sentinel Turret"
 # WeaponCore runs all three turrets, the old block on its grid included: their WC_ controls exist only then
