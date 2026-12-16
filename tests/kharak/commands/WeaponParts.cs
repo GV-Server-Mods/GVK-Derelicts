@@ -8,8 +8,9 @@ using VRage.Game.Components;
 namespace GVKDerelicts.Tests
 {
 	/// <summary>
-	/// Which mod defines a weapon block and how WeaponCore runs it (hub GVK-Settings#864: the player Sentinel moved to Kharak
-	/// Arsenal, its NPC copy stayed in GVK_Weapons). Kharak Arsenal tests/live/commands/WeaponCoreCommands.cs has the same values.
+	/// Which mod defines a weapon block and how WeaponCore runs it (hub GVK-Settings#871: GVK_Weapons defines every Kharak gun,
+	/// Kharak Arsenal's included; Kharak never loads the public mod). Kharak Arsenal tests/live/commands/WeaponCoreCommands.cs
+	/// has the same values.
 	/// Test code only: setk compiles it into its engine copy of the mod and never into the published one.
 	/// </summary>
 	[MySessionComponentDescriptor(MyUpdateOrder.NoUpdate)]
