@@ -1,4 +1,4 @@
-# Hub GVK-Settings#869, #871: GVK_Weapons is the only source of Kharak Arsenal's guns; Kharak never loads the public mod.
+# Hub GVK-Settings#869, #871, #868: GVK_Weapons is the only source of Kharak Arsenal's guns; Kharak never loads the public mod.
 # The player Sentinel, KharakArsenal_SentinelTurret, comes from GVK_Weapons with Kharak's Prototech parts, weld time, name
 # and G-menu. GVK_Weapons also has the NPC Sentinel and a hidden legacy SentinelTurret, the id Kharak grids and blueprints
 # placed before the rename. All three are mounted on one WeaponCore definition, "Sentinel Turret" (wc.parts and def.mod:
@@ -45,3 +45,37 @@ until n/KharakArsenal_SentinelTurret_NPC WC_Grids=true within=10
 remove p
 remove l
 remove n
+# The Avenger (hub #868): the same setup. The player KharakArsenal_AvengerTurret and its NPC copy, and hidden legacy blocks on
+# both old ids (GVK_AvengerGatlingTurret and _NPC), are all mounted on the Avenger's four WeaponCore definitions.
+expect world def.warnings!~Avenger
+expect def:ConveyorSorter/KharakArsenal_AvengerTurret DisplayName="*Gatling* Avenger Turret" GuiVisible=false
+expect def:ConveyorSorter/KharakArsenal_AvengerTurret Components="SteelPlatex140, PrototechMachineryx6, Constructionx830, SmallTubex170, Motorx220, Computerx280, MetalGridx420, SteelPlatex420"
+# BuildTimeSeconds 142
+expect def:ConveyorSorter/KharakArsenal_AvengerTurret MaxIntegrity=105136 IntegrityPointsPerSec=740
+gmenu-search 2 avenger
+in-group KharakArsenal_AvengerTurret GVK_Ballistics_Gatlings
+gmenu-tab Section1_Position1_LargeBlocks ConveyorSorter/KharakArsenal_AvengerTurret absent
+gmenu-tab Section1_Position3_Weapons ConveyorSorter/KharakArsenal_AvengerTurret absent
+# The legacy blocks: not Public, Kharak's parts and weld time, and no "Avenger" in their names
+expect def:ConveyorSorter/GVK_AvengerGatlingTurret DisplayName="*Gatling* Legacy PD Turret" GuiVisible=false Public=false
+expect def:ConveyorSorter/GVK_AvengerGatlingTurret MaxIntegrity=105136 IntegrityPointsPerSec=740
+expect def:ConveyorSorter/GVK_AvengerGatlingTurret_NPC DisplayName="*NPC-Gatling* Legacy PD Turret" GuiVisible=false Public=false
+expect def:ConveyorSorter/KharakArsenal_AvengerTurret_NPC DisplayName="*NPC-Gatling* Avenger Turret" GuiVisible=false
+build p LargeBlockBatteryBlock ConveyorSorter/KharakArsenal_AvengerTurret at=here+0,30,0 station
+build l LargeBlockBatteryBlock ConveyorSorter/GVK_AvengerGatlingTurret at=here+30,30,0 station
+build n LargeBlockBatteryBlock ConveyorSorter/KharakArsenal_AvengerTurret_NPC at=here+60,30,0 station
+build m LargeBlockBatteryBlock ConveyorSorter/GVK_AvengerGatlingTurret_NPC at=here+90,30,0 station
+until p/Battery working=true within=5
+until m/Battery working=true within=5
+expect p/KharakArsenal_AvengerTurret def.mod~GVK_Weapons wc.parts="Avenger Aim, Avenger Left, Avenger Pod Drive, Avenger Right"
+expect l/GVK_AvengerGatlingTurret def.mod~GVK_Weapons wc.parts="Avenger Aim, Avenger Left, Avenger Pod Drive, Avenger Right"
+expect n/KharakArsenal_AvengerTurret_NPC def.mod~GVK_Weapons wc.parts="Avenger Aim, Avenger Left, Avenger Pod Drive, Avenger Right"
+expect m/GVK_AvengerGatlingTurret_NPC def.mod~GVK_Weapons wc.parts="Avenger Aim, Avenger Left, Avenger Pod Drive, Avenger Right"
+until p/KharakArsenal_AvengerTurret WC_Grids=true within=10
+until l/GVK_AvengerGatlingTurret WC_Grids=true within=10
+until n/KharakArsenal_AvengerTurret_NPC WC_Grids=true within=10
+until m/GVK_AvengerGatlingTurret_NPC WC_Grids=true within=10
+remove p
+remove l
+remove n
+remove m
