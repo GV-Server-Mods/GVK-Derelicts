@@ -4,8 +4,8 @@ covers:
   - Content/Data/Encounters/GVK-Universal-Replacement.sbc
   - Content/Data/Encounters/Test/GVK-Test-SpawnGroups.sbc
   - tests/GVKDerelicts.Tests/WeaponIdTests.cs
-checked-against: MES 8be6d64
-checked: 2026-12-13
+checked-against: MES aacf239
+checked: 2026-12-16
 ---
 
 # NPC block coverage
@@ -15,6 +15,8 @@ Which blocks in `Content/Data/Prefabs` MES or GVK swap for an NPC version when a
 ## Weapons: `GVK-Replacer-NPCWeapons`
 
 Every `_NPC` block GVK_Weapons defines for a weapon with a player twin now has a row, so a prefab built with the player weapon gets the NPC one, same block type and size (a fixed gun keeps its saved shoot mode). Rows added in #694: `SmallBlockAutocannon`, `LargeAutoCannonTurret`, `LargeFlareLauncher`, `SmallFlareLauncher`, `ARYXCycloneCannon`, `ARYXHydraTurret` and `Missiles_Rockets_SGReloadableLauncher`. The four Reskin turrets the hub list named already had rows. `ARYXFlakTurret` and `MXA_CoilgunL` are gone from GVK_Weapons (the Mammoth and Corvette use `LargeAutoCannonTurret_NPC` and `LargeCalibreTurretType2_NPC`), so they get none.
+
+The Sentinel is `KharakArsenal_SentinelTurret` (hub #869): the replacer row maps it to `KharakArsenal_SentinelTurret_NPC`, the production prefabs already hold the `_NPC` block (112 blocks), and both randomizer whitelists in `GVK-Universal-Manipulation.sbc` name it. The old hidden `SentinelTurret` (kept in GVK_Weapons for players' own old grids) has no row and no prefab holds it; `WeaponIdTests` skips it. GVK_Weapons is Kharak's only weapon mod (hub #871), so the tests read only it.
 
 Prefabs that still hold a player weapon with a row: `LargeInteriorTurret` (46 blocks, 24 prefabs), the two flare launchers (7 blocks, 6 prefabs) and the reskin turrets.
 
