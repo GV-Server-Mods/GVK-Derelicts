@@ -10,8 +10,8 @@ covers:
   - Content/Data/Encounters/PlanetaryInstallation/GVK-PlanetaryInstallation-Large-Behavior.sbc
   - Content/Data/Encounters/PlanetaryInstallation/GVK-PlanetaryInstallation-Large-SpawnGroup.sbc
   - tools/Strip-WreckContainerTypes.py
-checked-against: MES aacf239
-checked: 2026-12-16
+checked-against: MES 7029fe8
+checked: 2026-12-17
 ---
 
 # Wreck prefabs and vanilla encounters
@@ -22,7 +22,7 @@ Base-game `P*` planetary encounters (`P1_SupplyPost` to `P30_AbandonedFarmstead`
 
 ## Note 39
 
-Wreck prefab checklist (Small `NWS` / Medium `NWM`; checked against MES `aacf239`):
+Wreck prefab checklist (Small `NWS` / Medium `NWM`; checked against MES `7029fe8`):
 - **Loot:** the main loot profile fills small/large cargo containers (`GVK-Universal-Loot.sbc`): Small wrecks need 4-6, Medium 8-12. Conveyor junctions, straight conveyor tubes and AI combat/mission blocks count, because `GVK-Replacer-ConveyorToCargo` turns them into containers at spawn.
 - **Preset container types:** prefabs that get GVK loot (any spawn group manipulation with `[UseLootProfiles:true]`) carry no Keen loot tables, so their crates roll only what the GVK loot profiles assign (GVK-Settings#815). After re-exporting one, run `python tools/Strip-WreckContainerTypes.py`; `tools/Test-Docs.ps1` flags any it missed. It strips both kinds: the container type on a cargo container, and Keen's random-cargo component on other blocks (freight crates, barrels, beds, bodies). A block with no GVK profile for its type is left empty (bodies, the inset connector on `NWS Mining Carriage 2`). Tables that `GVK-ContainerTypes.sbc` defines stay in the file, but at spawn the first loot profile still clears one on its own block types and assigns its own. Loot profiles name only tables from that file, so a Keen update can't change NPC loot: Keen's `Consumables`, `SpoiledFoodItems` and `SmallStash` are copied there as of SE 1.211, and `Test-Docs.ps1` flags a profile that names any other table. Every wreck loot manipulation also sets `[ClearExistingContainerTypes:true]`, but that alone is not enough. MES clears a cargo container's type only in the first loot profile that passes its chance roll, and only for that profile's block types. It never checks the random-cargo component at all (`PrefabInventory.cs`).
 - **Adding containers:** swap a 1x1x1 block for a small cargo container in place (same size only, never remove blocks). Order: remaining conveyor shapes and AI blocks, then timers, event controllers, turret controllers, gyros (keep 1) and reactors (keep 1), batteries last (keep 2). Never swap `MA_Buster_Conveyor`; it holds turrets.

@@ -4,8 +4,8 @@ covers:
   - Content/Data/Encounters/GVK-Universal-Replacement.sbc
   - Content/Data/Encounters/Test/GVK-Test-SpawnGroups.sbc
   - tests/GVKDerelicts.Tests/WeaponIdTests.cs
-checked-against: MES aacf239
-checked: 2026-12-16
+checked-against: MES 7029fe8
+checked: 2026-12-17
 ---
 
 # NPC block coverage
@@ -17,6 +17,8 @@ Which blocks in `Content/Data/Prefabs` MES or GVK swap for an NPC version when a
 Every `_NPC` block GVK_Weapons defines for a weapon with a player twin now has a row, so a prefab built with the player weapon gets the NPC one, same block type and size (a fixed gun keeps its saved shoot mode). Rows added in #694: `SmallBlockAutocannon`, `LargeAutoCannonTurret`, `LargeFlareLauncher`, `SmallFlareLauncher`, `ARYXCycloneCannon`, `ARYXHydraTurret` and `Missiles_Rockets_SGReloadableLauncher`. The four Reskin turrets the hub list named already had rows. `ARYXFlakTurret` and `MXA_CoilgunL` are gone from GVK_Weapons (the Mammoth and Corvette use `LargeAutoCannonTurret_NPC` and `LargeCalibreTurretType2_NPC`), so they get none.
 
 The Sentinel is `KharakArsenal_SentinelTurret` (hub #869): the replacer row maps it to `KharakArsenal_SentinelTurret_NPC`, the production prefabs already hold the `_NPC` block (112 blocks), and both randomizer whitelists in `GVK-Universal-Manipulation.sbc` name it. The old hidden `SentinelTurret` (kept in GVK_Weapons for players' own old grids) has no row and no prefab holds it; `WeaponIdTests` skips it. GVK_Weapons is Kharak's only weapon mod (hub #871), so the tests read only it.
+
+The Avenger works the same way (hub #868): the replacer row maps `KharakArsenal_AvengerTurret` to `KharakArsenal_AvengerTurret_NPC`, the 7 prefabs that hold one (7 blocks) name the `_NPC` id, and both randomizer whitelists in `GVK-Universal-Manipulation.sbc` and the heavy ballistic dereliction list in `GVK-Universal-Dereliction.sbc` name it. The old NPC id has no legacy block (NPC content moves to new ids with no backwards compatibility, owner, 2026-12-13). The hidden legacy player block `GVK_AvengerGatlingTurret` has no row and no prefab holds it; `WeaponIdTests` skips it like the legacy Sentinel.
 
 Prefabs that still hold a player weapon with a row: `LargeInteriorTurret` (46 blocks, 24 prefabs), the two flare launchers (7 blocks, 6 prefabs) and the reskin turrets.
 
