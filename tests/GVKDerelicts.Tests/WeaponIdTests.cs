@@ -139,9 +139,10 @@ namespace GVKDerelicts.Tests
                 string player = type + "/" + subtype.Substring(0, subtype.Length - 4);
                 if (!Weapons.Value.Ids.Contains(player))
                     continue;
-                // The hidden legacy Sentinel and Avenger (GVK_Weapons) are only for old grids and blueprints; no prefab holds them
-                // and the replacer has no row for them (hub GVK-Settings#869, #868; owner: no backwards compatibility for NPC content).
-                if (player == "LargeMissileTurret/SentinelTurret" || player == "ConveyorSorter/GVK_AvengerGatlingTurret")
+                // The hidden legacy Sentinel, Avenger and Hurricane (GVK_Weapons) are only for old grids and blueprints; no prefab holds
+                // them and the replacer has no row for them (hub GVK-Settings#869, #868, #876; owner: no backwards compatibility for NPC content).
+                if (player == "LargeMissileTurret/SentinelTurret" || player == "ConveyorSorter/GVK_AvengerGatlingTurret" ||
+                    player == "LargeMissileTurret/ARYXHurricaneCannon")
                     continue;
                 if (!rows.TryGetValue(player, out var target))
                     problems.Add(player + " has no row, its twin is " + id);
