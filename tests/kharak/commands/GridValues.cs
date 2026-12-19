@@ -95,6 +95,22 @@ namespace GVKDerelicts.Tests
 						found++;
 				return found;
 			});
+			Adds<IMyCubeGrid>("blocks.cores", "how many NPC core beacons are on the grid", grid =>
+			{
+				int found = 0;
+				foreach (var block in Blocks(grid))
+				{
+					var fat = block.FatBlock;
+					if (fat == null)
+						continue;
+					string sub = fat.BlockDefinition.SubtypeName;
+					if (sub == "LargeBlockBeacon_NPC" || sub == "SmallBlockBeacon_NPC"
+						|| sub == "LargeBlockBeacon_NPCNoConceal" || sub == "SmallBlockBeacon_NPCNoConceal"
+						|| sub == "DisposableNpcBeaconLarge" || sub == "DisposableNpcBeaconSmall")
+						found++;
+				}
+				return found;
+			});
 			// A few armor blocks and one functional block, each to half its integrity, as a player's grinder or guns leave them
 			// (A7: what Restore Base repairs). Remote Controls and weapons are left alone, so the behavior and defenses carry on.
 			On("ownby", "ownby <faction tag> <grid name>", "gives every block of the grid to the faction's founder", words =>
