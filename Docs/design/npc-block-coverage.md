@@ -4,8 +4,8 @@ covers:
   - Content/Data/Encounters/GVK-Universal-Replacement.sbc
   - Content/Data/Encounters/Test/GVK-Test-SpawnGroups.sbc
   - tests/GVKDerelicts.Tests/WeaponIdTests.cs
-checked-against: MES e1fee9f
-checked: 2026-12-18
+checked-against: MES 2fb93d0
+checked: 2026-12-19
 ---
 
 # NPC block coverage
