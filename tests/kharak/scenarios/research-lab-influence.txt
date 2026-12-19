@@ -1,0 +1,30 @@
+# Hub #792: Research Lab +3 Influence credits the alliance chosen on the button (KHAANEPH or SOBAN), not UNKN.
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+removeall Research Lab
+
+counter KHAANEPH_Influence 10
+counter SOBAN_Influence 10
+counter UNKN_Influence 0
+
+move player 55188,37170,12867
+move player ground
+chat /MES.SPI.GVK-Alliance-ResearchLab-SpawnGroup
+until "Research Lab" exists=true within=60
+rename Research Lab as Lab
+move player Lab+0,0,300
+move player ground
+until world chat~"research lab detected" within=300
+
+pressbutton 0 Lab
+until world chat~"Established connection to KHAANEPH, upload complete in 5 minutes." within=10
+until world chat~"Upload to KHAANEPH complete, shutting down." within=360
+wait 5
+
+actionran 1 InfluenceAwarded-AllianceResearchLab-KHAANEPH Lab
+expectcounter KHAANEPH_Influence 13
+expectcounter SOBAN_Influence 10
+expectcounter UNKN_Influence 0
+
+remove Lab

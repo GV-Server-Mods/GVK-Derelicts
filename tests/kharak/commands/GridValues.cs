@@ -95,6 +95,22 @@ namespace GVKDerelicts.Tests
 						found++;
 				return found;
 			});
+			Adds<IMyCubeGrid>("blocks.cores", "how many NPC core beacons are on the grid", grid =>
+			{
+				int found = 0;
+				foreach (var block in Blocks(grid))
+				{
+					var fat = block.FatBlock;
+					if (fat == null)
+						continue;
+					string sub = fat.BlockDefinition.SubtypeName;
+					if (sub == "LargeBlockBeacon_NPC" || sub == "SmallBlockBeacon_NPC"
+						|| sub == "LargeBlockBeacon_NPCNoConceal" || sub == "SmallBlockBeacon_NPCNoConceal"
+						|| sub == "DisposableNpcBeaconLarge" || sub == "DisposableNpcBeaconSmall")
+						found++;
+				}
+				return found;
+			});
 			// A few armor blocks and one functional block, each to half its integrity, as a player's grinder or guns leave them
 			// (A7: what Restore Base repairs). Remote Controls and weapons are left alone, so the behavior and defenses carry on.
 			On("ownby", "ownby <faction tag> <grid name>", "gives every block of the grid to the faction's founder", words =>
@@ -324,6 +340,16 @@ namespace GVKDerelicts.Tests
 			{
 				MyAPIGateway.Utilities.SetVariable(words[0], int.Parse(words[1]));
 				return words[0] + "=" + words[1];
+			});
+			On("expectcounter", "expectcounter <name> <value>", "fails unless the MES sandbox counter equals value (0 when unset)", words =>
+			{
+				int expected = int.Parse(words[1]);
+				int actual;
+				if (!MyAPIGateway.Utilities.GetVariable(words[0], out actual))
+					actual = 0;
+				if (actual != expected)
+					throw new System.Exception(words[0] + " is " + actual + ", expected " + expected);
+				return words[0] + "=" + actual;
 			});
 
 			// setk's world chat value lists each line once; these count them. The counts come from setk's engine, as its own chat

@@ -1,0 +1,19 @@
+# Hub #786: defeating an NPC removes its NPC core beacon(s) 10 ticks after GVK-Universal-Action-Disabled.
+# ZoneBlock is defined by the old KOTH mod (not loaded in tests/kharak/setk.ini); NpcCoreRemovalTests covers ZoneBlock handling.
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+removeall Helios Frigate
+
+# Zone 3 point
+move player 16236,38084,7939
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-Helios
+until "NWL Helios Frigate" exists=true within=60
+wait 10
+expect "NWL Helios Frigate" blocks.cores>0
+
+killremote NWL Helios Frigate
+until "NWL Helios Frigate" blocks.cores=0 within=15
+
+removeall Helios Frigate
