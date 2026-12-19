@@ -5,8 +5,8 @@ covers:
   - Content/Data/Encounters/Alliance/PresetBases/*.sbc
   - Content/Data/Encounters/Alliance/GVK-Alliance-Base-Behavior-*.sbc
   - Content/Data/Encounters/Alliance/GVK-Alliance-Turret-Behavior-*.sbc
-checked-against: MES d500922
-checked: 2026-11-25
+checked-against: MES 2fb93d0
+checked: 2026-12-19
 ---
 
 # Preset alliance bases

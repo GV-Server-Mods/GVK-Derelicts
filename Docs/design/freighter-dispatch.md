@@ -4,8 +4,8 @@ notes: [45]
 covers:
   - Content/Data/Encounters/Alliance/Freighters/*.sbc
   - Content/Data/Encounters/Alliance/GVK-Alliance-TriggerGroup-SupplyDepotZone.sbc
-checked: 2026-12-13
-checked-against: MES d500922
+checked: 2026-12-19
+checked-against: MES 2fb93d0
 ---
 
 # Freighter dispatch and supply depots
