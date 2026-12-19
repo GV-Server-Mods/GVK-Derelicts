@@ -6,7 +6,8 @@ Cruiser and Siege Cruiser H2). Projector copies inside a file are changed the sa
 Each ColorMaskHSV is turned into real HSV first (h = x, s = clamp(y + 0.8), v = clamp(z + 0.45); MyColorPickerConstants),
 then the first matching rule applies (owner, 2026-11-28; palette in se-dev-kharak references/faction-palette.md):
 - Yellow (hue 0.09 to 0.16, s >= 0.45, v >= 0.6) -> Ochre Yellow
-- Orange (hue 0.03 to under 0.09, s >= 0.6, v >= 0.6) -> Coalition Orange
+- Orange (hue 0.03 to under 0.09, s >= 0.6, v >= 0.6) -> Coalition Orange, except on YELLOW_BODY grids (the Subawu Rover's
+  hull was amber 0.086, which the owner wants yellow, 2026-12-19), where it becomes Ochre Yellow
 - Near-black grey (s <= 0.05, v 0.14 to 0.21) -> Dark Charcoal
 - Black (s <= 0.05, v under 0.14) under Battered_Armor -> Dark Charcoal (it renders as trim grey with that skin)
 - White (s <= 0.05, v >= 0.8) -> Off-White
@@ -30,6 +31,7 @@ CHECK = ARGS.parse_args().check
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "Content/Data"
 KHAANEPH_STORE = {"Caiman Rover", "Croc Rover", "Gator Rover", "Siege Cruiser", "Siege Cruiser H2"}
+YELLOW_BODY = {"Subawu Rover"}  # store grids whose orange blocks are the hull and so take Ochre Yellow
 
 OCHRE = ("0.090", "-0.120", "0.414")
 ORANGE = ("0.053", "0.074", "0.389")
@@ -39,14 +41,14 @@ OFF_WHITE = ("0.13", "-0.761", "0.452")
 MASK = re.compile(r'<ColorMaskHSV x="([^"]*)" y="([^"]*)" z="([^"]*)" />(\s*<SkinSubtypeId>([^<]*)</SkinSubtypeId>)?')
 
 
-def target(x, y, z, skin):
+def target(x, y, z, skin, yellow_body=False):
     h = x
     s = min(1.0, max(0.0, y + 0.8))
     v = min(1.0, max(0.0, z + 0.45))
     if 0.09 <= h <= 0.16 and s >= 0.45 and v >= 0.6:
         return OCHRE
     if 0.03 <= h < 0.09 and s >= 0.6 and v >= 0.6:
-        return ORANGE
+        return OCHRE if yellow_body else ORANGE
     if s <= 0.05 and 0.14 <= v <= 0.21:
         return CHARCOAL
     if s <= 0.05 and v < 0.14 and skin == "Battered_Armor":
@@ -80,7 +82,7 @@ def main():
 
         def fix(m):
             x, y, z = m.group(1), m.group(2), m.group(3)
-            new = target(float(x), float(y), float(z), m.group(5) or "")
+            new = target(float(x), float(y), float(z), m.group(5) or "", f.stem in YELLOW_BODY)
             if new is None or same((x, y, z), new):
                 return m.group(0)
             changed[new] += 1

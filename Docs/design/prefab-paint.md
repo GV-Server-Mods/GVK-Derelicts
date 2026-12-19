@@ -27,6 +27,10 @@ The first calibration (`0.092, -0.032, 0.345`) matched `#D49B2A` but looked too 
 ## Which grids
 - Every `[COAL]` prefab and every store prefab, projector copies included.
 - Not the Caiman, Croc and Gator rovers or the two Siege Cruisers: they use the KHAANEPH colors.
+- The Subawu Rover's hull was amber (`0.086, 0.13, 0.26`, just under the yellow rule's hue 0.09), which the first pass turned into Coalition Orange (482 blocks). The owner wants it yellow (2026-12-19), so on `YELLOW_BODY` grids (the Subawu Rover only) the orange rule gives Ochre Yellow. A normal S'jet vehicle keeps orange only as an accent (the Battlecruiser has 214 of 3,916 blocks); the Subawu had no yellow hull to accent, so all 482 orange blocks, functional blocks included, are now yellow. Its charcoal trim, Hazard_Armor stripes and black running gear are unchanged.
+
+## Meerkat and Kuda Bike
+Their store prefabs carry the same Ochre Yellow, `Battered_Armor` skin and armor block subtypes as the Bulat Rover, so nothing in the prefab data differs. The lemon-yellow shots taken for the store-icon retake (2026-12-19) were of the owner's own 2025 blueprints, not the prefabs: `setk live do "spawn g Meerkat"` looks for a blueprint folder of that name in `%APPDATA%\SpaceEngineers\Blueprints` before it looks for a prefab (`setkit/control.py`, `Control.blueprint`), and the owner has blueprints named `Meerkat`, `Kuda Bike`, `Coalition LAV` and `Dragoon`, still in the original yellow (`0.122, 0.05, 0.46`). Don't recolor those two prefabs to chase such a shot; spawn the prefab through a blueprint file converted from it, or give the blueprint folder another name.
 
 ## The rules
 `tools/Update-PrefabPaint.py` turns each mask into real HSV (`h = x`, `s = y + 0.8`, `v = z + 0.45`, clamped), then applies the first rule that matches:
@@ -34,7 +38,7 @@ The first calibration (`0.092, -0.032, 0.345`) matched `#D49B2A` but looked too 
 | Shade (real HSV) | Becomes |
 | --- | --- |
 | Yellow: hue 0.09 to 0.16, s ≥ 0.45, v ≥ 0.6 | Ochre Yellow `0.090, -0.120, 0.414` |
-| Orange: hue 0.03 to under 0.09, s ≥ 0.6, v ≥ 0.6 | Coalition Orange `0.053, 0.074, 0.389` |
+| Orange: hue 0.03 to under 0.09, s ≥ 0.6, v ≥ 0.6 | Coalition Orange `0.053, 0.074, 0.389` (Ochre Yellow on the Subawu Rover) |
 | Near-black grey: s ≤ 0.05, v 0.14 to 0.21 | Dark Charcoal `0.583, -0.715, -0.266` |
 | Black (v under 0.14) under `Battered_Armor` | Dark Charcoal `0.583, -0.715, -0.266`, since black with that skin renders as trim grey |
 | White: s ≤ 0.05, v ≥ 0.8 | Off-White `0.13, -0.761, 0.452` |
