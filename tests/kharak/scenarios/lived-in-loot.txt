@@ -21,6 +21,8 @@ until "NWL Odin Mid" exists=true within=60
 wait 3
 expect "NWL Odin Mid" loot.noncargo>0
 expect "NWL Odin Mid" loot.datapads>0
+# Generic wreck (DERELICT): generic log only, never a faction log
+expect "NWL Odin Mid" loot.datapad.titles!~Coalition loot.datapad.titles!~Gaalsien loot.datapad.titles!~Soban loot.datapad.titles!~Khaaneph
 # Refinery (1) and Assembler (1) are 100% chance, MinBlocks 1 -> both must hold valid input items
 expect "NWL Odin Mid/Refinery" items~"Ore/" items!~"Ingot/" items!~"/Ice=" items!~"/Platinum=" items!~"/Uranium="
 expect "NWL Odin Mid/Assembler" items~"Ingot/" items!~"Component/" items!~"/Ice=" items!~"/Platinum=" items!~"/Uranium=" items!~"/GVK_RUs="
@@ -40,6 +42,8 @@ until "NWS Hauler Wreck" exists=true within=60
 wait 3
 expect "NWS Hauler Wreck" loot.noncargo>0
 expect "NWS Hauler Wreck" loot.datapads>0
+# Zone 1 generic wreck (DERELICT): generic log only, never a faction log
+expect "NWS Hauler Wreck" loot.datapad.titles!~Coalition loot.datapad.titles!~Gaalsien loot.datapad.titles!~Soban loot.datapad.titles!~Khaaneph
 # No Siege Chips or precious metals in any Zone 1 stash
 expect "NWS Hauler Wreck/CryoChamber" items!~/ZoneChip= items!~/Silver= items!~/Gold= items!~/Platinum=
 expect "NWS Hauler Wreck/InteriorLight" items!~/ZoneChip= items!~/Silver= items!~/Gold= items!~/Platinum=
@@ -55,7 +59,9 @@ chat /MES.SDE.GVK-Test-SpawnGroup-CarrierRouteEnd
 until "NCO [GAAL] Carrier" exists=true within=60
 wait 3
 expect "NCO [GAAL] Carrier" loot.noncargo>0
-expect "NCO [GAAL] Carrier" loot.datapads>0
+expect "NCO [GAAL] Carrier" loot.datapads>=2
+# GAALSIEN convoy: Gaalsien faction log + generic log, never another faction's log
+expect "NCO [GAAL] Carrier" loot.datapad.titles~Gaalsien loot.datapad.titles!~Coalition loot.datapad.titles!~Soban loot.datapad.titles!~Khaaneph
 expect "NCO [GAAL] Carrier/CryoChamber" items!~/ZoneChip= items!~/Silver= items!~/Gold= items!~/Platinum=
 removeall NCO [GAAL] Carrier
 removeall NUN [GAAL]
@@ -71,8 +77,21 @@ acceptcontract Convoy Contract - Sevastopol (Air) at NTS [COAL] Base
 until "NCS [COAL] Carryall" exists=true within=60
 wait 3
 expect "NCS [COAL] Carryall" loot.noncargo>0
-expect "NCS [COAL] Carryall" loot.datapads>0
+expect "NCS [COAL] Carryall" loot.datapads>=2
+# COALITION cargo ship: Coalition faction log + generic log, never another faction's log
+expect "NCS [COAL] Carryall" loot.datapad.titles~Coalition loot.datapad.titles!~Gaalsien loot.datapad.titles!~Soban loot.datapad.titles!~Khaaneph
 expect "NCS [COAL] Carryall/CryoChamber" items!~/ZoneChip= items!~/Silver= items!~/Gold= items!~/Platinum=
 dropcontract Convoy Contract - Sevastopol (Air)
 removeall NCS [COAL] Carryall
 removeall NTS [COAL] Base
+
+# 5. SOBAN unit (NUN [SOBA] Battlecruiser): Soban faction log + generic log, never another faction's log
+move player 53716,25400,12153
+move player ground
+removeall NUN [SOBA]
+chat /MES.SDE.GVK-Test-SpawnGroup-Battlecruiser
+until "NUN [SOBA] Battlecruiser" exists=true within=60
+wait 3
+expect "NUN [SOBA] Battlecruiser" loot.datapads>=2
+expect "NUN [SOBA] Battlecruiser" loot.datapad.titles~Soban loot.datapad.titles!~Coalition loot.datapad.titles!~Gaalsien loot.datapad.titles!~Khaaneph
+removeall NUN [SOBA]
