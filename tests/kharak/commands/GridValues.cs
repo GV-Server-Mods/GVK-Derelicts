@@ -341,6 +341,16 @@ namespace GVKDerelicts.Tests
 				MyAPIGateway.Utilities.SetVariable(words[0], int.Parse(words[1]));
 				return words[0] + "=" + words[1];
 			});
+			On("expectcounter", "expectcounter <name> <value>", "fails unless the MES sandbox counter equals value (0 when unset)", words =>
+			{
+				int expected = int.Parse(words[1]);
+				int actual;
+				if (!MyAPIGateway.Utilities.GetVariable(words[0], out actual))
+					actual = 0;
+				if (actual != expected)
+					throw new System.Exception(words[0] + " is " + actual + ", expected " + expected);
+				return words[0] + "=" + actual;
+			});
 
 			// setk's world chat value lists each line once; these count them. The counts come from setk's engine, as its own chat
 			// value gets them (SETestKitBridge Modding.Shown: mod message 5354446977), and chatmark sets the zero.
