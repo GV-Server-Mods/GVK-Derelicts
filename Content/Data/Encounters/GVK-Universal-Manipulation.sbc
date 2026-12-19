@@ -178,5 +178,77 @@
 				[LootProfiles:GVK-Universal-Loot-CrewLogs-KHAANEPH]
 			</Description>
 		</EntityComponent>
+		<!-- Lock-preserving faction crew log manipulations for GridsAreEditable:false / GridsAreDestructable:false grids -->
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Manipulation-CrewLogs-COALITION-NoEdit</SubtypeId>
+			</Id>
+			<Description>
+				[MES Manipulation]
+				[ManipulationChance:100]
+				[UseLootProfiles:true]
+				[LootProfiles:GVK-Universal-Loot-CrewLogs-COALITION]
+				[GridsAreEditable:false]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Manipulation-CrewLogs-SOBAN-NoEdit</SubtypeId>
+			</Id>
+			<Description>
+				[MES Manipulation]
+				[ManipulationChance:100]
+				[UseLootProfiles:true]
+				[LootProfiles:GVK-Universal-Loot-CrewLogs]
+				[LootProfiles:GVK-Universal-Loot-CrewLogs-SOBAN]
+				[GridsAreEditable:false]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Manipulation-CrewLogs-KHAANEPH-NoEdit</SubtypeId>
+			</Id>
+			<Description>
+				[MES Manipulation]
+				[ManipulationChance:100]
+				[UseLootProfiles:true]
+				[LootProfiles:GVK-Universal-Loot-CrewLogs]
+				[LootProfiles:GVK-Universal-Loot-CrewLogs-KHAANEPH]
+				[GridsAreEditable:false]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Manipulation-CrewLogs-SOBAN-Locked</SubtypeId>
+			</Id>
+			<Description>
+				[MES Manipulation]
+				[ManipulationChance:100]
+				[UseLootProfiles:true]
+				[LootProfiles:GVK-Universal-Loot-CrewLogs]
+				[LootProfiles:GVK-Universal-Loot-CrewLogs-SOBAN]
+				[GridsAreEditable:false]
+				[GridsAreDestructable:false]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Manipulation-CrewLogs-KHAANEPH-Locked</SubtypeId>
+			</Id>
+			<Description>
+				[MES Manipulation]
+				[ManipulationChance:100]
+				[UseLootProfiles:true]
+				[LootProfiles:GVK-Universal-Loot-CrewLogs]
+				[LootProfiles:GVK-Universal-Loot-CrewLogs-KHAANEPH]
+				[GridsAreEditable:false]
+				[GridsAreDestructable:false]
+			</Description>
+		</EntityComponent>
 	</EntityComponents>
 </Definitions>
