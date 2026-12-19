@@ -4,8 +4,8 @@ covers:
   - Content/Data/Encounters/GVK-Universal-Replacement.sbc
   - Content/Data/Encounters/Test/GVK-Test-SpawnGroups.sbc
   - tests/GVKDerelicts.Tests/WeaponIdTests.cs
-checked-against: MES 7029fe8
-checked: 2026-12-17
+checked-against: MES e1fee9f
+checked: 2026-12-18
 ---
 
 # NPC block coverage
@@ -19,6 +19,8 @@ Every `_NPC` block GVK_Weapons defines for a weapon with a player twin now has a
 The Sentinel is `KharakArsenal_SentinelTurret` (hub #869): the replacer row maps it to `KharakArsenal_SentinelTurret_NPC`, the production prefabs already hold the `_NPC` block (112 blocks), and both randomizer whitelists in `GVK-Universal-Manipulation.sbc` name it. The old hidden `SentinelTurret` (kept in GVK_Weapons for players' own old grids) has no row and no prefab holds it; `WeaponIdTests` skips it. GVK_Weapons is Kharak's only weapon mod (hub #871), so the tests read only it.
 
 The Avenger works the same way (hub #868): the replacer row maps `KharakArsenal_AvengerTurret` to `KharakArsenal_AvengerTurret_NPC`, the 7 prefabs that hold one (7 blocks) name the `_NPC` id, and both randomizer whitelists in `GVK-Universal-Manipulation.sbc` and the heavy ballistic dereliction list in `GVK-Universal-Dereliction.sbc` name it. The old NPC id has no legacy block (NPC content moves to new ids with no backwards compatibility, owner, 2026-12-13). The hidden legacy player block `GVK_AvengerGatlingTurret` has no row and no prefab holds it; `WeaponIdTests` skips it like the legacy Sentinel.
+
+The Thor (hub #876, the Hurricane heavy cannon until 2026-12-17) follows the same pattern: the replacer row maps `KharakArsenal_ThorTurret` to `KharakArsenal_ThorTurret_NPC`, the 8 production prefabs that hold one (14 blocks) name the `_NPC` id, and the `Battlecruiser` store prefab sells the player `KharakArsenal_ThorTurret` (4 blocks). The Thor is in neither randomizer whitelist. The old NPC id `ARYXHurricaneCannon_NPC` has no legacy block, and the hidden legacy player block `ARYXHurricaneCannon` has no row and no prefab holds it; `WeaponIdTests` skips it like the other legacy blocks, and `tests/kharak/scenarios/kharak-arsenal.txt` checks the Thor's player, legacy and NPC blocks.
 
 Prefabs that still hold a player weapon with a row: `LargeInteriorTurret` (46 blocks, 24 prefabs), the two flare launchers (7 blocks, 6 prefabs) and the reskin turrets.
 
