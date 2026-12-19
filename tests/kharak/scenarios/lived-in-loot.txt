@@ -1,0 +1,78 @@
+# Hub #885: lived-in loot on wrecks, cargo ships, and convoys.
+# Verifies non-cargo inventories populate after MES's 60-tick container fill, zero banned items appear,
+# Zone 1 stashes hold no Siege Chips or precious metals, crew log datapads spawn, and cargo ships and
+# convoys also receive lived-in loot.
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+chat /MES.Debug.ChangeBool.LargeWrecksEnabled.true
+removeall NWL Odin Mid
+removeall NWS Hauler Wreck
+removeall NCO [GAAL] Carrier
+removeall NCS [COAL] Carryall
+removeall NUN [GAAL]
+removeall NTS [COAL] Base
+
+# 1. Large wreck with Refinery, Assembler, SurvivalKit, Standard Beds (15), DeadBody06, Connectors (6), Cockpits (8)
+move player 16236,38084,7939
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-Odin
+until "NWL Odin Mid" exists=true within=60
+wait 3
+expect "NWL Odin Mid" loot.noncargo>0
+expect "NWL Odin Mid" loot.datapads>0
+# Refinery (1) and Assembler (1) are 100% chance, MinBlocks 1 -> both must hold valid input items
+expect "NWL Odin Mid/Refinery" items~"Ore/" items!~"Ingot/" items!~"/Ice=" items!~"/Platinum=" items!~"/Uranium="
+expect "NWL Odin Mid/Assembler" items~"Ingot/" items!~"Component/" items!~"/Ice=" items!~"/Platinum=" items!~"/Uranium=" items!~"/GVK_RUs="
+# Zero banned items across non-cargo blocks
+expect "NWL Odin Mid/CryoChamber" items!~/ZoneChip= items!~/Silver= items!~/Gold= items!~/Platinum= items!~/Missile200mmHoming= items!~/FlareBox= items!~/AntiPersonnelTurret_Mag= items!~/SemiAutoPistolItem= items!~/FullAutoPistolItem= items!~/AutomaticRifleItem= items!~/PreciseAutomaticRifleItem=
+expect "NWL Odin Mid/CubeBlock" items!~/ZoneChip= items!~/Missile200mmHoming= items!~/FlareBox= items!~/SemiAutoPistolItem= items!~/FullAutoPistolItem= items!~/AutomaticRifleItem= items!~/PreciseAutomaticRifleItem=
+expect "NWL Odin Mid/Cockpit" items!~/ZoneChip= items!~/Missile200mmHoming= items!~/FlareBox= items!~/SemiAutoPistolItem= items!~/FullAutoPistolItem= items!~/AutomaticRifleItem= items!~/PreciseAutomaticRifleItem=
+expect "NWL Odin Mid/ShipConnector" items!~/ZoneChip= items!~/Missile200mmHoming= items!~/FlareBox=
+removeall NWL Odin
+expect "NWL Odin Mid" exists=false within=10
+
+# 2. Zone 1 small wreck (NWS Hauler Wreck): InsetBed, DeadBody01, CorridorNarrowStowage, SurvivalKit, InsetConnector, Parachute, Cockpit
+move player 52599,19783,13894
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Hauler Wreck
+until "NWS Hauler Wreck" exists=true within=60
+wait 3
+expect "NWS Hauler Wreck" loot.noncargo>0
+expect "NWS Hauler Wreck" loot.datapads>0
+# No Siege Chips or precious metals in any Zone 1 stash
+expect "NWS Hauler Wreck/CryoChamber" items!~/ZoneChip= items!~/Silver= items!~/Gold= items!~/Platinum=
+expect "NWS Hauler Wreck/InteriorLight" items!~/ZoneChip= items!~/Silver= items!~/Gold= items!~/Platinum=
+expect "NWS Hauler Wreck/CubeBlock" items!~/ZoneChip= items!~/Silver= items!~/Gold= items!~/Platinum=
+expect "NWS Hauler Wreck/Cockpit" items!~/ZoneChip= items!~/Silver= items!~/Gold= items!~/Platinum=
+remove "NWS Hauler Wreck"
+expect "NWS Hauler Wreck" exists=false within=10
+
+# 3. Convoy lead (NCO [GAAL] Carrier): Refinery, Assembler, HalfBed, InsetBed, Cockpit, Freight
+move player 3070,34208,29316
+move player ground
+chat /MES.SDE.GVK-Test-SpawnGroup-CarrierRouteEnd
+until "NCO [GAAL] Carrier" exists=true within=60
+wait 3
+expect "NCO [GAAL] Carrier" loot.noncargo>0
+expect "NCO [GAAL] Carrier" loot.datapads>0
+expect "NCO [GAAL] Carrier/CryoChamber" items!~/ZoneChip= items!~/Silver= items!~/Gold= items!~/Platinum=
+removeall NCO [GAAL] Carrier
+removeall NUN [GAAL]
+
+# 4. Moving cargo ship (NCS [COAL] Carryall via Sevastopol Air contract): Beds, InsetKitchen, Cockpit, Connectors
+move player 61801,28033,38449
+move player ground
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounter-TradeStations-SpawnGroup-COALITIONBase
+chat /MES.SSE.GVK-StaticEncounter-TradeStations-SpawnGroup-COALITIONBase
+until "NTS [COAL] Base" exists=true within=60
+until "NTS [COAL] Base" contracts.offered~"Convoy Contract - Sevastopol (Air)" within=600
+acceptcontract Convoy Contract - Sevastopol (Air) at NTS [COAL] Base
+until "NCS [COAL] Carryall" exists=true within=60
+wait 3
+expect "NCS [COAL] Carryall" loot.noncargo>0
+expect "NCS [COAL] Carryall" loot.datapads>0
+expect "NCS [COAL] Carryall/CryoChamber" items!~/ZoneChip= items!~/Silver= items!~/Gold= items!~/Platinum=
+dropcontract Convoy Contract - Sevastopol (Air)
+removeall NCS [COAL] Carryall
+removeall NTS [COAL] Base
