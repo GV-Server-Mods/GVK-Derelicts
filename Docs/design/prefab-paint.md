@@ -26,7 +26,8 @@ The first calibration (`0.092, -0.032, 0.345`) matched `#D49B2A` but looked too 
 
 ## Which grids
 - Every `[COAL]` prefab and every store prefab, projector copies included.
-- Not the Caiman, Croc and Gator rovers or the two Siege Cruisers: they use the KHAANEPH colors.
+- Not the Caiman, Croc and Gator rovers or the Siege Cruiser: they use the KHAANEPH colors.
+- Four derelict wrecks, listed in `NPC_REPAINT` in the script: NWM Battlecruiser, NWM Support Cruiser, NWM Patria and NLO Ammo Cache. They still wore the old pale yellow (`0.108333334, -0.21, 0.55`), and the owner asked for a repaint on 2026-12-19. They run through the same rules, so their near-black greys become Dark Charcoal, their whites Off-White and their oranges Coalition Orange, and only the yellow changes visibly. Every other NPC grid stays as exported, including the 1 to 12 stray old-yellow blocks on the SOBA, KHAA and KOTH grids.
 - The Subawu Rover's hull was amber (`0.086, 0.13, 0.26`, just under the yellow rule's hue 0.09), which the first pass turned into Coalition Orange (482 blocks). The owner wants it yellow (2026-12-19), so on `YELLOW_BODY` grids (the Subawu Rover only) the orange rule gives Ochre Yellow. A normal S'jet vehicle keeps orange only as an accent (the Battlecruiser has 214 of 3,916 blocks); the Subawu had no yellow hull to accent, so all 482 orange blocks, functional blocks included, are now yellow. Its charcoal trim, Hazard_Armor stripes and black running gear are unchanged.
 
 ## Meerkat and Kuda Bike
