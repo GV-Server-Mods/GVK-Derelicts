@@ -117,9 +117,6 @@
 			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/LargeStorageBin1]
 			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/LargeStorageBin2]
 			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/LargeStorageBin3]
-			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/StorageShelf1]
-			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/StorageShelf2]
-			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/StorageShelf3]
 			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockCargoTerminal]
 			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockCargoTerminalHalf]
 			[ContainerTypes:GVK-ContainerTypes-Consumables]
@@ -156,7 +153,7 @@
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
 			<Id>
 				<TypeId>Inventory</TypeId>
-				<SubtypeId>GVK-Universal-Loot-Assembler</SubtypeId>
+				<SubtypeId>GVK-Universal-Loot-Assembler-Z1</SubtypeId>
 			</Id>
 			<Description>
 			[MES Loot]
@@ -164,18 +161,33 @@
 			[ContainerBlockTypes:MyObjectBuilder_Assembler/LargeAssembler]
 			[ContainerBlockTypes:MyObjectBuilder_Assembler/LargeAssemblerIndustrial]
 			[ContainerBlockTypes:MyObjectBuilder_Assembler/LargePrototechAssembler]
-			[ContainerTypes:GVK-ContainerTypes-IngotBasic]
-			[ContainerTypes:GVK-ContainerTypes-IngotExotic]
-			[ContainerTypes:GVK-ContainerTypes-ComponentBasic]
-			[ContainerTypes:GVK-ContainerTypes-ComponentAdvanced]
-			[MinBlocks:2]
-			[MaxBlocks:5]
+			[ContainerTypes:GVK-ContainerTypes-AssemblerInput-Z1]
+			[MinBlocks:1]
+			[MaxBlocks:3]
+			[Chance:100]
 			</Description>
 		</EntityComponent>
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
 			<Id>
 				<TypeId>Inventory</TypeId>
-				<SubtypeId>GVK-Universal-Loot-Refinery</SubtypeId>
+				<SubtypeId>GVK-Universal-Loot-Assembler-Z23</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_Assembler/BasicAssembler]
+			[ContainerBlockTypes:MyObjectBuilder_Assembler/LargeAssembler]
+			[ContainerBlockTypes:MyObjectBuilder_Assembler/LargeAssemblerIndustrial]
+			[ContainerBlockTypes:MyObjectBuilder_Assembler/LargePrototechAssembler]
+			[ContainerTypes:GVK-ContainerTypes-AssemblerInput-Z23]
+			[MinBlocks:1]
+			[MaxBlocks:3]
+			[Chance:100]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-Refinery-Z1</SubtypeId>
 			</Id>
 			<Description>
 			[MES Loot]
@@ -183,12 +195,58 @@
 			[ContainerBlockTypes:MyObjectBuilder_Refinery/LargeRefinery]
 			[ContainerBlockTypes:MyObjectBuilder_Refinery/LargeRefineryIndustrial]
 			[ContainerBlockTypes:MyObjectBuilder_Refinery/LargePrototechRefinery]
-			[ContainerTypes:GVK-ContainerTypes-OreBasic]
-			[ContainerTypes:GVK-ContainerTypes-OreExotic]
-			[ContainerTypes:GVK-ContainerTypes-IngotBasic]
-			[ContainerTypes:GVK-ContainerTypes-IngotExotic]
-			[MinBlocks:2]
-			[MaxBlocks:5]
+			[ContainerTypes:GVK-ContainerTypes-RefineryInput-Z1]
+			[MinBlocks:1]
+			[MaxBlocks:3]
+			[Chance:100]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-Refinery-Z23</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_Refinery/Blast Furnace]
+			[ContainerBlockTypes:MyObjectBuilder_Refinery/LargeRefinery]
+			[ContainerBlockTypes:MyObjectBuilder_Refinery/LargeRefineryIndustrial]
+			[ContainerBlockTypes:MyObjectBuilder_Refinery/LargePrototechRefinery]
+			[ContainerTypes:GVK-ContainerTypes-RefineryInput-Z23]
+			[MinBlocks:1]
+			[MaxBlocks:3]
+			[Chance:100]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-SurvivalKit</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_SurvivalKit/SurvivalKit]
+			[ContainerBlockTypes:MyObjectBuilder_SurvivalKit/SurvivalKitLarge]
+			[ContainerBlockTypes:MyObjectBuilder_SurvivalKit/SurvivalKitLargeReskin]
+			[ContainerBlockTypes:MyObjectBuilder_SurvivalKit/SurvivalKitSmallReskin]
+			[ContainerTypes:GVK-ContainerTypes-SurvivalKit]
+			[MinBlocks:1]
+			[MaxBlocks:2]
+			[Chance:60]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-FoodProcessor</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_Assembler/FoodProcessor]
+			[ContainerTypes:GVK-ContainerTypes-FoodProcessor]
+			[MinBlocks:1]
+			[MaxBlocks:2]
+			[Chance:100]
 			</Description>
 		</EntityComponent>
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
@@ -211,18 +269,10 @@
 			[ContainerBlockTypes:MyObjectBuilder_Cockpit/BuggyCockpit]
 			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SmallBlockFlushCockpit]
 			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SmallBlockCapCockpit]
-			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockConsoleModuleInvertedCorner]
-			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockConsoleModuleScreens]
-			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SmallBlockStandingCockpit]
-			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockStandingCockpit]
 			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockModularBridgeCockpit]
 			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SpeederCockpit]
 			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SpeederCockpitCompact]
 			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockCaptainDesk]
-			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockSuspendedControlSeat]
-			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockSuspendedControlSeatB]
-			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SmallBlockSuspendedControlSeat]
-			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SmallBlockSuspendedControlSeatB]
 			[ContainerTypes:GVK-ContainerTypes-PistolWeapon]
 			[ContainerTypes:GVK-ContainerTypes-RifleWeapon1]
 			[ContainerTypes:GVK-ContainerTypes-RifleWeapon2]
@@ -269,21 +319,17 @@
 			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockLockers]
 			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockInsetBookshelf]
 			[ContainerBlockTypes:MyObjectBuilder_InteriorLight/LargeBlockInsetKitchen]
-			[ContainerBlockTypes:MyObjectBuilder_SurvivalKit/SurvivalKitLargeReskin]
-			[ContainerBlockTypes:MyObjectBuilder_SurvivalKit/SurvivalKitLarge]
-			[ContainerBlockTypes:MyObjectBuilder_SurvivalKit/SurvivalKitSmallReskin]
 			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockLabCabinet]
 			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockLabCornerDesk]
 			[ContainerBlockTypes:MyObjectBuilder_TerminalBlock/LargeFreezer]
 			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockLabDeskSeat]
 			[ContainerBlockTypes:MyObjectBuilder_InteriorLight/CorridorNarrowStowage]
-			[ContainerBlockTypes:MyObjectBuilder_Assembler/FoodProcessor]
 			[ContainerTypes:GVK-ContainerTypes-Consumables]
 			[ContainerTypes:FoodItems]
 			[ContainerTypes:GVK-ContainerTypes-SpoiledFood]
 			[ContainerTypes:GVK-ContainerTypes-SmallStash]
-			[MinBlocks:5]
-			[MaxBlocks:15]
+			[MinBlocks:2]
+			[MaxBlocks:5]
 			[AppendNameToBlock:true]
 			[AppendedName: (Stash)]
 			[Chance:100]
@@ -296,21 +342,449 @@
 			</Id>
 			<Description>
 			[MES Loot]
-			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockHalfBed]
-			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockHalfBedOffset]
 			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockInsetBed]
-			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/SmallBlockBunkBed]
-			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockBed]
 			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockCryoLabVat]
 			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockCryoRoom]
 			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockCryoChamber]
 			[ContainerTypes:GVK-ContainerTypes-SmallStash]
 			[ContainerTypes:FoodItems]
 			[MinBlocks:2]
-			[MaxBlocks:6]
+			[MaxBlocks:5]
 			[AppendNameToBlock:true]
 			[AppendedName: (Stash)]
 			[Chance:100]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-Beds-Standard</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockBed]
+			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockHalfBed]
+			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockHalfBedOffset]
+			[ContainerTypes:GVK-ContainerTypes-BedPersonal]
+			[MinBlocks:2]
+			[MaxBlocks:5]
+			[AppendNameToBlock:true]
+			[AppendedName: (Stash)]
+			[Chance:100]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-Corpses</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/DeadBody01]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/DeadBody02]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/DeadBody03]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/DeadBody04]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/DeadBody05]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/DeadBody06]
+			[ContainerTypes:GVK-ContainerTypes-CrewPersonal]
+			[MinBlocks:1]
+			[MaxBlocks:3]
+			[Chance:75]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-Connectors</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_ShipConnector/Connector]
+			[ContainerBlockTypes:MyObjectBuilder_ShipConnector/ConnectorMedium]
+			[ContainerBlockTypes:MyObjectBuilder_ShipConnector/ConnectorSmall]
+			[ContainerBlockTypes:MyObjectBuilder_ShipConnector/LargeBlockInsetConnector]
+			[ContainerBlockTypes:MyObjectBuilder_ShipConnector/LargeBlockInsetConnectorSmall]
+			[ContainerTypes:GVK-ContainerTypes-ConnectorResidue]
+			[MinBlocks:1]
+			[MaxBlocks:2]
+			[Chance:35]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-Welders</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_ShipWelder/LargeShipWelder]
+			[ContainerBlockTypes:MyObjectBuilder_ShipWelder/LargeShipWelderReskin]
+			[ContainerBlockTypes:MyObjectBuilder_ShipWelder/SmallShipWelder]
+			[ContainerBlockTypes:MyObjectBuilder_ShipWelder/SmallShipWelderReskin]
+			[ContainerTypes:GVK-ContainerTypes-WelderResidue]
+			[MinBlocks:1]
+			[MaxBlocks:2]
+			[Chance:35]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-Grinders</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_ShipGrinder/LargeShipGrinder]
+			[ContainerBlockTypes:MyObjectBuilder_ShipGrinder/LargeShipGrinderReskin]
+			[ContainerBlockTypes:MyObjectBuilder_ShipGrinder/SmallShipGrinder]
+			[ContainerBlockTypes:MyObjectBuilder_ShipGrinder/SmallShipGrinderReskin]
+			[ContainerTypes:GVK-ContainerTypes-GrinderResidue]
+			[MinBlocks:1]
+			[MaxBlocks:2]
+			[Chance:35]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-Drills</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_Drill/LargeBlockDrill]
+			[ContainerBlockTypes:MyObjectBuilder_Drill/LargeBlockDrillReskin]
+			[ContainerBlockTypes:MyObjectBuilder_Drill/SmallBlockDrill]
+			[ContainerBlockTypes:MyObjectBuilder_Drill/SmallBlockDrillReskin]
+			[ContainerTypes:GVK-ContainerTypes-DrillResidue]
+			[MinBlocks:1]
+			[MaxBlocks:2]
+			[Chance:35]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-Parachutes</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_Parachute/LgParachute]
+			[ContainerBlockTypes:MyObjectBuilder_Parachute/SmParachute]
+			[ContainerTypes:GVK-ContainerTypes-ParachuteCanvas]
+			[MinBlocks:1]
+			[MaxBlocks:2]
+			[Chance:35]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-CrewLogs</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockBed]
+			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockHalfBed]
+			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockHalfBedOffset]
+			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockInsetBed]
+			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockCryoLabVat]
+			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockCryoRoom]
+			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockCryoChamber]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockCockpit]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockCockpitSeat]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SmallBlockCockpit]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/DBSmallBlockFighterCockpit]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/CockpitOpen]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/RoverCockpit]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/OpenCockpitSmall]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/OpenCockpitLarge]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SmallBlockCockpitIndustrial]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockCockpitIndustrial]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/BuggyCockpit]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SmallBlockFlushCockpit]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SmallBlockCapCockpit]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockModularBridgeCockpit]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SpeederCockpit]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SpeederCockpitCompact]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockCaptainDesk]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/DeadBody01]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/DeadBody02]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/DeadBody03]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/DeadBody04]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/DeadBody05]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/DeadBody06]
+			[AddDatapads:true]
+			[DatapadFileSource:GVK-TextTemplate-CrewLogs.xml]
+			[DatapadIndex:-1]
+			[DatapadCount:1]
+			[MinBlocks:1]
+			[MaxBlocks:1]
+			[Chance:100]
+			</Description>
+		</EntityComponent>
+		<!-- Lower-block-count lived-in profiles for moving cargo ships and convoys -->
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-Freight-Cargo</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/Freight1]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/Freight2]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/Freight3]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/LargeBarrel]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/SmallBarrel]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/LargeBarrelThree]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/LargeBarrelStack]
+			[ContainerBlockTypes:MyObjectBuilder_TerminalBlock/LargeCrate]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/LargeStorageBin1]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/LargeStorageBin2]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/LargeStorageBin3]
+			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockCargoTerminal]
+			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockCargoTerminalHalf]
+			[ContainerTypes:GVK-ContainerTypes-Consumables]
+			[ContainerTypes:GVK-ContainerTypes-Mixed1]
+			[ContainerTypes:GVK-ContainerTypes-Mixed2]
+			[ContainerTypes:GVK-ContainerTypes-Mixed3]
+			[ContainerTypes:GVK-ContainerTypes-Mixed4]
+			[ContainerTypes:GVK-ContainerTypes-ComponentBasic]
+			[ContainerTypes:GVK-ContainerTypes-IngotBasic]
+			[MinBlocks:1]
+			[MaxBlocks:3]
+			[AppendNameToBlock:true]
+			[AppendedName: (Loot)]
+			[Chance:100]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-H2Generator-Cargo</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_OxygenGenerator/OxygenGeneratorSmall]
+			[ContainerBlockTypes:MyObjectBuilder_OxygenGenerator/(null)]
+			[ContainerBlockTypes:MyObjectBuilder_OxygenGenerator/LargeBlockOxygenGeneratorLab]
+			[ContainerBlockTypes:MyObjectBuilder_OxygenGenerator/SmallBlockOxygenGeneratorLab]
+			[ContainerBlockTypes:MyObjectBuilder_OxygenGenerator/IrrigationSystem]
+			[ContainerTypes:GVK-ContainerTypes-H2Generator]
+			[MinBlocks:1]
+			[MaxBlocks:2]
+			[Chance:100]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-Assembler-Cargo</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_Assembler/BasicAssembler]
+			[ContainerBlockTypes:MyObjectBuilder_Assembler/LargeAssembler]
+			[ContainerBlockTypes:MyObjectBuilder_Assembler/LargeAssemblerIndustrial]
+			[ContainerBlockTypes:MyObjectBuilder_Assembler/LargePrototechAssembler]
+			[ContainerTypes:GVK-ContainerTypes-AssemblerInput-Z23]
+			[MinBlocks:1]
+			[MaxBlocks:1]
+			[Chance:100]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-Refinery-Cargo</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_Refinery/Blast Furnace]
+			[ContainerBlockTypes:MyObjectBuilder_Refinery/LargeRefinery]
+			[ContainerBlockTypes:MyObjectBuilder_Refinery/LargeRefineryIndustrial]
+			[ContainerBlockTypes:MyObjectBuilder_Refinery/LargePrototechRefinery]
+			[ContainerTypes:GVK-ContainerTypes-RefineryInput-Z23]
+			[MinBlocks:1]
+			[MaxBlocks:1]
+			[Chance:100]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-Cockpit-Cargo</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockCockpit]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockCockpitSeat]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SmallBlockCockpit]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/DBSmallBlockFighterCockpit]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/CockpitOpen]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/RoverCockpit]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/OpenCockpitSmall]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/OpenCockpitLarge]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SmallBlockCockpitIndustrial]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockCockpitIndustrial]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/BuggyCockpit]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SmallBlockFlushCockpit]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SmallBlockCapCockpit]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockModularBridgeCockpit]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SpeederCockpit]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SpeederCockpitCompact]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockCaptainDesk]
+			[ContainerTypes:GVK-ContainerTypes-PistolWeapon]
+			[ContainerTypes:GVK-ContainerTypes-RifleWeapon1]
+			[ContainerTypes:GVK-ContainerTypes-RifleWeapon2]
+			[ContainerTypes:GVK-ContainerTypes-Consumables]
+			[MinBlocks:1]
+			[MaxBlocks:1]
+			[AppendNameToBlock:true]
+			[AppendedName: (Stash)]
+			[Chance:100]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-Armory-Cargo</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockLockers]
+			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockLockerRoom]
+			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockLockerRoomCorner]
+			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockWeaponRack]
+			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/SmallBlockWeaponRack]
+			[ContainerTypes:GVK-ContainerTypes-Tool]
+			[ContainerTypes:GVK-ContainerTypes-PistolWeapon]
+			[ContainerTypes:GVK-ContainerTypes-RifleWeapon1]
+			[ContainerTypes:GVK-ContainerTypes-RifleWeapon2]
+			[ContainerTypes:GVK-ContainerTypes-LauncherWeapon1]
+			[ContainerTypes:GVK-ContainerTypes-LauncherWeapon2]
+			[MinBlocks:1]
+			[MaxBlocks:2]
+			[AppendNameToBlock:true]
+			[AppendedName: (Tools)]
+			[Chance:100]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-LivingArea-Cargo</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockLockers]
+			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockInsetBookshelf]
+			[ContainerBlockTypes:MyObjectBuilder_InteriorLight/LargeBlockInsetKitchen]
+			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockLabCabinet]
+			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockLabCornerDesk]
+			[ContainerBlockTypes:MyObjectBuilder_TerminalBlock/LargeFreezer]
+			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockLabDeskSeat]
+			[ContainerBlockTypes:MyObjectBuilder_InteriorLight/CorridorNarrowStowage]
+			[ContainerTypes:GVK-ContainerTypes-Consumables]
+			[ContainerTypes:FoodItems]
+			[ContainerTypes:GVK-ContainerTypes-SpoiledFood]
+			[ContainerTypes:GVK-ContainerTypes-SmallStash]
+			[MinBlocks:1]
+			[MaxBlocks:2]
+			[AppendNameToBlock:true]
+			[AppendedName: (Stash)]
+			[Chance:100]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-Beds-Cargo</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockInsetBed]
+			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockCryoLabVat]
+			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockCryoRoom]
+			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockCryoChamber]
+			[ContainerTypes:GVK-ContainerTypes-SmallStash]
+			[ContainerTypes:FoodItems]
+			[MinBlocks:1]
+			[MaxBlocks:2]
+			[AppendNameToBlock:true]
+			[AppendedName: (Stash)]
+			[Chance:100]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-Beds-Standard-Cargo</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockBed]
+			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockHalfBed]
+			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockHalfBedOffset]
+			[ContainerTypes:GVK-ContainerTypes-BedPersonal]
+			[MinBlocks:1]
+			[MaxBlocks:2]
+			[AppendNameToBlock:true]
+			[AppendedName: (Stash)]
+			[Chance:100]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-Connectors-Cargo</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_ShipConnector/Connector]
+			[ContainerBlockTypes:MyObjectBuilder_ShipConnector/ConnectorMedium]
+			[ContainerBlockTypes:MyObjectBuilder_ShipConnector/ConnectorSmall]
+			[ContainerBlockTypes:MyObjectBuilder_ShipConnector/LargeBlockInsetConnector]
+			[ContainerBlockTypes:MyObjectBuilder_ShipConnector/LargeBlockInsetConnectorSmall]
+			[ContainerTypes:GVK-ContainerTypes-ConnectorResidue]
+			[MinBlocks:1]
+			[MaxBlocks:1]
+			[Chance:35]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-SurvivalKit-Cargo</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_SurvivalKit/SurvivalKit]
+			[ContainerBlockTypes:MyObjectBuilder_SurvivalKit/SurvivalKitLarge]
+			[ContainerBlockTypes:MyObjectBuilder_SurvivalKit/SurvivalKitLargeReskin]
+			[ContainerBlockTypes:MyObjectBuilder_SurvivalKit/SurvivalKitSmallReskin]
+			[ContainerTypes:GVK-ContainerTypes-SurvivalKit]
+			[MinBlocks:1]
+			[MaxBlocks:1]
+			[Chance:60]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Loot-Corpses-Cargo</SubtypeId>
+			</Id>
+			<Description>
+			[MES Loot]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/DeadBody01]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/DeadBody02]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/DeadBody03]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/DeadBody04]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/DeadBody05]
+			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/DeadBody06]
+			[ContainerTypes:GVK-ContainerTypes-CrewPersonal]
+			[MinBlocks:1]
+			[MaxBlocks:1]
+			[Chance:50]
 			</Description>
 		</EntityComponent>
 		<!-- Mission Contract Loot -->
@@ -330,26 +804,17 @@
 			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockLargeContainer]
 			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockLargeIndustrialContainer]
 			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/SmallBlockModularContainer]
-			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockHalfBed]
-			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockHalfBedOffset]
 			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockInsetBed]
-			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/SmallBlockBunkBed]
-			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockBed]
 			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockCryoLabVat]
 			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockCryoRoom]
 			[ContainerBlockTypes:MyObjectBuilder_CryoChamber/LargeBlockCryoChamber]
 			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockInsetBookshelf]
 			[ContainerBlockTypes:MyObjectBuilder_InteriorLight/LargeBlockInsetKitchen]
-			[ContainerBlockTypes:MyObjectBuilder_SurvivalKit/SurvivalKitLargeReskin]
-			[ContainerBlockTypes:MyObjectBuilder_SurvivalKit/SurvivalKitLarge]
-			[ContainerBlockTypes:MyObjectBuilder_SurvivalKit/SurvivalKitSmallReskin]
 			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockLabCabinet]
 			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockLabCornerDesk]
 			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockLabDeskSeat]
 			[ContainerBlockTypes:MyObjectBuilder_InteriorLight/CorridorNarrowStowage]
 			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockLockers]
-			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockLockerRoom]
-			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockLockerRoomCorner]
 			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockWeaponRack]
 			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/SmallBlockWeaponRack]
 			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/Freight1]
@@ -363,9 +828,6 @@
 			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/LargeStorageBin1]
 			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/LargeStorageBin2]
 			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/LargeStorageBin3]
-			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/StorageShelf1]
-			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/StorageShelf2]
-			[ContainerBlockTypes:MyObjectBuilder_CubeBlock/StorageShelf3]
 			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockCargoTerminal]
 			[ContainerBlockTypes:MyObjectBuilder_CargoContainer/LargeBlockCargoTerminalHalf]
 			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockCockpit]
@@ -381,18 +843,10 @@
 			[ContainerBlockTypes:MyObjectBuilder_Cockpit/BuggyCockpit]
 			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SmallBlockFlushCockpit]
 			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SmallBlockCapCockpit]
-			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockConsoleModuleInvertedCorner]
-			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockConsoleModuleScreens]
-			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SmallBlockStandingCockpit]
-			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockStandingCockpit]
 			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockModularBridgeCockpit]
 			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SpeederCockpit]
 			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SpeederCockpitCompact]
 			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockCaptainDesk]
-			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockSuspendedControlSeat]
-			[ContainerBlockTypes:MyObjectBuilder_Cockpit/LargeBlockSuspendedControlSeatB]
-			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SmallBlockSuspendedControlSeat]
-			[ContainerBlockTypes:MyObjectBuilder_Cockpit/SmallBlockSuspendedControlSeatB]
 			[ContainerTypes:Kharak_Loot_Mission]
 			[MinBlocks:1]
 			[MaxBlocks:2]
