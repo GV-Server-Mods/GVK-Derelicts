@@ -1,0 +1,22 @@
+# Hub #806: MES admin despawns (/MES.Debug.DeleteGrid) of an alliance structure set GVK_DespawnedByRule and do not deduct Influence.
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+removeall Outpost
+
+counter SOBAN_Influence 10
+
+move player 40145,37004,3687
+move player ground
+chat /MES.SPI.GVK-Alliance-Outpost-SpawnGroup-SOBAN
+until "Outpost" exists=true within=60
+wait 5
+rename Outpost as Outpost
+
+mesdespawn Outpost
+until Outpost exists=false within=15
+wait 5
+
+actionran 1 GVK-Universal-Action-AdminDespawn Outpost
+actionran 0 InfluenceDespawned Outpost
+expectcounter SOBAN_Influence 10
