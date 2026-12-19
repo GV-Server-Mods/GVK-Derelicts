@@ -85,13 +85,24 @@ dropcontract Convoy Contract - Sevastopol (Air)
 removeall NCS [COAL] Carryall
 removeall NTS [COAL] Base
 
-# 5. SOBAN unit (NUN [SOBA] Battlecruiser): Soban faction log + generic log, never another faction's log
-move player 53716,25400,12153
+# 5. SOBAN influence-zone wreck (NWM [SOBA] Battlecruiser in Soban Territory): Soban faction log + generic log, never another faction's log
+move player 45883,50407,12500
 move player ground
-removeall NUN [SOBA]
-chat /MES.SDE.GVK-Test-SpawnGroup-Battlecruiser
-until "NUN [SOBA] Battlecruiser" exists=true within=60
+removeall NWM [SOBA]
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM [SOBA] Battlecruiser
+until "NWM [SOBA] Battlecruiser" exists=true within=60
 wait 3
-expect "NUN [SOBA] Battlecruiser" loot.datapads>=2
-expect "NUN [SOBA] Battlecruiser" loot.datapad.titles~Soban loot.datapad.titles!~Coalition loot.datapad.titles!~Gaalsien loot.datapad.titles!~Khaaneph
-removeall NUN [SOBA]
+expect "NWM [SOBA] Battlecruiser" loot.datapads>=2
+expect "NWM [SOBA] Battlecruiser" loot.datapad.titles~Soban loot.datapad.titles!~Coalition loot.datapad.titles!~Gaalsien loot.datapad.titles!~Khaaneph
+removeall NWM [SOBA]
+
+# 6. KHAANEPH influence-zone wreck (NWM [KHAA] Siege Cruiser in Khaaneph Territory): Khaaneph faction log + generic log, never another faction's log
+move player 20802,21835,57945
+move player ground
+removeall NWM [KHAA]
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM [KHAA] Siege Cruiser
+until "NWM [KHAA] Siege Cruiser" exists=true within=60
+wait 3
+expect "NWM [KHAA] Siege Cruiser" loot.datapads>=2
+expect "NWM [KHAA] Siege Cruiser" loot.datapad.titles~Khaaneph loot.datapad.titles!~Coalition loot.datapad.titles!~Gaalsien loot.datapad.titles!~Soban
+removeall NWM [KHAA]

@@ -61,13 +61,13 @@ namespace GVKDerelicts.Tests
 				}
 				return found;
 			});
-			Adds<IMyCubeGrid>("loot.datapads", "Datapad items placed in non-cargo blocks on the grid", grid =>
+			Adds<IMyCubeGrid>("loot.datapads", "Datapad items placed in lootable blocks on the grid", grid =>
 			{
 				int found = 0;
 				foreach (var block in Blocks(grid))
 				{
 					var fat = block.FatBlock;
-					if (fat == null || !fat.HasInventory || fat is IMyCargoContainer || fat is IMyUserControllableGun
+					if (fat == null || !fat.HasInventory || fat is IMyUserControllableGun
 						|| fat is IMyPowerProducer || fat is IMyGasGenerator || fat is IMyGasTank)
 						continue;
 					for (int i = 0; i < fat.InventoryCount; i++)
@@ -77,13 +77,13 @@ namespace GVKDerelicts.Tests
 				}
 				return found;
 			});
-			Adds<IMyCubeGrid>("loot.datapad.titles", "titles of Datapad items in non-cargo blocks, joined by ' | ', or none", grid =>
+			Adds<IMyCubeGrid>("loot.datapad.titles", "titles of Datapad items in lootable blocks, joined by ' | ', or none", grid =>
 			{
 				var titles = new List<string>();
 				foreach (var block in Blocks(grid))
 				{
 					var fat = block.FatBlock;
-					if (fat == null || !fat.HasInventory || fat is IMyCargoContainer || fat is IMyUserControllableGun
+					if (fat == null || !fat.HasInventory || fat is IMyUserControllableGun
 						|| fat is IMyPowerProducer || fat is IMyGasGenerator || fat is IMyGasTank)
 						continue;
 					for (int i = 0; i < fat.InventoryCount; i++)
