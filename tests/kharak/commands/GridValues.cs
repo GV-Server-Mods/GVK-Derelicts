@@ -43,6 +43,59 @@ namespace GVKDerelicts.Tests
 				}
 				return found;
 			});
+			Adds<IMyCubeGrid>("loot.noncargo", "non-cargo inventory blocks holding items (production, beds, bodies, connectors, cockpits, galleys, freight)", grid =>
+			{
+				int found = 0;
+				foreach (var block in Blocks(grid))
+				{
+					var fat = block.FatBlock;
+					if (fat == null || !fat.HasInventory || fat is IMyCargoContainer || fat is IMyUserControllableGun
+						|| fat is IMyPowerProducer || fat is IMyGasGenerator || fat is IMyGasTank)
+						continue;
+					for (int i = 0; i < fat.InventoryCount; i++)
+						if (fat.GetInventory(i).ItemCount > 0)
+						{
+							found++;
+							break;
+						}
+				}
+				return found;
+			});
+			Adds<IMyCubeGrid>("loot.datapads", "Datapad items placed in lootable blocks on the grid", grid =>
+			{
+				int found = 0;
+				foreach (var block in Blocks(grid))
+				{
+					var fat = block.FatBlock;
+					if (fat == null || !fat.HasInventory || fat is IMyUserControllableGun
+						|| fat is IMyPowerProducer || fat is IMyGasGenerator || fat is IMyGasTank)
+						continue;
+					for (int i = 0; i < fat.InventoryCount; i++)
+						foreach (var item in fat.GetInventory(i).GetItems())
+							if (item.Content.SubtypeName == "Datapad")
+								found++;
+				}
+				return found;
+			});
+			Adds<IMyCubeGrid>("loot.datapad.titles", "titles of Datapad items in lootable blocks, joined by ' | ', or none", grid =>
+			{
+				var titles = new List<string>();
+				foreach (var block in Blocks(grid))
+				{
+					var fat = block.FatBlock;
+					if (fat == null || !fat.HasInventory || fat is IMyUserControllableGun
+						|| fat is IMyPowerProducer || fat is IMyGasGenerator || fat is IMyGasTank)
+						continue;
+					for (int i = 0; i < fat.InventoryCount; i++)
+						foreach (var item in fat.GetInventory(i).GetItems())
+						{
+							var pad = item.Content as Sandbox.Common.ObjectBuilders.Definitions.MyObjectBuilder_Datapad;
+							if (pad != null)
+								titles.Add((pad.Name ?? "").Trim());
+						}
+				}
+				return titles.Count == 0 ? "none" : string.Join(" | ", titles);
+			});
 
 			Adds<IMyCubeGrid>("owner.type", "the economy type (Builder, Miner, Trader...) of the faction that owns most of the grid", grid =>
 			{

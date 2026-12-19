@@ -994,7 +994,7 @@
 					<Frequency>1</Frequency>
 					<Id>
 						<TypeId>ConsumableItem</TypeId>
-						<SubtypeId>MealPack_Tacos</SubtypeId>
+						<SubtypeId>MealPack_StreetTacos</SubtypeId>
 					</Id>
 				</Item>
 				<Item AmountMin="1" AmountMax="1">
@@ -2303,7 +2303,7 @@
 				</Item>
 			</Items>
 		</ContainerType>
-		<ContainerType CountMin="1" CountMax="2"> <!-- Small Stash of Precious Items -->
+		<ContainerType CountMin="1" CountMax="2"> <!-- Small Stash of Personal Items -->
 			<Id>
 				<TypeId>ContainerTypeDefinition</TypeId>
 				<SubtypeId>GVK-ContainerTypes-SmallStash</SubtypeId>
@@ -2330,6 +2330,20 @@
 						<SubtypeId>RadiationKit</SubtypeId>
 					</Id>
 				</Item>
+				<Item AmountMin="1" AmountMax="2">
+					<Frequency>1.5</Frequency>
+					<Id>
+						<TypeId>ConsumableItem</TypeId>
+						<SubtypeId>ClangCola</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="1" AmountMax="2">
+					<Frequency>1.5</Frequency>
+					<Id>
+						<TypeId>ConsumableItem</TypeId>
+						<SubtypeId>CosmicCoffee</SubtypeId>
+					</Id>
+				</Item>
 				<!-- Flare Gun -->
 				<Item AmountMin="1" AmountMax="1" Set="FlareGun">
 					<Frequency>2</Frequency>
@@ -2345,35 +2359,7 @@
 						<SubtypeId>FlareClip</SubtypeId>
 					</Id>
 				</Item>
-				<Item AmountMin="2" AmountMax="36">
-					<Frequency>2</Frequency>
-					<Id>
-						<TypeId>Component</TypeId>
-						<SubtypeId>ZoneChip</SubtypeId>
-					</Id>
-				</Item>
-				<Item AmountMin="25" AmountMax="200">
-					<Frequency>2</Frequency>
-					<Id>
-						<TypeId>Ingot</TypeId>
-						<SubtypeId>Silver</SubtypeId>
-					</Id>
-				</Item>
-				<Item AmountMin="25" AmountMax="200">
-					<Frequency>2</Frequency>
-					<Id>
-						<TypeId>Ingot</TypeId>
-						<SubtypeId>Platinum</SubtypeId>
-					</Id>
-				</Item>
-				<Item AmountMin="25" AmountMax="200">
-					<Frequency>2</Frequency>
-					<Id>
-						<TypeId>Ingot</TypeId>
-						<SubtypeId>Gold</SubtypeId>
-					</Id>
-				</Item>
-				<Item AmountMin="100" AmountMax="5000">
+				<Item AmountMin="100" AmountMax="1000">
 					<Frequency>2</Frequency>
 					<Id>
 						<TypeId>PhysicalObject</TypeId>
@@ -2394,15 +2380,637 @@
 						<SubtypeId>SabiroidPlushie</SubtypeId>
 					</Id>
 				</Item>
-				<Item AmountMin="1" AmountMax="1">
-					<Frequency>0.5</Frequency>
-					<StoryCategory>EconomyStation</StoryCategory>
+			</Items>
+		</ContainerType>
+		<!-- Lived-in production, crew, and utility tables (GVK-Settings#885) -->
+		<ContainerType CountMin="1" CountMax="2">
+			<Id>
+				<TypeId>ContainerTypeDefinition</TypeId>
+				<SubtypeId>GVK-ContainerTypes-RefineryInput-Z1</SubtypeId>
+			</Id>
+			<Items>
+				<Item AmountMin="250" AmountMax="1000">
+					<Frequency>1.5</Frequency>
 					<Id>
-						<TypeId>Datapad</TypeId>
-						<SubtypeId>Datapad</SubtypeId>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Iron</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="250" AmountMax="1000">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Silicon</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="250" AmountMax="1000">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Nickel</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="250" AmountMax="1000">
+					<Frequency>0.75</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Cobalt</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="250" AmountMax="1000">
+					<Frequency>1.5</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Stone</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="100" AmountMax="400">
+					<Frequency>1.2</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Scrap</SubtypeId>
+					</Id>
+				</Item>
+			</Items>
+		</ContainerType>
+		<ContainerType CountMin="1" CountMax="3">
+			<Id>
+				<TypeId>ContainerTypeDefinition</TypeId>
+				<SubtypeId>GVK-ContainerTypes-RefineryInput-Z23</SubtypeId>
+			</Id>
+			<Items>
+				<Item AmountMin="250" AmountMax="1000">
+					<Frequency>1.5</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Iron</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="250" AmountMax="1000">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Silicon</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="250" AmountMax="1000">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Nickel</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="250" AmountMax="1000">
+					<Frequency>0.75</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Cobalt</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="250" AmountMax="1000">
+					<Frequency>1.2</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Stone</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="100" AmountMax="400">
+					<Frequency>1.2</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Scrap</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="100" AmountMax="350">
+					<Frequency>0.5</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Silver</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="50" AmountMax="200">
+					<Frequency>0.35</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Gold</SubtypeId>
+					</Id>
+				</Item>
+			</Items>
+		</ContainerType>
+		<ContainerType CountMin="1" CountMax="2">
+			<Id>
+				<TypeId>ContainerTypeDefinition</TypeId>
+				<SubtypeId>GVK-ContainerTypes-AssemblerInput-Z1</SubtypeId>
+			</Id>
+			<Items>
+				<Item AmountMin="50" AmountMax="250">
+					<Frequency>1.5</Frequency>
+					<Id>
+						<TypeId>Ingot</TypeId>
+						<SubtypeId>Iron</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="50" AmountMax="250">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Ingot</TypeId>
+						<SubtypeId>Silicon</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="50" AmountMax="250">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Ingot</TypeId>
+						<SubtypeId>Nickel</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="50" AmountMax="250">
+					<Frequency>0.75</Frequency>
+					<Id>
+						<TypeId>Ingot</TypeId>
+						<SubtypeId>Cobalt</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="50" AmountMax="200">
+					<Frequency>0.5</Frequency>
+					<Id>
+						<TypeId>Ingot</TypeId>
+						<SubtypeId>Magnesium</SubtypeId>
+					</Id>
+				</Item>
+			</Items>
+		</ContainerType>
+		<ContainerType CountMin="1" CountMax="3">
+			<Id>
+				<TypeId>ContainerTypeDefinition</TypeId>
+				<SubtypeId>GVK-ContainerTypes-AssemblerInput-Z23</SubtypeId>
+			</Id>
+			<Items>
+				<Item AmountMin="50" AmountMax="250">
+					<Frequency>1.5</Frequency>
+					<Id>
+						<TypeId>Ingot</TypeId>
+						<SubtypeId>Iron</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="50" AmountMax="250">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Ingot</TypeId>
+						<SubtypeId>Silicon</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="50" AmountMax="250">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Ingot</TypeId>
+						<SubtypeId>Nickel</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="50" AmountMax="250">
+					<Frequency>0.75</Frequency>
+					<Id>
+						<TypeId>Ingot</TypeId>
+						<SubtypeId>Cobalt</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="50" AmountMax="200">
+					<Frequency>0.5</Frequency>
+					<Id>
+						<TypeId>Ingot</TypeId>
+						<SubtypeId>Magnesium</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="25" AmountMax="100">
+					<Frequency>0.5</Frequency>
+					<Id>
+						<TypeId>Ingot</TypeId>
+						<SubtypeId>Silver</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="15" AmountMax="60">
+					<Frequency>0.35</Frequency>
+					<Id>
+						<TypeId>Ingot</TypeId>
+						<SubtypeId>Gold</SubtypeId>
+					</Id>
+				</Item>
+			</Items>
+		</ContainerType>
+		<ContainerType CountMin="1" CountMax="2">
+			<Id>
+				<TypeId>ContainerTypeDefinition</TypeId>
+				<SubtypeId>GVK-ContainerTypes-SurvivalKit</SubtypeId>
+			</Id>
+			<Items>
+				<Item AmountMin="150" AmountMax="400">
+					<Frequency>1.5</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Stone</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="50" AmountMax="150">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Scrap</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="10" AmountMax="40">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Ingot</TypeId>
+						<SubtypeId>Iron</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="10" AmountMax="40">
+					<Frequency>0.75</Frequency>
+					<Id>
+						<TypeId>Ingot</TypeId>
+						<SubtypeId>Nickel</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="10" AmountMax="40">
+					<Frequency>0.75</Frequency>
+					<Id>
+						<TypeId>Ingot</TypeId>
+						<SubtypeId>Silicon</SubtypeId>
+					</Id>
+				</Item>
+			</Items>
+		</ContainerType>
+		<ContainerType CountMin="1" CountMax="3">
+			<Id>
+				<TypeId>ContainerTypeDefinition</TypeId>
+				<SubtypeId>GVK-ContainerTypes-FoodProcessor</SubtypeId>
+			</Id>
+			<Items>
+				<Item AmountMin="1" AmountMax="4">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>ConsumableItem</TypeId>
+						<SubtypeId>Fruit</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="1" AmountMax="4">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>PhysicalObject</TypeId>
+						<SubtypeId>Grain</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="1" AmountMax="4">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>ConsumableItem</TypeId>
+						<SubtypeId>Mushrooms</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="1" AmountMax="4">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>ConsumableItem</TypeId>
+						<SubtypeId>Vegetables</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="1" AmountMax="3">
+					<Frequency>0.75</Frequency>
+					<Id>
+						<TypeId>ConsumableItem</TypeId>
+						<SubtypeId>MammalMeatRaw</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="1" AmountMax="3">
+					<Frequency>0.75</Frequency>
+					<Id>
+						<TypeId>ConsumableItem</TypeId>
+						<SubtypeId>InsectMeatRaw</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="1" AmountMax="4">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>PhysicalObject</TypeId>
+						<SubtypeId>Algae</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="10" AmountMax="50">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Ice</SubtypeId>
+					</Id>
+				</Item>
+			</Items>
+		</ContainerType>
+		<ContainerType CountMin="1" CountMax="1">
+			<Id>
+				<TypeId>ContainerTypeDefinition</TypeId>
+				<SubtypeId>GVK-ContainerTypes-BedPersonal</SubtypeId>
+			</Id>
+			<Items>
+				<Item AmountMin="50" AmountMax="500">
+					<Frequency>2.0</Frequency>
+					<Id>
+						<TypeId>PhysicalObject</TypeId>
+						<SubtypeId>SpaceCredit</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="1" AmountMax="1">
+					<Frequency>0.4</Frequency>
+					<Id>
+						<TypeId>Component</TypeId>
+						<SubtypeId>EngineerPlushie</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="1" AmountMax="1">
+					<Frequency>0.4</Frequency>
+					<Id>
+						<TypeId>Component</TypeId>
+						<SubtypeId>SabiroidPlushie</SubtypeId>
+					</Id>
+				</Item>
+			</Items>
+		</ContainerType>
+		<ContainerType CountMin="1" CountMax="2">
+			<Id>
+				<TypeId>ContainerTypeDefinition</TypeId>
+				<SubtypeId>GVK-ContainerTypes-CrewPersonal</SubtypeId>
+			</Id>
+			<Items>
+				<Item AmountMin="1" AmountMax="2">
+					<Frequency>1.5</Frequency>
+					<Id>
+						<TypeId>ConsumableItem</TypeId>
+						<SubtypeId>Medkit</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="1" AmountMax="2">
+					<Frequency>1.5</Frequency>
+					<Id>
+						<TypeId>ConsumableItem</TypeId>
+						<SubtypeId>Powerkit</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="1" AmountMax="1">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>ConsumableItem</TypeId>
+						<SubtypeId>RadiationKit</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="1" AmountMax="2">
+					<Frequency>1.5</Frequency>
+					<Id>
+						<TypeId>ConsumableItem</TypeId>
+						<SubtypeId>ClangCola</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="1" AmountMax="2">
+					<Frequency>1.5</Frequency>
+					<Id>
+						<TypeId>ConsumableItem</TypeId>
+						<SubtypeId>CosmicCoffee</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="1" AmountMax="1">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>ConsumableItem</TypeId>
+						<SubtypeId>MealPack_FruitBar</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="1" AmountMax="1">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>ConsumableItem</TypeId>
+						<SubtypeId>MealPack_Hardtack</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="1" AmountMax="1">
+					<Frequency>0.75</Frequency>
+					<Id>
+						<TypeId>ConsumableItem</TypeId>
+						<SubtypeId>MealPack_StreetTacos</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="50" AmountMax="300">
+					<Frequency>1.5</Frequency>
+					<Id>
+						<TypeId>PhysicalObject</TypeId>
+						<SubtypeId>SpaceCredit</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="1" AmountMax="2">
+					<Frequency>0.35</Frequency>
+					<Id>
+						<TypeId>AmmoMagazine</TypeId>
+						<SubtypeId>ElitePistolMagazine</SubtypeId>
+					</Id>
+				</Item>
+			</Items>
+		</ContainerType>
+		<ContainerType CountMin="1" CountMax="2">
+			<Id>
+				<TypeId>ContainerTypeDefinition</TypeId>
+				<SubtypeId>GVK-ContainerTypes-ConnectorResidue</SubtypeId>
+			</Id>
+			<Items>
+				<Item AmountMin="100" AmountMax="300">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Iron</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="100" AmountMax="300">
+					<Frequency>0.75</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Silicon</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="100" AmountMax="300">
+					<Frequency>0.75</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Nickel</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="100" AmountMax="300">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Stone</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="100" AmountMax="300">
+					<Frequency>0.75</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Ice</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="50" AmountMax="150">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Scrap</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="3" AmountMax="8">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Component</TypeId>
+						<SubtypeId>SteelPlate</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="3" AmountMax="8">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Component</TypeId>
+						<SubtypeId>InteriorPlate</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="3" AmountMax="8">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Component</TypeId>
+						<SubtypeId>Construction</SubtypeId>
+					</Id>
+				</Item>
+			</Items>
+		</ContainerType>
+		<ContainerType CountMin="1" CountMax="2">
+			<Id>
+				<TypeId>ContainerTypeDefinition</TypeId>
+				<SubtypeId>GVK-ContainerTypes-WelderResidue</SubtypeId>
+			</Id>
+			<Items>
+				<Item AmountMin="25" AmountMax="100">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Scrap</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="2" AmountMax="6">
+					<Frequency>1.2</Frequency>
+					<Id>
+						<TypeId>Component</TypeId>
+						<SubtypeId>SteelPlate</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="2" AmountMax="6">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Component</TypeId>
+						<SubtypeId>InteriorPlate</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="2" AmountMax="6">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Component</TypeId>
+						<SubtypeId>Construction</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="2" AmountMax="4">
+					<Frequency>0.75</Frequency>
+					<Id>
+						<TypeId>Component</TypeId>
+						<SubtypeId>Motor</SubtypeId>
+					</Id>
+				</Item>
+			</Items>
+		</ContainerType>
+		<ContainerType CountMin="1" CountMax="2">
+			<Id>
+				<TypeId>ContainerTypeDefinition</TypeId>
+				<SubtypeId>GVK-ContainerTypes-GrinderResidue</SubtypeId>
+			</Id>
+			<Items>
+				<Item AmountMin="40" AmountMax="150">
+					<Frequency>1.5</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Scrap</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="2" AmountMax="5">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Component</TypeId>
+						<SubtypeId>SteelPlate</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="2" AmountMax="5">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Component</TypeId>
+						<SubtypeId>InteriorPlate</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="2" AmountMax="5">
+					<Frequency>0.75</Frequency>
+					<Id>
+						<TypeId>Component</TypeId>
+						<SubtypeId>Girder</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="2" AmountMax="5">
+					<Frequency>0.75</Frequency>
+					<Id>
+						<TypeId>Component</TypeId>
+						<SubtypeId>Computer</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="2" AmountMax="4">
+					<Frequency>0.75</Frequency>
+					<Id>
+						<TypeId>Component</TypeId>
+						<SubtypeId>Motor</SubtypeId>
+					</Id>
+				</Item>
+			</Items>
+		</ContainerType>
+		<ContainerType CountMin="1" CountMax="2">
+			<Id>
+				<TypeId>ContainerTypeDefinition</TypeId>
+				<SubtypeId>GVK-ContainerTypes-DrillResidue</SubtypeId>
+			</Id>
+			<Items>
+				<Item AmountMin="200" AmountMax="500">
+					<Frequency>1.5</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Stone</SubtypeId>
+					</Id>
+				</Item>
+				<Item AmountMin="200" AmountMax="500">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Ore</TypeId>
+						<SubtypeId>Iron</SubtypeId>
+					</Id>
+				</Item>
+			</Items>
+		</ContainerType>
+		<ContainerType CountMin="1" CountMax="1">
+			<Id>
+				<TypeId>ContainerTypeDefinition</TypeId>
+				<SubtypeId>GVK-ContainerTypes-ParachuteCanvas</SubtypeId>
+			</Id>
+			<Items>
+				<Item AmountMin="1" AmountMax="2">
+					<Frequency>1.0</Frequency>
+					<Id>
+						<TypeId>Component</TypeId>
+						<SubtypeId>Canvas</SubtypeId>
 					</Id>
 				</Item>
 			</Items>
 		</ContainerType>
 	</ContainerTypes>
-</Definitions>																										
+</Definitions>
