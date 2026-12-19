@@ -2,12 +2,27 @@
 title: COALITION prefab paint (S'jet palette)
 covers:
   - tools/Update-PrefabPaint.py
-checked: 2026-11-28
+checked: 2026-12-19
 ---
 
 # COALITION prefab paint (S'jet palette)
 
-Built 2026-11-28 (GVK-Settings#823), not yet compared in game. Every COALITION-style grid shows the same S'jet colors, so the faction reads as one at a glance. The palette and its `ColorMaskHSV` values live in the se-dev-kharak skill (`references/faction-palette.md`).
+Built 2026-11-28 and calibrated in game 2026-12-19 (GVK-Settings#823). Every COALITION-style grid shows the same S'jet colors, so the faction reads as one at a glance. The reference palette and its hex targets live in the se-dev-kharak skill (`references/faction-palette.md`).
+
+## In-game calibration (2026-12-19)
+A hex-to-mask conversion sets the color picker swatch, not the rendered pixel: in Space Engineers' PBR pipeline under Kharak's warm desert daylight, `Battered_Armor` (the dominant COALITION hull skin, 86% of yellow hull blocks) shifts yellow masks ~8° greener/yellower and compresses saturation toward 100%, while lifting dark greys to a ~68–82 RGB sunlit floor.
+
+Measured on sunlit `LargeHeavyBlockArmorBlock` (`Battered_Armor`) patches on the Kharak Route A highway (`60588, 32126.8, 43796.4`, ~52° sun, clear weather, max graphics):
+
+| Color | Target hex (RGB) | Old hex mask -> rendered RGB | Calibrated mask -> rendered RGB |
+| --- | --- | --- | --- |
+| Ochre Yellow | `#D49B2A` (212, 155, 42), see below | `0.111, 0.002, 0.381` -> `(212, 171, 2)` (H 48°, S 99%; Battlecruiser hull `(213, 171, 3)`) | `0.090, -0.120, 0.414` -> `(215, 166, 72)` (H 39°, S 66%, V 84%, max err 5 against the game render) |
+| Dark Charcoal | `#2B2D2F` (43, 45, 47) | `0.583, -0.715, -0.266` -> `(84, 91, 101)` (max err 53.5) | Unchanged (`Battered_Armor` has a sunlit floor of `(67, 70, 77)` at `z=-0.35` and `(69, 73, 82)` even at pure black `z=-0.45`; kept consistent with 19,247 existing blocks) |
+| Coalition Orange | `#D6571B` (214, 87, 27) | `0.053, 0.074, 0.389` -> `(216, 109, 47)` (max err 21.8–24.4) | Unchanged (within 25/channel) |
+| Off-White | `#E6E4DD` (230, 228, 221) | `0.13, -0.761, 0.452` -> `(212, 211, 210)` (max err 18.3) | Unchanged (within 25/channel) |
+
+### Ochre target is the game render, not the hex
+The first calibration (`0.092, -0.032, 0.345`) matched `#D49B2A` but looked too saturated in game: the owner's in-game render of the Battlecruiser measures `(210, 166, 73)` (H 41°, S 66%, V 82%) as the median of its yellow pixels, while the hex itself is too saturated (it has too little blue). Ochre was recalibrated to that render on 2026-12-19: a sweep of 30 masks (hue 0.087 to 0.098, saturation offset -0.06 to -0.22, value offset 0.33 to 0.45) on the same sunlit pads, picking the one nearest `(210, 166, 73)` with hue and blue weighted most. Pad-to-pad noise is about ±8 per channel, so the winner is a trend point, not a precise value: masks near `0.09, -0.12 to -0.145, 0.37 to 0.41` all land within 10 of the target. The other three colors still use the hex targets.
 
 ## Which grids
 - Every `[COAL]` prefab and every store prefab, projector copies included.
@@ -18,10 +33,10 @@ Built 2026-11-28 (GVK-Settings#823), not yet compared in game. Every COALITION-s
 
 | Shade (real HSV) | Becomes |
 | --- | --- |
-| Yellow: hue 0.09 to 0.16, s ≥ 0.45, v ≥ 0.6 | Ochre Yellow `0.111, 0.002, 0.381` |
+| Yellow: hue 0.09 to 0.16, s ≥ 0.45, v ≥ 0.6 | Ochre Yellow `0.090, -0.120, 0.414` |
 | Orange: hue 0.03 to under 0.09, s ≥ 0.6, v ≥ 0.6 | Coalition Orange `0.053, 0.074, 0.389` |
 | Near-black grey: s ≤ 0.05, v 0.14 to 0.21 | Dark Charcoal `0.583, -0.715, -0.266` |
-| Black (v under 0.14) under `Battered_Armor` | Dark Charcoal, since black with that skin renders as trim grey |
+| Black (v under 0.14) under `Battered_Armor` | Dark Charcoal `0.583, -0.715, -0.266`, since black with that skin renders as trim grey |
 | White: s ≤ 0.05, v ≥ 0.8 | Off-White `0.13, -0.761, 0.452` |
 
 Everything else stays: black running gear under `Dust_Armor` and other skins, mid greys, reds, blues, and the browns of the weathered stations (Rustys, Skyport, Mastodon). Only `ColorMaskHSV` changes, never `SkinSubtypeId` (owner, 2026-11-28).
