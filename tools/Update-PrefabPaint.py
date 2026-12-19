@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "Content/Data"
 KHAANEPH_STORE = {"Caiman Rover", "Croc Rover", "Gator Rover", "Siege Cruiser", "Siege Cruiser H2"}
 
-OCHRE = ("0.111", "0.002", "0.381")
+OCHRE = ("0.092", "-0.032", "0.345")
 ORANGE = ("0.053", "0.074", "0.389")
 CHARCOAL = ("0.583", "-0.715", "-0.266")
 OFF_WHITE = ("0.13", "-0.761", "0.452")
