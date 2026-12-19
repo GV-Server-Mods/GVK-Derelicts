@@ -1,7 +1,7 @@
 """Move COALITION-style grids' paint onto the S'jet palette (GVK-Settings#823).
 
 Grids: every [COAL] prefab, the four NPC_REPAINT wrecks and every store prefab except the KHAANEPH-style ones (Caiman,
-Croc and Gator rovers, Siege Cruiser and Siege Cruiser H2). Projector copies inside a file are changed the same way.
+Croc and Gator rovers and the Siege Cruiser). Projector copies inside a file are changed the same way.
 
 Each ColorMaskHSV is turned into real HSV first (h = x, s = clamp(y + 0.8), v = clamp(z + 0.45); MyColorPickerConstants),
 then the first matching rule applies (owner, 2026-11-28; palette in se-dev-kharak references/faction-palette.md):
@@ -30,7 +30,7 @@ CHECK = ARGS.parse_args().check
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "Content/Data"
-KHAANEPH_STORE = {"Caiman Rover", "Croc Rover", "Gator Rover", "Siege Cruiser", "Siege Cruiser H2"}
+KHAANEPH_STORE = {"Caiman Rover", "Croc Rover", "Gator Rover", "Siege Cruiser"}
 YELLOW_BODY = {"Subawu Rover"}  # store grids whose orange blocks are the hull and so take Ochre Yellow
 # Derelict wrecks still in the old pale yellow, repainted on purpose (owner, 2026-12-19); the other NPC grids stay.
 NPC_REPAINT = {"NWM Battlecruiser", "NWM Support Cruiser", "NWM Patria", "NLO Ammo Cache"}
