@@ -1,0 +1,25 @@
+# Every static spawns from up to 100 km with no sandbox boolean (item 269; Docs/design/static-encounters.md). Khar Toba
+# once also waited for KOTHsEnabled and the town (bridges, Scrap Race) for SpawnStaticTown, each with a 30 km radius.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.KOTHsEnabled.false
+chat /MES.Debug.ChangeBool.SpawnStaticTown.false
+
+# Crossroads: 60 km from Khar Toba, 53 km from Scrap Race Set09
+move player 61421,26645,39384
+move player ground
+expect player distance:4314.70,38878.63,26100.42>50000
+expect player distance:10233.76,30900.36,52379.88>50000
+removeall NKO [KOTH]
+removeall NST Scrap Race Wreck 4_1
+expect "NKO [KOTH] Khar Toba" exists=false
+expect "NST Scrap Race Wreck 4_1" exists=false
+
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Static-KOTH-Site-SpawnGroup-01
+chat /MES.Debug.ResetThisStaticEncounters.GVK-ScrapRace-SpawnGroup-Set09
+expect "NKO [KOTH] Khar Toba" exists=true within=120
+expect "NST Scrap Race Wreck 4_1" exists=true within=60
+
+removeall NKO [KOTH]
+removeall NST Scrap Race Wreck 4_1

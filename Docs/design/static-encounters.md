@@ -6,8 +6,10 @@ covers:
   - Content/Data/Encounters/Static/GVK-Static-KOTH-Site-SpawnGroup.sbc
   - Content/Data/Encounters/Static/GVK-Static-Generic-SpawnGroup.sbc
   - Content/Data/Encounters/Static/GVK-Static-TradeStation-SpawnGroup.sbc
-checked-against: MES 352b8de
-checked: 2026-12-19
+  - Content/Data/Encounters/Alliance/GVK-Alliance-All-SpawnGroup.sbc
+  - Content/Data/Encounters/Alliance/PresetBases/GVK-Alliance-PresetBases-SpawnGroups.sbc
+checked-against: MES 3d20417
+checked: 2026-12-20
 ---
 
 # Static encounters always spawn
@@ -30,6 +32,9 @@ Each static's behavior gives its remote the code GVK-Static, and a static can't 
 ## Allow-list zones
 A persistent zone with `AllowedSpawnGroups` (the KOTH 5000 m zones) refuses every spawn group not on its list at a point inside it, even with `[UseAllowedSpawnGroups:false]` (MES `ZoneManager.GetAllowedSpawns`, `SpawnGroupManager.GetSpawnGroups`). A static placed inside one must be added to the list; the check names any that isn't.
 
+## Distance and sandbox booleans
+Every static has `[TriggerRadius:100000]` and no `[SandboxVariables:]` gate (owner, 2026-12-20, item 269). Kharak's radius is 30 km, so one online player anywhere on the planet is in range of every static, and they all spawn together when the first player joins. TriggerRadius is the only tag that measures from the player: the fight-zone bubbles, remote codes and allow lists above all measure from the trigger point, so the larger radius changes none of them.
+- The `KOTHsEnabled` and `SpawnStaticTown` booleans only staggered spawns, because a static whose prefabs all failed (all 30 MES prefab slots busy) was still recorded as spawned. MES PR 506 (`3d20417`, `PrefabSpawner`) retries such a static on its next check instead, so the server must run an MES release with PR 506 before this data ships.
+
 ## Known limits
-- Distance and bools stay: a static still needs an online player within 30 km, and the town and KOTH sites still wait for `SpawnStaticTown` and `KOTHsEnabled`.
-- MES records a static as spawned as soon as it queues it, and drops it silently when its 30 prefab slots are busy, so a large burst can lose one (MES `SpawnRequest.CalculateStaticSpawn`, `PrefabSpawner.SpawnPrefab`). After a mass spawn or reset, run `/MES.Debug.ResetStaticEncounters.Info` and reset each NOT FOUND group by name.
+- On an MES build without PR 506, a burst can still lose a static silently. After a mass spawn or reset, run `/MES.Debug.ResetStaticEncounters.Info` and reset each NOT FOUND group by name.
