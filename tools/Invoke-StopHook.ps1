@@ -21,7 +21,7 @@ $messages = @()
 $contentStamp = Get-Stamp (Get-ChildItem (Join-Path $root 'Content') -Recurse -File)
 
 if (Test-Changed 'content-build' $contentStamp) {
-    $out = & dotnet build (Join-Path $root 'GVK_Derelicts.csproj') -c Release -nologo -v q 2>&1
+    $out = & dotnet build (Join-Path $root 'GVK_Derelicts.csproj') -c Release -p:MdkInteractive=no -nologo -v q 2>&1
     if ($LASTEXITCODE -eq 0) {
         Save-Stamp 'content-build' $contentStamp
         $messages += "GVK_Derelicts built and deployed $(Get-Date -Format HH:mm); reload the world to test."
