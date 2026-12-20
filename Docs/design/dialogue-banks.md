@@ -5,8 +5,8 @@ covers:
   - Content/Data/DialogueBanks/*.xml
   - Docs/dialogue/scripts/*
   - tools/Test-Docs.ps1
-checked-against: MES d500922, GVK_Derelicts f03f159
-checked: 2026-12-10
+checked-against: MES f9d3525, GVK_Derelicts c55699a0
+checked: 2026-12-20
 ---
 
 # NPC dialogue banks
@@ -24,3 +24,4 @@ NPC chatter lines live in dialogue banks, `Content/Data/DialogueBanks/GVK-<Categ
 - **Author name:** don't set `CustomChatAuthorName` on these Units. The first Unit to speak would write its name into the bank's shared chat profile, and every other grid on that bank would then speak under it.
 - **Audit warnings:** `audit_mes_references.ps1` lists every `GVK-Universal-Chat-Voice-*` profile as a "Shared Chat Profile" warning. That's this design, not a defect.
 - **No spawn cue:** every cue answers a combat event (attacked, target, defenses, defeated), so none plays on the spawn pass, and the Test-Docs spawn-chat check looks at `[UseChatBroadcast:true]` actions only. A greeting cue would need the same wait as other spawn chats ([KOTH despawn](koth-despawn.md)).
+- **Checks:** `tools/Test-Docs.ps1` runs `build_banks.py --check` (a draft or behavior changed without a rebuild) and `check_drafts.py` (draft rule breaks, including a line two factions share word for word), on top of the bank wiring checks above.
