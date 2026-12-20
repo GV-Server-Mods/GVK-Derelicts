@@ -10,9 +10,9 @@ The old README notes live here. Note numbers are kept because hub issues and too
 
 | Doc | Notes | Covered files | Checked | Against |
 | --- | --- | --- | --- | --- |
-| [Aerial escort refuelling and station hydrogen](aerial-escort-refuel.md) |  | 3 | - | - |
+| [Aerial escort refuelling and station hydrogen](aerial-escort-refuel.md) |  | 3 | 2026-12-20 | - |
 | [Alliance territory ladder and influence](alliance-territory-ladder.md) | 28, 35, 36 | 2 | - | - |
-| [NPC dialogue banks](dialogue-banks.md) | 37 | 3 | 2026-12-10 | MES d500922, GVK_Derelicts f03f159 |
+| [NPC dialogue banks](dialogue-banks.md) | 37 | 3 | 2026-12-20 | MES f9d3525, GVK_Derelicts c55699a0 |
 | [Escorts and peer wings](escorts-and-peer-wings.md) | 40, 41 | 5 | 2026-12-05 | - |
 | [Freighter dispatch and supply depots](freighter-dispatch.md) | 45 | 2 | 2026-12-19 | MES 2fb93d0 |
 | [Installation terrain rule](installation-terrain.md) | 48 | 2 | 2026-11-08 | MES d500922 |
@@ -21,10 +21,10 @@ The old README notes live here. Note numbers are kept because hub issues and too
 | [Defeated NPC core removal](npc-core-removal.md) | 49 | 2 | 2026-12-07 | MES d500922 |
 | [How NPC relations are read](npc-relations.md) | 47 | 1 | 2026-11-11 | MES 49b3380 |
 | [Parent leash](parent-leash.md) | 46 | 3 | - | MES d500922 |
-| [COALITION prefab paint (S'jet palette)](prefab-paint.md) |  | 1 | 2026-12-19 | - |
+| [COALITION prefab paint (S'jet palette)](prefab-paint.md) |  | 1 | 2026-12-20 | - |
 | [Prefab suspensions and tracks](prefab-tracks.md) |  | 1 | 2026-12-09 | - |
 | [Preset alliance bases](preset-bases.md) | 30 | 3 | 2026-12-19 | MES 2fb93d0 |
 | [Server build requirements (MES release)](server-build-requirements.md) | 43 | 3 | 2026-11-09 | MES a1895d9 |
 | [Static encounters always spawn](static-encounters.md) |  | 5 | 2026-12-19 | MES 352b8de |
-| [Wreck prefabs and vanilla encounters](wreck-prefabs.md) | 38, 39 | 8 | 2026-12-19 | MES e1fee9f |
+| [Wreck prefabs and vanilla encounters](wreck-prefabs.md) | 38, 39 | 8 | 2026-12-20 | MES f9d3525 |
 <!-- /GENERATED:design-docs -->
