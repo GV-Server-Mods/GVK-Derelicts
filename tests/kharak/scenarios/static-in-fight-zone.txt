@@ -7,7 +7,7 @@
 # The source save runs survival hunger: over a long run the player starves and respawns far away
 set world FoodConsumptionRate=0
 set player food=100
-# Across the planet from the sites, so nothing below spawns before its fight zone exists
+# Every static is in range from here (100 km TriggerRadius); the resets below come after the fight zones exist
 move player 61421,26645,39384
 move player ground
 removeall NKO [KOTH]
@@ -23,7 +23,6 @@ inkpl GAALSIEN 8900.13,14988.85,36606.61
 
 move player 4132,41055,29900
 move player ground
-chat /MES.Debug.ChangeBool.KOTHsEnabled.true
 # Spawned in an earlier run: let them spawn again (a no-op for one still pending)
 chat /MES.Debug.ResetThisStaticEncounters.GVK-Static-KOTH-Site-SpawnGroup-01
 chat /MES.Debug.ResetThisStaticEncounters.GVK-Static-KOTH-Site-SpawnGroup-01-Chunk1
@@ -42,6 +41,5 @@ expect "NKO [KOTH] Kalash Site Chunk 2" exists=true within=60
 inkpl GAALSIEN 4365.63,39081.61,26177.19
 inkpl GAALSIEN 8900.13,14988.85,36606.61
 
-chat /MES.Debug.ChangeBool.KOTHsEnabled.false
 removeall NKO [KOTH]
 removeall NTS [COAL] Khar Toba Trade Station
