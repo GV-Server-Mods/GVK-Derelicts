@@ -25,5 +25,6 @@ The old README notes live here. Note numbers are kept because hub issues and too
 | [Prefab suspensions and tracks](prefab-tracks.md) |  | 1 | 2026-12-09 | - |
 | [Preset alliance bases](preset-bases.md) | 30 | 3 | 2026-12-19 | MES 2fb93d0 |
 | [Server build requirements (MES release)](server-build-requirements.md) | 43 | 3 | 2026-11-09 | MES a1895d9 |
+| [Static encounters always spawn](static-encounters.md) |  | 5 | 2026-12-19 | MES 352b8de |
 | [Wreck prefabs and vanilla encounters](wreck-prefabs.md) | 38, 39 | 8 | 2026-12-19 | MES e1fee9f |
 <!-- /GENERATED:design-docs -->

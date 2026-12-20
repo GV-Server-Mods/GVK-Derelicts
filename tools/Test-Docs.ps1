@@ -468,6 +468,16 @@ try {
         }
     }
 
+    # Every static encounter can always spawn (Docs/design/static-encounters.md): a spawn point bubble in the generated
+    # zone, a remote-code distance no neighbour trips, and a place on every allow-list zone it sits in.
+    if (Get-Command python -ErrorAction SilentlyContinue) {
+        $statics = @(& python (Join-Path $root 'tools\Update-StaticSpawnPoints.py') --check 2>&1 | ForEach-Object { "$_" })
+        if ($LASTEXITCODE -ne 0) {
+            if ($statics.Count -eq 0) { $statics = @("tools/Update-StaticSpawnPoints.py --check failed (exit $LASTEXITCODE)") }
+            foreach ($s in $statics) { $warnings.Add($s) }
+        }
+    }
+
     # Loot profiles name only GVK tables, so a Keen update can't change NPC loot; copy a Keen table rather than name it.
     $gvkTables = @([regex]::Matches((Get-Content -Raw 'Content\Data\GVK-ContainerTypes.sbc'), '<TypeId>ContainerTypeDefinition</TypeId>\s*<SubtypeId>([^<]+)</SubtypeId>') | ForEach-Object { $_.Groups[1].Value })
     foreach ($hit in Get-ChildItem 'Content\Data\Encounters' -Recurse -Filter *.sbc | Select-String -Pattern '\[ContainerTypes:([^\]]+)\]' -AllMatches) {

@@ -1,0 +1,47 @@
+# Every static encounter spawns inside another faction's fight zone (owner, 2026-12-19; Docs/design/static-encounters.md).
+# A GAALSIEN unit that engages makes a 3 km Known Player Location (GVK-Unit-All-TriggerGroup-CombatKPL); inside one MES
+# allows only the factions the zones there allow, so without GVK-Zone-StaticSpawnPoints Khar Toba's chunk, the KOTH
+# camp and Kalash were refused ("Could Not Get Valid NPC Faction"). kpl and inkpl (tests/kharak/commands/MesZones.cs)
+# place the zone through MES's API, as the unit's trigger does, before any of them tries.
+# Kalash Chunk 2 also checks its TriggerCoords, moved onto its own remote, still meet the KOTH Site 02 zone conditions.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+# Across the planet from the sites, so nothing below spawns before its fight zone exists
+move player 61421,26645,39384
+move player ground
+removeall NKO [KOTH]
+removeall NTS [COAL] Khar Toba Trade Station
+
+# GAALSIEN fight zones over Khar Toba (where the 2026-12-19 one sat) and Kalash, before a player is in range
+kpl GAALSIEN 3000 15 4099.69,39903.27,27653.34
+kpl GAALSIEN 3000 15 8815.53,14612.65,35353.97
+inkpl GAALSIEN 4365.63,39081.61,26177.19
+inkpl GAALSIEN 4314.70,38878.63,26100.42
+inkpl GAALSIEN 4132.05,41055.61,29833.72
+inkpl GAALSIEN 8900.13,14988.85,36606.61
+
+move player 4132,41055,29900
+move player ground
+chat /MES.Debug.ChangeBool.KOTHsEnabled.true
+# Spawned in an earlier run: let them spawn again (a no-op for one still pending)
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Static-KOTH-Site-SpawnGroup-01
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Static-KOTH-Site-SpawnGroup-01-Chunk1
+chat /MES.Debug.ResetThisStaticEncounters.GVK-TradeStations-SpawnGroup-KOTHTradeStation1
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Static-KOTH-Site-SpawnGroup-02
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Static-KOTH-Site-SpawnGroup-02-Chunk1
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Static-KOTH-Site-SpawnGroup-02-Chunk2
+
+expect "NKO [KOTH] Khar Toba" exists=true within=120
+expect "NKO [KOTH] Khar Toba Chunk 1" exists=true within=60
+expect "NTS [COAL] Khar Toba Trade Station" exists=true within=60
+expect "NKO [KOTH] Kalash Site" exists=true within=60
+expect "NKO [KOTH] Kalash Site Chunk 1" exists=true within=60
+expect "NKO [KOTH] Kalash Site Chunk 2" exists=true within=60
+# Still inside the fight zones: the spawns didn't clear them
+inkpl GAALSIEN 4365.63,39081.61,26177.19
+inkpl GAALSIEN 8900.13,14988.85,36606.61
+
+chat /MES.Debug.ChangeBool.KOTHsEnabled.false
+removeall NKO [KOTH]
+removeall NTS [COAL] Khar Toba Trade Station
