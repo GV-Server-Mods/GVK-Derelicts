@@ -4,8 +4,8 @@ covers:
   - Content/Data/Encounters/GVK-Universal-Replacement.sbc
   - Content/Data/Encounters/Test/GVK-Test-SpawnGroups.sbc
   - tests/GVKDerelicts.Tests/WeaponIdTests.cs
-checked-against: MES 2fb93d0
-checked: 2026-12-19
+checked-against: MES 3d20417
+checked: 2026-12-21
 ---
 
 # NPC block coverage
@@ -21,6 +21,8 @@ The Sentinel is `KharakArsenal_SentinelTurret` (hub #869): the replacer row maps
 The Avenger works the same way (hub #868): the replacer row maps `KharakArsenal_AvengerTurret` to `KharakArsenal_AvengerTurret_NPC`, the 7 prefabs that hold one (7 blocks) name the `_NPC` id, and both randomizer whitelists in `GVK-Universal-Manipulation.sbc` and the heavy ballistic dereliction list in `GVK-Universal-Dereliction.sbc` name it. The old NPC id has no legacy block (NPC content moves to new ids with no backwards compatibility, owner, 2026-12-13). The hidden legacy player block `GVK_AvengerGatlingTurret` has no row and no prefab holds it; `WeaponIdTests` skips it like the legacy Sentinel.
 
 The Thor (hub #876, the Hurricane heavy cannon until 2026-12-17) follows the same pattern: the replacer row maps `KharakArsenal_ThorTurret` to `KharakArsenal_ThorTurret_NPC`, the 8 production prefabs that hold one (14 blocks) name the `_NPC` id, and the `Battlecruiser` store prefab sells the player `KharakArsenal_ThorTurret` (4 blocks). The Thor is in neither randomizer whitelist. The old NPC id `ARYXHurricaneCannon_NPC` has no legacy block, and the hidden legacy player block `ARYXHurricaneCannon` has no row and no prefab holds it; `WeaponIdTests` skips it like the other legacy blocks, and `tests/kharak/scenarios/kharak-arsenal.txt` checks the Thor's player, legacy and NPC blocks.
+
+The Anubis (hub #866, the Apollo until 2026-12-21) and the Osiris (hub #849, the Artemis until 2026-12-21) follow the same pattern. The replacer rows map `KharakArsenal_AnubisTurret` to `KharakArsenal_AnubisTurret_NPC` and `KharakArsenal_OsirisRailgun` to `KharakArsenal_OsirisRailgun_NPC`. The 11 prefabs that hold an Anubis (18 blocks) and the 2 that hold an Osiris (3 blocks: NUN [GAAL] GR-650 and Heavy Assault Railgun) name the `_NPC` id, and no prefab holds a player Anubis or Osiris. GVK_Weapons dropped the old NPC ids `ARYXRailgunTurret_NPC` and `ARYXRailgun_NPC`, so the hidden legacy player blocks `ARYXRailgunTurret` and `ARYXRailgun` have no NPC twin, no row and no prefab, and `WeaponIdTests` needs no skip for them. `tests/kharak/scenarios/kharak-arsenal.txt` checks both weapons' player, legacy and NPC blocks.
 
 Prefabs that still hold a player weapon with a row: `LargeInteriorTurret` (46 blocks, 24 prefabs), the two flare launchers (7 blocks, 6 prefabs) and the reskin turrets.
 
