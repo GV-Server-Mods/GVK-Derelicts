@@ -109,7 +109,9 @@ expect def:LargeMissileTurret/KharakArsenal_AnubisTurret Components="SteelPlatex
 # BuildTimeSeconds 165
 expect def:LargeMissileTurret/KharakArsenal_AnubisTurret MaxIntegrity=114116 IntegrityPointsPerSec=692
 gmenu-search 2 anubis
-# The Anubis is the primary block of the Railguns group; GVK_Weapons' tabs list that group by the Osiris gun's id (hub #849)
+# The Anubis is in the Railguns group. The game puts the group's first large and small pair (the Osiris and the Ares, both
+# BlockPairName Railgun) at its front and makes the Osiris its primary block (MyBlockVariantGroup.CreateBlockStages), so
+# GVK_Weapons' tabs list the group by the Osiris gun's id (hub #849)
 in-group KharakArsenal_AnubisTurret GVK_Ballistics_Railguns
 gmenu-tab Section1_Position1_LargeBlocks ConveyorSorter/KharakArsenal_OsirisRailgun listed
 # The legacy block: not Public, Kharak's parts and weld time, and neither "Anubis" nor "Apollo" in its name
@@ -133,7 +135,8 @@ remove n
 # mounted on one WeaponCore definition, "Osiris Railgun"; the NPC copy has its own definition of that name for the NPC ammo.
 # The old NPC id has no legacy block.
 expect world def.warnings!~Osiris def.warnings!~Artemis
-expect def:ConveyorSorter/KharakArsenal_OsirisRailgun DisplayName="*Railgun* Osiris Gun" GuiVisible=false
+# As the Railguns group's primary block (see the Anubis above) the Osiris is GuiVisible, which the game doesn't report
+expect def:ConveyorSorter/KharakArsenal_OsirisRailgun DisplayName="*Railgun* Osiris Gun"
 expect def:ConveyorSorter/KharakArsenal_OsirisRailgun Components="SteelPlatex140, PrototechFramex8, MetalGridx40, PowerCellx14, Superconductorx27, Motorx27, Reactorx34, Computerx100, SteelPlatex200"
 gmenu-search 2 osiris
 in-group KharakArsenal_OsirisRailgun GVK_Ballistics_Railguns
