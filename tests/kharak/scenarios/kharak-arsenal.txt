@@ -1,4 +1,4 @@
-# Hub GVK-Settings#869, #871, #868, #876: GVK_Weapons is the only source of Kharak Arsenal's guns; Kharak never loads the public mod.
+# Hub GVK-Settings#869, #871, #868, #876, #866, #849: GVK_Weapons is the only source of Kharak Arsenal's guns; Kharak never loads the public mod.
 # The player Sentinel, KharakArsenal_SentinelTurret, comes from GVK_Weapons with Kharak's Prototech parts, weld time, name
 # and G-menu. GVK_Weapons also has the NPC Sentinel and a hidden legacy SentinelTurret, the id Kharak grids and blueprints
 # placed before the rename. All three are mounted on one WeaponCore definition, "Sentinel Turret" (wc.parts and def.mod:
@@ -109,9 +109,11 @@ expect def:LargeMissileTurret/KharakArsenal_AnubisTurret Components="SteelPlatex
 # BuildTimeSeconds 165
 expect def:LargeMissileTurret/KharakArsenal_AnubisTurret MaxIntegrity=114116 IntegrityPointsPerSec=692
 gmenu-search 2 anubis
-# The Anubis is the primary block of the Railguns group; GVK_Weapons' tabs list that group by the Artemis gun's id, as before the move
+# The Anubis is in the Railguns group. The game puts the group's first large and small pair (the Osiris and the Ares, both
+# BlockPairName Railgun) at its front and makes the Osiris its primary block (MyBlockVariantGroup.CreateBlockStages), so
+# GVK_Weapons' tabs list the group by the Osiris gun's id (hub #849)
 in-group KharakArsenal_AnubisTurret GVK_Ballistics_Railguns
-gmenu-tab Section1_Position1_LargeBlocks ConveyorSorter/ARYXRailgun listed
+gmenu-tab Section1_Position1_LargeBlocks ConveyorSorter/KharakArsenal_OsirisRailgun listed
 # The legacy block: not Public, Kharak's parts and weld time, and neither "Anubis" nor "Apollo" in its name
 expect def:LargeMissileTurret/ARYXRailgunTurret DisplayName="*Railgun* Legacy Turret" GuiVisible=false Public=false
 expect def:LargeMissileTurret/ARYXRailgunTurret MaxIntegrity=114116 IntegrityPointsPerSec=692
@@ -126,6 +128,31 @@ expect n/KharakArsenal_AnubisTurret_NPC def.mod~GVK_Weapons wc.parts="Anubis Tur
 until p/KharakArsenal_AnubisTurret WC_Grids=true within=10
 until l/ARYXRailgunTurret WC_Grids=true within=10
 until n/KharakArsenal_AnubisTurret_NPC WC_Grids=true within=10
+remove p
+remove l
+remove n
+# The Osiris (hub #849), the Artemis until then: the player KharakArsenal_OsirisRailgun and the hidden legacy ARYXRailgun are
+# mounted on one WeaponCore definition, "Osiris Railgun"; the NPC copy has its own definition of that name for the NPC ammo.
+# The old NPC id has no legacy block.
+expect world def.warnings!~Osiris def.warnings!~Artemis
+# As the Railguns group's primary block (see the Anubis above) the Osiris is GuiVisible, which the game doesn't report
+expect def:ConveyorSorter/KharakArsenal_OsirisRailgun DisplayName="*Railgun* Osiris Gun"
+expect def:ConveyorSorter/KharakArsenal_OsirisRailgun Components="SteelPlatex140, PrototechFramex8, MetalGridx40, PowerCellx14, Superconductorx27, Motorx27, Reactorx34, Computerx100, SteelPlatex200"
+gmenu-search 2 osiris
+in-group KharakArsenal_OsirisRailgun GVK_Ballistics_Railguns
+# The legacy block: not Public, and neither "Osiris" nor "Artemis" in its name
+expect def:ConveyorSorter/ARYXRailgun DisplayName="*Railgun* Legacy Gun" GuiVisible=false Public=false
+expect def:ConveyorSorter/KharakArsenal_OsirisRailgun_NPC DisplayName="*NPC-Railgun* Osiris Gun" GuiVisible=false
+build p LargeBlockBatteryBlock ConveyorSorter/KharakArsenal_OsirisRailgun at=here+0,30,0 station
+build l LargeBlockBatteryBlock ConveyorSorter/ARYXRailgun at=here+30,30,0 station
+build n LargeBlockBatteryBlock ConveyorSorter/KharakArsenal_OsirisRailgun_NPC at=here+60,30,0 station
+until p/Battery working=true within=5
+expect p/KharakArsenal_OsirisRailgun def.mod~GVK_Weapons wc.parts="Osiris Railgun"
+expect l/ARYXRailgun def.mod~GVK_Weapons wc.parts="Osiris Railgun"
+expect n/KharakArsenal_OsirisRailgun_NPC def.mod~GVK_Weapons wc.parts="Osiris Railgun"
+until p/KharakArsenal_OsirisRailgun WC_Grids=true within=10
+until l/ARYXRailgun WC_Grids=true within=10
+until n/KharakArsenal_OsirisRailgun_NPC WC_Grids=true within=10
 remove p
 remove l
 remove n
