@@ -1,0 +1,29 @@
+# D14 (hub #787): live Coalition transport spawns inside Zone 0 (<20 km from Crossroads Tower 62495,28019,37195)
+# with its NPC Weapon blocks switched off by the Zone 0 script, and re-enables them once it moves past 20.5 km.
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+removeall NCS [COAL] Cargo Cruiser
+removeall NUN [GAAL]
+removeall NTS [COAL] Base
+
+# Zone 0: Coalition Base is ~1.5 km from Crossroads Tower
+move player 61801,28033,38449
+move player ground
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounter-TradeStations-SpawnGroup-COALITIONBase
+until "NTS [COAL] Base" exists=true within=300
+until "NTS [COAL] Base" contracts.offered~"Convoy Contract - Sevastopol (Land)" within=600
+
+acceptcontract Convoy Contract - Sevastopol (Land) at NTS [COAL] Base
+until "NCS [COAL] Cargo Cruiser" exists=true within=60
+expect "NCS [COAL] Cargo Cruiser" distance:62495,28019,37195<20000
+until "NCS [COAL] Cargo Cruiser/NPC Weapon" enabled=false within=15
+
+# Move past 20.5 km from Crossroads (Zone 1, ~26.7 km away): NPC Weapon blocks re-enable within a few seconds.
+move "NCS [COAL] Cargo Cruiser" 53716,25450,12153
+expect "NCS [COAL] Cargo Cruiser" distance:62495,28019,37195>20500
+until "NCS [COAL] Cargo Cruiser/NPC Weapon" enabled=true within=15
+
+dropcontract Convoy Contract - Sevastopol (Land)
+removeall NCS [COAL] Cargo Cruiser
+removeall NUN [GAAL]

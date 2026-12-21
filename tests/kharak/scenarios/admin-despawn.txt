@@ -1,10 +1,13 @@
-# Hub #806: MES admin despawns (/MES.Debug.DeleteGrid) of an alliance structure set GVK_DespawnedByRule and do not deduct Influence.
+# D18 (hub #806): MES admin despawns (/MES.Debug.DeleteGrid) of an alliance structure set GVK_DespawnedByRule, keep Influence intact
+# and skip "lost" chat. /MES.Debug.RemoveAllNpcs can't be tested here: it skips grids with [IgnoreCleanupRules:true],
+# which every alliance structure has, so it never removes an Outpost or Turret.
 set world FoodConsumptionRate=0
 set player food=100
 chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
 removeall Outpost
 
 counter SOBAN_Influence 10
+chatmark
 
 move player 40145,37004,3687
 move player ground
@@ -20,3 +23,4 @@ wait 5
 actionran 1 GVK-Universal-Action-AdminDespawn Outpost
 actionran 0 InfluenceDespawned Outpost
 expectcounter SOBAN_Influence 10
+chatcount 0 lost

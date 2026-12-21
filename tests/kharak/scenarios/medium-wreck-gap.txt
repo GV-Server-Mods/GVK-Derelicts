@@ -1,0 +1,43 @@
+# D16 (hub #802): MES blocks a second Medium wreck within 15 km of a Coalition Medium wreck
+# (GVK-PlanetaryInstallation-Medium-Behavior-COALITIONWreck) and a Recovery Mission
+# (GVK-PlanetaryInstallation-Medium-Behavior-RecoveryMission), because both carry [RemoteControlCode:GVK-MediumDerelict].
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.MediumWrecksEnabled.true
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+removeall NWM
+removeall NMI [COAL] Support Cruiser
+
+# Zone 2 point
+move player 40145,37004,3687
+move player ground
+
+# 0. Control first: with nothing standing, the same Medium wreck spawns, so a refusal below is the 15 km gap and not a failed spawn.
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Mobile Utility Platform
+until "NWM Mobile Utility Platform" exists=true within=60
+removeall NWM Mobile Utility Platform
+
+# 1. Coalition Medium wreck blocks a second Medium wreck within 15 km.
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-Battlecruiser
+until "NWM Battlecruiser" exists=true within=60
+wait 5
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Mobile Utility Platform
+wait 30
+expect "NWM Mobile Utility Platform" exists=false
+removeall NWM Battlecruiser
+wait 10
+
+# 2. Recovery Mission blocks a second Medium wreck within 15 km.
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-RecoveryMission
+until "NMI [COAL] Support Cruiser" exists=true within=120
+wait 5
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Mobile Utility Platform
+wait 30
+expect "NWM Mobile Utility Platform" exists=false
+removeall NMI [COAL] Support Cruiser
+wait 10
+
+# 3. And once neither stands, it spawns again.
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Mobile Utility Platform
+until "NWM Mobile Utility Platform" exists=true within=180
+removeall NWM Mobile Utility Platform

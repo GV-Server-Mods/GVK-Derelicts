@@ -2,6 +2,7 @@
 #pragma warning disable MDK01
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using Sandbox.ModAPI;
 using VRage.Game;
@@ -93,6 +94,34 @@ namespace GVKDerelicts.Tests
 			return items;
 		}
 
+		// Every plushie offer on every Store-VendingMachine block, as name and price pairs.
+		static List<KeyValuePair<string, int>> VendingPlushies(out int machines)
+		{
+			int count = 0;
+			var found = new List<KeyValuePair<string, int>>();
+			MyAPIGateway.Entities.GetEntities(null, e =>
+			{
+				var grid = e as IMyCubeGrid;
+				if (grid == null)
+					return false;
+				var blocks = new List<IMySlimBlock>();
+				grid.GetBlocks(blocks, b => b.FatBlock is IMyStoreBlock && ((IMyTerminalBlock)b.FatBlock).CustomName == "Store-VendingMachine");
+				foreach (var b in blocks)
+				{
+					count++;
+					foreach (var item in Offers((IMyStoreBlock)b.FatBlock))
+					{
+						string name = ItemName(item);
+						if (name.IndexOf("Plushie", StringComparison.OrdinalIgnoreCase) >= 0)
+							found.Add(new KeyValuePair<string, int>(name, item.PricePerUnit));
+					}
+				}
+				return false;
+			});
+			machines = count;
+			return found;
+		}
+
 		static string Describe(List<IMyStoreItem> offers)
 		{
 			var list = new List<string>();
@@ -150,6 +179,21 @@ namespace GVKDerelicts.Tests
 			Adds<IMyStoreBlock>("store.targets", "what the store screen's target arrows step through: suit, then each docked inventory as <grid>/<block>; waiting until the store answers", store => Targets(store));
 			Adds<IMyGasTank>("gas.room", "whole units of gas (1,000 L each, as a store sells them) the tank has room for", tank => Math.Floor((1 - tank.FilledRatio) * tank.Capacity / 1000));
 			Adds<IMySession>("store.result", "the store's answer to the last storebuy (Success, WrongInventory, NotEnoughSpaceInTank...), waiting, or none", session => lastResult);
+
+			// D17 (hub #804): the plushie offers on every Store-VendingMachine in the world. MES rolls 8 to 10 offers per refresh, so a given
+			// plushie is not on every machine every time: scenarios wait on vending.plushies across refreshes, then read vending.badprices.
+			Adds<IMySession>("vending.plushies", "machines=<n> and every plushie offered on the Store-VendingMachine blocks, <item>@<price>, or none", session =>
+			{
+				int machines;
+				var plushies = VendingPlushies(out machines);
+				return "machines=" + machines + " " + (plushies.Count == 0 ? "none" : string.Join(", ", plushies.Select(p => p.Key + "@" + p.Value)));
+			});
+			Adds<IMySession>("vending.badprices", "the plushie offers priced outside 17,250-20,250 SC (115-135% of 15,000), or none", session =>
+			{
+				int machines;
+				var bad = VendingPlushies(out machines).Where(p => p.Value < 17250 || p.Value > 20250).Select(p => p.Key + "@" + p.Value).ToList();
+				return bad.Count == 0 ? "none" : string.Join(", ", bad);
+			});
 
 			On("storebuy", "storebuy <item> <amount> at <grid>/<store> to <suit|grid/block>",
 				"buys an offer as the store screen's Buy button does, into the suit or a block; store.result has the store's answer", words =>

@@ -1,0 +1,28 @@
+# D13 (hub #786): defeating a Large wreck removes its NPC core beacon(s) and triggers Ship Core's
+# Kharak No Core 50% damage punishment on restricted blocks with no crash or transient no-core guard error.
+# Old KOTH ZoneBlock is being retired in B10 and is covered by NpcCoreRemovalTests.
+set world FoodConsumptionRate=0
+set player food=100
+chat /core select Kharak No Core
+wait 2
+save
+reload
+wait 3
+
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+removeall Helios Frigate
+
+# Zone 3 point
+move player 16236,38084,7939
+move player ground
+chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-Helios
+until "NWL Helios Frigate" exists=true within=60
+wait 10
+expect "NWL Helios Frigate" blocks.cores>0
+
+# Defeat the wreck: core beacons are removed and Ship Core damages restricted blocks under Kharak No Core.
+killremote NWL Helios Frigate
+until "NWL Helios Frigate" blocks.cores=0 within=15
+until "NWL Helios Frigate" blocks.damaged>10 within=60
+
+removeall Helios Frigate

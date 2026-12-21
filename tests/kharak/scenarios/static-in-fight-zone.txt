@@ -41,5 +41,14 @@ expect "NKO [KOTH] Kalash Site Chunk 2" exists=true within=60
 inkpl GAALSIEN 4365.63,39081.61,26177.19
 inkpl GAALSIEN 8900.13,14988.85,36606.61
 
+# B4f: delete Khar Toba Chunk 1 while the GAALSIEN fight zone still stands, reset it, and verify one copy respawns at its start coords.
+remove "NKO [KOTH] Khar Toba Chunk 1"
+expect "NKO [KOTH] Khar Toba Chunk 1" exists=false
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Static-KOTH-Site-SpawnGroup-01-Chunk1
+expect "NKO [KOTH] Khar Toba Chunk 1" exists=true within=60
+gridcount 1 NKO [KOTH] Khar Toba Chunk 1
+expect "NKO [KOTH] Khar Toba Chunk 1" distance:4365.63,39081.61,26177.19<100
+inkpl GAALSIEN 4365.63,39081.61,26177.19
+
 removeall NKO [KOTH]
 removeall NTS [COAL] Khar Toba Trade Station
