@@ -245,6 +245,34 @@ namespace GVKDerelicts.Tests
 				names.Sort();
 				return names.Count == 0 ? "none" : string.Join(", ", names);
 			});
+			Adds<IMySession>("grids.count", "number of main grids (10+ blocks) currently in the world", session =>
+			{
+				int count = 0;
+				MyAPIGateway.Entities.GetEntities(null, e =>
+				{
+					var grid = e as IMyCubeGrid;
+					if (grid != null && Blocks(grid).Count >= 10)
+						count++;
+					return false;
+				});
+				return count;
+			});
+			On("gridcount", "gridcount <n> <exact grid name>", "fails unless exactly n grids have that exact CustomName", words =>
+			{
+				int expected = int.Parse(words[0]);
+				string name = string.Join(" ", words.GetRange(1, words.Count - 1));
+				int found = 0;
+				MyAPIGateway.Entities.GetEntities(null, e =>
+				{
+					var grid = e as IMyCubeGrid;
+					if (grid != null && grid.CustomName == name)
+						found++;
+					return false;
+				});
+				if (found != expected)
+					throw new System.Exception(found + " grids named " + name + ", expected " + expected);
+				return found + " grids named " + name;
+			});
 			Adds<IMySession>("npc.units", "how many grids named NUN [ (GVK Units) have 10 or more blocks", session => Units().Count);
 			Adds<IMySession>("npc.subgrids", "how many grids the NUN [ Units hold by rotor, piston or wheel", session =>
 			{

@@ -1,0 +1,39 @@
+# D17 (hub #804): the KOTH trade stations' vending machines offer the SE2 Engineer plushie after a store refresh,
+# and every plushie they offer is priced between 17,250 and 20,250 SC (115-135% of 15,000).
+# MES rolls 8 to 10 offers for a machine out of its pool on every refresh (GVK-Store-StoreProfile-VendingMachine, every 10 minutes
+# by GVK-Store-Trigger-UpdateStores-RegularStores), so one machine shows the SE2 plushie only some of the time. The four stations
+# stand together and the scenario waits through refreshes until a machine shows it, checking every price it sees on the way.
+set world FoodConsumptionRate=0
+set player food=100
+removeall NTS [COAL] Khar Toba Trade Station
+removeall NTS [COAL] Kalash Site Trade Station
+removeall NTS [COAL] Crashed Starship Trade Station
+removeall NTS [COAL] Scraptown Trade Station
+
+move player 61421,26645,39384
+move player ground
+chat /MES.Debug.ResetThisStaticEncounters.GVK-TradeStations-SpawnGroup-KOTHTradeStation1
+chat /MES.Debug.ResetThisStaticEncounters.GVK-TradeStations-SpawnGroup-KOTHTradeStation2
+chat /MES.Debug.ResetThisStaticEncounters.GVK-TradeStations-SpawnGroup-KOTHTradeStation3
+chat /MES.Debug.ResetThisStaticEncounters.GVK-TradeStations-SpawnGroup-KOTHTradeStation4
+until "NTS [COAL] Khar Toba Trade Station" exists=true within=300
+until "NTS [COAL] Kalash Site Trade Station" exists=true within=300
+until "NTS [COAL] Crashed Starship Trade Station" exists=true within=300
+until "NTS [COAL] Scraptown Trade Station" exists=true within=300
+
+# The first refresh fills every machine (Medkit is a required offer)
+until "NTS [COAL] Khar Toba Trade Station/Store-VendingMachine" store.offers~"Medkit" within=300
+until "NTS [COAL] Kalash Site Trade Station/Store-VendingMachine" store.offers~"Medkit" within=300
+until "NTS [COAL] Crashed Starship Trade Station/Store-VendingMachine" store.offers~"Medkit" within=300
+until "NTS [COAL] Scraptown Trade Station/Store-VendingMachine" store.offers~"Medkit" within=300
+expect world vending.plushies~"machines=4"
+expect world vending.badprices=none
+
+# Refreshes come every 10 minutes: wait for the SE2 plushie to show on one of the four machines, checking prices after each look
+until world vending.plushies~"SE2" within=3600
+expect world vending.badprices=none
+
+removeall NTS [COAL] Khar Toba Trade Station
+removeall NTS [COAL] Kalash Site Trade Station
+removeall NTS [COAL] Crashed Starship Trade Station
+removeall NTS [COAL] Scraptown Trade Station

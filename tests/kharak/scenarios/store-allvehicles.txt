@@ -1,0 +1,20 @@
+# G27c (hub #823, GVK_Derelicts PR #130): Siege Cruiser H2 is no longer offered at the AllVehicles store
+# (Store-Vehicles on Khar Toba Trade Station, running GVK-Store-StoreProfile-AllVehicles), the plain Siege Cruiser
+# is not offered either, and the other vehicles remain listed with prices.
+# Daylight repaint comparison of the four wrecks stays in game.
+set world FoodConsumptionRate=0
+set player food=100
+removeall NTS [COAL] Khar Toba Trade Station
+
+move player 4132,41055,29900
+move player ground
+chat /MES.Debug.ResetThisStaticEncounters.GVK-TradeStations-SpawnGroup-KOTHTradeStation1
+until "NTS [COAL] Khar Toba Trade Station" exists=true within=300
+until "NTS [COAL] Khar Toba Trade Station/Store-Vehicles" store.offers~"Baserunner x" within=300
+
+expect "NTS [COAL] Khar Toba Trade Station/Store-Vehicles" store.offers!~"Siege Cruiser"
+expect "NTS [COAL] Khar Toba Trade Station/Store-Vehicles" store.offers~"Battlecruiser x"
+expect "NTS [COAL] Khar Toba Trade Station/Store-Vehicles" store.offers~"Combat Baserunner x"
+expect "NTS [COAL] Khar Toba Trade Station/Store-Vehicles" store.offers~"Toyota Trueno x"
+
+removeall NTS [COAL] Khar Toba Trade Station
