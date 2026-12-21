@@ -22,10 +22,8 @@ Set them with `/MES.Debug.ChangeBool.<Name>.<true|false>`. When to switch each o
 | `GVK_TransportLost_A_Tail` | bool | GVK-ConvoyContracts-RouteA | GVK-Convoy-Events, GVK-ConvoyContracts-Board +1 |
 | `GVK_TransportLost_B` | bool | GVK-ConvoyContracts-RouteB | GVK-Convoy-Events, GVK-ConvoyContracts-Board +1 |
 | `GVK_TransportLost_E` | bool | GVK-ConvoyContracts-RouteE | GVK-Convoy-Events, GVK-ConvoyContracts-Board +1 |
-| `KOTHsEnabled` | bool (set by admin command only) | GVK-Static-KOTH-Site-SpawnGroup | - |
 | `LargeWrecksEnabled` | bool (set by admin command only) | GVK-Convoy-GaalsienCarrierGroup-Lead-SpawnCondition, GVK-PlanetaryInstallation-All-SpawnCondition | - |
 | `MediumWrecksEnabled` | bool (set by admin command only) | GVK-Alliance-PresetBases-SpawnConditions, GVK-Convoy-GaalsienSmallConvoy-Lead-SpawnCondition +2 | - |
-| `SpawnStaticTown` | bool (set by admin command only) | GVK-Static-Generic-SpawnGroup | - |
 | `{Faction}_Influence` | counter | - | GVK-Alliance-TriggerTags-Influence |
 | `KHAANEPH_DepotDemand` | counter | GVK-Alliance-Events-Freighter | GVK-Alliance-TriggerGroup-SupplyDepotZone |
 | `KHAANEPH_Influence` | counter | GVK-Alliance-Events-ZoneSize | GVK-Alliance-Events-ZoneSize, GVK-Alliance-PresetBases-BaseSite +1 |

@@ -31,7 +31,7 @@ Get-ChildItem -LiteralPath (Join-Path $here 'commands') -Filter *.cs |
 # MDK2 deploys to <output>\GVK_Derelicts, so Mods\GVK_Derelicts stays as it is
 $pack = Join-Path $here 'out\pack'
 $env:MdkArguments = '-output "{0}"' -f $pack
-try { $built = dotnet build (Join-Path $here '..\..\GVK_Derelicts.csproj') -c Release -nologo -v q 2>&1 }
+try { $built = dotnet build (Join-Path $here '..\..\GVK_Derelicts.csproj') -c Release -p:MdkInteractive=no -nologo -v q 2>&1 }
 finally { Remove-Item Env:MdkArguments }
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath (Join-Path $pack 'GVK_Derelicts\Data'))) {
     $built | Select-String ' error ' | Select-Object -First 10 | ForEach-Object Line
