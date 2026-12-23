@@ -1,8 +1,10 @@
 # A9 (hub #739): a GAALSIEN hit on a COALITION grid alerts its group. The Comms Relay's Damage trigger
-# (GVK-Universal-TriggerGroup-SendTargets) sends HighPriorityTarget with the attacker to every COALITION grid within 4 km, and
-# a grid with GVK-Universal-TriggerGroup-ReceiveTargets switches its target to it. The receivers here are the COALITION Strike
-# Fighters: the runbook's GVK-Test-SpawnGroup-RelationCOALITION grid has no ReceiveTargets group and no triggers, so it can't
-# hear the alert and MES never reports its target.
+# (GVK-Universal-TriggerGroup-SendTargets) sends HighPriorityTarget to every COALITION grid within 4 km, and a grid with
+# GVK-Universal-TriggerGroup-ReceiveTargets hears it. The receivers here are the COALITION Strike Fighters: the runbook's
+# GVK-Test-SpawnGroup-RelationCOALITION grid has no ReceiveTargets group and no triggers, so it can't hear the alert and MES
+# never reports its target.
+# This does not test that the alert hands over the attacker: MES leaves the attacker out of the command (hub #858), so a
+# Strike Fighter's target is always one it found itself.
 # npc.actions and npc.target (tests/kharak/commands/MesActions.cs) read what /MES.IGLBD.Command and /MES.IGGB would show.
 # The source save runs survival hunger: over a long run the player starves and respawns far away
 set world FoodConsumptionRate=0
@@ -31,15 +33,21 @@ until "NUN [GAAL] Light Assault Cannon" exists=true within=60
 expect Relay npc.actions!~SendHighPriorityTarget
 expect "NUN [COAL] Strike Fighter 1" npc.actions!~ReceiveHighPriorityTarget
 expect "NUN [COAL] Strike Fighter 2" npc.actions!~ReceiveHighPriorityTarget
+# Each finds a hover by itself: MES searches 4 km around it every 5 s while it has no target. Checked here, with all four
+# hovers alive: after the alert it depends on who has survived the fight.
+until "NUN [COAL] Strike Fighter 1" npc.target~"[GAAL]" within=15
+until "NUN [COAL] Strike Fighter 2" npc.target~"[GAAL]" within=15
 
 # 2 km away, so the hovers pick the relay. Its first hit sends the alert (the trigger is ready 10 s after spawn).
 move player Relay+0,0,2000
 move player ground
 until Relay npc.actions~SendHighPriorityTarget within=300
-# Within 10 s both Strike Fighters hear it (60-tick command delay) and target a GAALSIEN hover
+# Within 10 s both Strike Fighters hear it (60-tick command delay)
 until "NUN [COAL] Strike Fighter 1" npc.actions~ReceiveHighPriorityTarget within=10
 until "NUN [COAL] Strike Fighter 2" npc.actions~ReceiveHighPriorityTarget within=2
-until "NUN [COAL] Strike Fighter 1" npc.target~"[GAAL]" within=10
-until "NUN [COAL] Strike Fighter 2" npc.target~"[GAAL]" within=10
 
+# RemoveAllNpcs skips the test hovers (IgnoreCleanupRules). A Stryker Hover still smoking when setk clears the world crashes the
+# engine, so delete them here and give the game a second to do it.
+removeall NUN [
+wait 1
 chat /MES.Debug.RemoveAllNpcs
