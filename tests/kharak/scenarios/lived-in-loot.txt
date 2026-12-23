@@ -3,7 +3,8 @@
 # Zone 1 stashes hold no Siege Chips or precious metals, crew log datapads spawn, and cargo ships and
 # convoys also receive lived-in loot.
 set world FoodConsumptionRate=0
-set player food=100
+# dmgmod=0: a hostile NPC shoots the player dead, they respawn at Khar Toba, and its KOTH zone refuses these spawns
+set player food=100 dmgmod=0
 chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
 chat /MES.Debug.ChangeBool.LargeWrecksEnabled.true
 removeall NWL Odin Mid
@@ -99,6 +100,8 @@ removeall NWM [SOBA]
 # 6. KHAANEPH influence-zone wreck (NWM [KHAA] Siege Cruiser in Khaaneph Territory): Khaaneph faction log + generic log, never another faction's log
 move player 20802,21835,57945
 move player ground
+# Asked in the same moment as the jump, MES refuses this wreck (no valid NPC faction)
+wait 1
 removeall NWM [KHAA]
 chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM [KHAA] Siege Cruiser
 until "NWM [KHAA] Siege Cruiser" exists=true within=60

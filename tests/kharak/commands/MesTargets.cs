@@ -33,13 +33,11 @@ namespace GVKDerelicts.Tests
 
 		string CurrentTarget(IMyCubeGrid grid)
 		{
+			// The newest copy: a world reloaded in a running engine leaves the old MES loaded, whose behaviors never hold this grid
 			Type manager = null;
-			foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
-			{
-				manager = assembly.GetType("ModularEncountersSystems.Behavior.BehaviorManager", false);
-				if (manager != null)
-					break;
-			}
+			var assemblies = AppDomain.CurrentDomain.GetAssemblies();
+			for (int i = assemblies.Length - 1; i >= 0 && manager == null; i--)
+				manager = assemblies[i].GetType("ModularEncountersSystems.Behavior.BehaviorManager", false);
 			if (manager == null)
 				throw new Exception("MES's BehaviorManager is not loaded");
 			var behaviors = manager.GetField("Behaviors", Open).GetValue(null) as System.Collections.IEnumerable;
