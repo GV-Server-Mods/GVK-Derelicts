@@ -5,7 +5,7 @@ using System.Xml.Linq;
 using Xunit;
 
 // Hub GVK-Settings#905: the Interior Turret's 200-round box turns up wherever the 5.56 magazine (30 rounds) does, as many
-// rounds at a time, and stores price it per round like the magazine. In the engine: interior-turret-box and koth-camp-h2 (tests/kharak).
+// rounds at a time. In the engine: interior-turret-box and koth-camp-h2 (tests/kharak).
 namespace GVKDerelicts.Tests
 {
     public class InteriorTurretBoxTests
@@ -31,16 +31,30 @@ namespace GVKDerelicts.Tests
         [Theory]
         [InlineData("Offer")]
         [InlineData("Order")]
-        public void Stores_trade_the_box_at_the_magazines_price_and_stock_per_round(string side)
+        public void Stores_trade_as_many_rounds_in_boxes_as_in_magazines(string side)
         {
             Assert.Equal(Box, (string)StoreItem("Ammo_InteriorBox").Element("ItemSubtypeId"));
             var box = StoreItem("Ammo_InteriorBox").Element(side);
             var magazine = StoreItem("Ammo_Interior").Element(side);
-            Assert.Equal((int)magazine.Element("CustomPrice") / BoxPerMagazine, (int)box.Element("CustomPrice"), 6);
             foreach (var same in new[] { "MinPriceMultiplier", "MaxPriceMultiplier" })
                 Assert.Equal((string)magazine.Element(same), (string)box.Element(same));
             foreach (var amount in new[] { "MinAmount", "MaxAmount" })
                 Assert.Equal((int)magazine.Element(amount) * BoxPerMagazine, (int)box.Element(amount));
+        }
+
+        // The ingots are the GVK_Weapons recipe at store base prices and the server's assembler efficiency of 3.
+        [Theory]
+        [InlineData("Ammo_Interior", 380, 367)]
+        [InlineData("Ammo_InteriorBox", 2500, 2493)]
+        [InlineData("Ammo_Flak", 1500, 1500)]
+        public void Stores_buy_the_ammo_for_less_than_they_sell_it_and_than_its_ingots_cost(string id, int price, int ingots)
+        {
+            XElement offer = StoreItem(id).Element("Offer"), order = StoreItem(id).Element("Order");
+            Assert.Equal(price, (int)offer.Element("CustomPrice"));
+            Assert.Equal(price, (int)order.Element("CustomPrice"));
+            double most = price * (int)order.Element("MaxPriceMultiplier") / 100.0;
+            Assert.True(most < ingots, $"{id}: a store pays up to {most} SC for {ingots} SC of ingots");
+            Assert.True(most < price * (int)offer.Element("MinPriceMultiplier") / 100.0, id + ": a store pays more than another charges");
         }
 
         [Fact]
