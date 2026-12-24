@@ -5,8 +5,8 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
-// Hub GVK-Settings#915: the random wreck damage broke batteries and reactors, and a wreck without power runs no MES behavior, so it
-// never despawned. The engine side is tests/kharak/scenarios/wreck-power.txt.
+// Hub GVK-Settings#915: the random wreck damage broke batteries and reactors, and a wreck without power runs no MES behavior: no
+// trigger, no despawn timer. The engine side is tests/kharak/scenarios/wreck-power.txt.
 namespace GVKDerelicts.Tests
 {
     public class WreckPowerDamageTests
