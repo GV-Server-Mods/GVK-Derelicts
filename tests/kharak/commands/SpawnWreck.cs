@@ -1,0 +1,74 @@
+using System;
+using System.Collections.Generic;
+using Sandbox.ModAPI;
+using VRage.Game.Components;
+using VRage.Game.ModAPI;
+using VRageMath;
+
+namespace GVKDerelicts.Tests
+{
+	/// <summary>
+	/// spawnwreck asks MES for a wreck again until it is there. One request can fail for reasons a test doesn't care about:
+	/// MES found no flat spot in the directions it tried, or a wreck it spawned by itself holds the one place per size.
+	/// </summary>
+	[MySessionComponentDescriptor(MyUpdateOrder.AfterSimulation)]
+	public class SpawnWreck : SETestKit.ModCommands
+	{
+		const int MaxTries = 8;
+		const double SecondsPerTry = 5;
+		string group, wreck;
+		int tries;
+		double askedAt;
+
+		protected override void Register()
+		{
+			On("spawnwreck", "spawnwreck <MES spawn group> as <grid name>", "removes every wreck, then asks MES for this one, up to " + MaxTries + " times (until <grid name> exists=true within=60)", words =>
+			{
+				string text = string.Join(" ", words);
+				int split = text.IndexOf(" as ", StringComparison.Ordinal);
+				if (split < 1)
+					throw new Exception("usage: spawnwreck <MES spawn group> as <grid name>");
+				if (MesActions.chatCommand == null)
+					throw new Exception("MES did not hand over its API");
+				group = text.Substring(0, split);
+				wreck = text.Substring(split + 4);
+				tries = 0;
+				Ask();
+				return null;
+			});
+		}
+
+		public override void UpdateAfterSimulation()
+		{
+			if (group == null || MyAPIGateway.Session.ElapsedPlayTime.TotalSeconds - askedAt < SecondsPerTry)
+				return;
+			if (tries >= MaxTries || Wrecks().Exists(grid => grid.CustomName == wreck))
+				group = null;
+			else
+				Ask();
+		}
+
+		void Ask()
+		{
+			tries++;
+			askedAt = MyAPIGateway.Session.ElapsedPlayTime.TotalSeconds;
+			foreach (var grid in Wrecks())
+				grid.Close();
+			var player = MyAPIGateway.Session.Player;
+			MesActions.chatCommand("/MES.SPI." + group, MatrixD.CreateTranslation(player.GetPosition()), player.IdentityId, player.SteamUserId);
+		}
+
+		static List<IMyCubeGrid> Wrecks()
+		{
+			var found = new List<IMyCubeGrid>();
+			MyAPIGateway.Entities.GetEntities(null, e =>
+			{
+				var grid = e as IMyCubeGrid;
+				if (grid != null && !grid.MarkedForClose && (grid.CustomName.StartsWith("NWL ") || grid.CustomName.StartsWith("NWM ") || grid.CustomName.StartsWith("NWS ")))
+					found.Add(grid);
+				return false;
+			});
+			return found;
+		}
+	}
+}
