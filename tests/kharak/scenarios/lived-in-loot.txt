@@ -14,10 +14,13 @@ removeall NCS [COAL] Carryall
 removeall NUN [GAAL]
 removeall NTS [COAL] Base
 
+# Wreck points: MES puts a Medium wreck 12-14 km from the player and a Large one 19-21 km, and one that lands in a KOTH 5 km zone
+# despawns at once (hub #858). So these stay 5 km farther than that from every KOTH site.
+
 # 1. Large wreck with Refinery, Assembler, SurvivalKit, Standard Beds (15), DeadBody06, Connectors (6), Cockpits (8)
-move player 16236,38084,7939
+move player 19619,21118,8573
 move player ground
-chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-Odin
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Large-Odin as NWL Odin Mid
 until "NWL Odin Mid" exists=true within=60
 wait 3
 expect "NWL Odin Mid" loot.noncargo>0
@@ -38,7 +41,7 @@ expect "NWL Odin Mid" exists=false within=10
 # 2. Zone 1 small wreck (NWS Hauler Wreck): InsetBed, DeadBody01, CorridorNarrowStowage, SurvivalKit, InsetConnector, Parachute, Cockpit
 move player 52599,19783,13894
 move player ground
-chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Hauler Wreck
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Hauler Wreck as NWS Hauler Wreck
 until "NWS Hauler Wreck" exists=true within=60
 wait 3
 expect "NWS Hauler Wreck" loot.noncargo>0
@@ -90,7 +93,7 @@ removeall NTS [COAL] Base
 move player 45883,50407,12500
 move player ground
 removeall NWM [SOBA]
-chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM [SOBA] Battlecruiser
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM [SOBA] Battlecruiser as NWM [SOBA] Battlecruiser
 until "NWM [SOBA] Battlecruiser" exists=true within=60
 wait 3
 expect "NWM [SOBA] Battlecruiser" loot.datapads>=2
@@ -98,12 +101,12 @@ expect "NWM [SOBA] Battlecruiser" loot.datapad.titles~Soban loot.datapad.titles!
 removeall NWM [SOBA]
 
 # 6. KHAANEPH influence-zone wreck (NWM [KHAA] Siege Cruiser in Khaaneph Territory): Khaaneph faction log + generic log, never another faction's log
-move player 20802,21835,57945
+move player 26207,19611,58804
 move player ground
 # Asked in the same moment as the jump, MES refuses this wreck (no valid NPC faction)
 wait 1
 removeall NWM [KHAA]
-chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM [KHAA] Siege Cruiser
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM [KHAA] Siege Cruiser as NWM [KHAA] Siege Cruiser
 until "NWM [KHAA] Siege Cruiser" exists=true within=60
 wait 3
 expect "NWM [KHAA] Siege Cruiser" loot.datapads>=2

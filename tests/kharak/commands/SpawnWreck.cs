@@ -40,12 +40,18 @@ namespace GVKDerelicts.Tests
 
 		public override void UpdateAfterSimulation()
 		{
-			if (group == null || MyAPIGateway.Session.ElapsedPlayTime.TotalSeconds - askedAt < SecondsPerTry)
+			if (group == null)
 				return;
-			if (tries >= MaxTries || Wrecks().Exists(grid => grid.CustomName == wreck))
+			// Checked every tick: a test may remove the wreck again right after it sees it
+			if (Wrecks().Exists(grid => grid.CustomName == wreck))
 				group = null;
-			else
-				Ask();
+			else if (MyAPIGateway.Session.ElapsedPlayTime.TotalSeconds - askedAt >= SecondsPerTry)
+			{
+				if (tries >= MaxTries)
+					group = null;
+				else
+					Ask();
+			}
 		}
 
 		void Ask()

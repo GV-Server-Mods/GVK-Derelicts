@@ -23,6 +23,9 @@ move player 40145,37004,3687
 move player ground
 set player rep:SOBAN=-1500
 # Hovers and rovers by themselves: together the GAALSIEN hovers and SOBAN rovers fight each other
+# A pass before this one leaves the rovers' Known Player Location here, which refuses the hovers
+chat /MES.Debug.ResetZones
+wait 1
 chat /MES.SDE.GVK-Test-SpawnGroup-Hovers
 until "NUN [GAAL] Light Assault Cannon" exists=true within=60
 wait 10
@@ -31,7 +34,15 @@ track NUN [GAAL]
 wait 120
 tracklog C27 dunes hovers
 expect "NUN [GAAL] Light Assault Cannon" track.stop<15
-# (c) A grid in the way: a wall 120 m ahead of the Cannon, across its path
+# (c) A grid in the way: a wall 120 m ahead of the Cannon, across its path. A new Cannon by itself: in two minutes the world's own
+# spawns can bring a second one, and obstacle needs a single match (hub #858)
+removeall NUN [
+chat /MES.Debug.ResetZones
+wait 1
+chat /MES.SDE.GVK-Test-SpawnGroup-Cannon
+until "NUN [GAAL] Light Assault Cannon" exists=true within=60
+wait 10
+track NUN [GAAL]
 build "Wall" LargeBlockArmorBlock@-4,0,0 LargeBlockArmorBlock@-3,0,0 LargeBlockArmorBlock@-2,0,0 LargeBlockArmorBlock@-1,0,0 LargeBlockArmorBlock@0,0,0 LargeBlockArmorBlock@1,0,0 LargeBlockArmorBlock@2,0,0 LargeBlockArmorBlock@3,0,0 LargeBlockArmorBlock@4,0,0 LargeBlockArmorBlock@-4,1,0 LargeBlockArmorBlock@-3,1,0 LargeBlockArmorBlock@-2,1,0 LargeBlockArmorBlock@-1,1,0 LargeBlockArmorBlock@0,1,0 LargeBlockArmorBlock@1,1,0 LargeBlockArmorBlock@2,1,0 LargeBlockArmorBlock@3,1,0 LargeBlockArmorBlock@4,1,0 at=player+0,50,0 station noplate
 obstacle NUN [GAAL] Light Assault Cannon 120 Wall
 wait 30

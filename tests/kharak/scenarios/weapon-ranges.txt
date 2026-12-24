@@ -32,9 +32,10 @@ expect "NUN [GAAL]" weapons>0 ranges.short=none
 removeall NUN [GAAL]
 
 # F2: COALITION Storage Depot, Zone 3 (its attack waves are GAALSIEN, removed with it)
-move player 16236,38084,7939
+# 27 km or more from every KOTH site: a Large wreck lands 19-21 km away, and one inside a KOTH 5 km zone despawns (hub #858)
+move player 18100,21150,9400
 move player ground
-chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-StorageDepot
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Large-StorageDepot as NWL [COAL] Storage Depot
 until "NWL [COAL] Storage Depot" exists=true within=60
 wait 25
 expect "NWL [COAL] Storage Depot" weapons>0 ranges.short=none
