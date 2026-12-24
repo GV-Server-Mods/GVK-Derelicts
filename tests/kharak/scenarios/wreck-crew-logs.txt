@@ -1,0 +1,114 @@
+# Hub #914: every wreck holds its crew logs, one generic and one per faction CrewLogs manipulation. MES loses a log it puts in a
+# container made from a conveyor, so the logs go in before that swap. One wreck per wreck manipulation, plus the worst cases:
+# the Odin (most conveyors), the Siege Cruiser (two logs) and Office V2 (its only two crates were conveyors).
+# tests/GVKDerelicts.Tests/WreckCrewLogTests.cs checks every wreck group and prefab.
+set world FoodConsumptionRate=0
+set player food=100 dmgmod=0
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+chat /MES.Debug.ChangeBool.MediumWrecksEnabled.true
+chat /MES.Debug.ChangeBool.LargeWrecksEnabled.true
+removeall NWL
+removeall NWM
+removeall NWS
+
+# Zone 3 points, 27 km or more from every KOTH site: a wreck that lands in a KOTH 5 km zone despawns by design, and a Large one lands
+# up to 21 km from the player. Each Large wreck gets its own point, since they cut into the ground and flat spots run out
+move player 19619,21118,8573
+move player ground
+wait 1
+
+# Large-Manipulation-NoReducedArmor, three pieces with a log each
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Large-Odin as NWL Odin Mid
+until "NWL Odin Mid" exists=true within=60
+wait 2
+expect "NWL Odin Mid" loot.datapads=1
+expect "NWL Odin Front" loot.datapads=1
+expect "NWL Odin Port Wing" loot.datapads=1
+removeall NWL Odin
+wait 1
+
+# Large-Manipulation-NoReducedArmor with a Gaalsien log
+move player 18500,24500,7100
+move player ground
+wait 1
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Large-Office V2 as NWL Office V2
+until "NWL Office V2" exists=true within=60
+wait 2
+expect "NWL Office V2" loot.datapads=2
+expect "NWL Office V2" loot.datapad.titles~Gaalsien
+removeall NWL Office V2
+wait 1
+
+# Large-Manipulation
+move player 22377,21059,7294
+move player ground
+wait 1
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Large-NWL Factorum Warship as NWL Factorum Warship
+until "NWL Factorum Warship" exists=true within=60
+wait 2
+expect "NWL Factorum Warship" loot.datapads=1
+removeall NWL Factorum Warship
+wait 1
+
+# Large-Manipulation-COALITIONStructures
+move player 18100,21150,9400
+move player ground
+wait 1
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Large-StorageDepot as NWL [COAL] Storage Depot
+until "NWL [COAL] Storage Depot" exists=true within=60
+wait 2
+expect "NWL [COAL] Storage Depot" loot.datapads=2
+expect "NWL [COAL] Storage Depot" loot.datapad.titles~Coalition
+removeall NWL [COAL] Storage Depot
+wait 1
+
+# Large-Manipulation-GAALSIENStructures
+move player 20500,25500,5700
+move player ground
+wait 1
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Large-Hangar as NWL [GAAL] Hangar
+until "NWL [GAAL] Hangar" exists=true within=60
+wait 2
+expect "NWL [GAAL] Hangar" loot.datapads=2
+expect "NWL [GAAL] Hangar" loot.datapad.titles~Gaalsien
+removeall NWL [GAAL] Hangar
+wait 1
+
+# Medium-Manipulation
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM Mobile Shipyard as NWM Mobile Shipyard
+until "NWM Mobile Shipyard" exists=true within=60
+wait 2
+expect "NWM Mobile Shipyard" loot.datapads=1
+removeall NWM Mobile Shipyard
+wait 1
+
+# Medium-Manipulation-GAALSIENStructures
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Medium-Dome as NWM [GAAL] Dome
+until "NWM [GAAL] Dome" exists=true within=60
+wait 2
+expect "NWM [GAAL] Dome" loot.datapads=2
+expect "NWM [GAAL] Dome" loot.datapad.titles~Gaalsien
+removeall NWM [GAAL] Dome
+wait 1
+
+# Small-Manipulation
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Automated GunShip as NWS Automated GunShip
+until "NWS Automated GunShip" exists=true within=60
+wait 2
+expect "NWS Automated GunShip" loot.datapads=1
+removeall NWS Automated GunShip
+wait 1
+
+# Khaaneph Territory, 21 km from KOTH Site 04 (a Medium wreck lands up to 14 km from the player)
+move player 27006,18871,58626
+move player ground
+wait 1
+
+# Medium-Manipulation with a Khaaneph log
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM [KHAA] Siege Cruiser as NWM [KHAA] Siege Cruiser
+until "NWM [KHAA] Siege Cruiser" exists=true within=60
+wait 2
+expect "NWM [KHAA] Siege Cruiser" loot.datapads=2
+expect "NWM [KHAA] Siege Cruiser" loot.datapad.titles~Khaaneph
+removeall NWM [KHAA]
+wait 1
