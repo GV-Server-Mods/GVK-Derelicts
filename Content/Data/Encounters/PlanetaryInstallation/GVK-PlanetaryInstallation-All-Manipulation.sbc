@@ -4,6 +4,24 @@
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
 			<Id>
 				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-PlanetaryInstallation-All-Manipulation-CrewLogs</SubtypeId>
+			</Id>
+			<Description>
+			[MES Manipulation]
+			[//Goes right before the Small, Medium or Large manipulation, with any faction CrewLogs manipulation between them (GVK-Settings#914)]
+			[//MES loses a log it puts in a container made from a conveyor, or in a seat that becomes a remote control: seats first, conveyors later]
+			[ManipulationChance:100]
+			[UseBlockReplacerProfile:true]
+			[BlockReplacerProfileNames:GVK-Replacer-LargeCockpitToRivalAI]
+			[ClearGridInventories:true]
+			[UseLootProfiles:true]
+			[ClearExistingContainerTypes:true]
+			[LootProfiles:GVK-Universal-Loot-CrewLogs]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
 				<SubtypeId>GVK-PlanetaryInstallation-Small-Manipulation</SubtypeId>
 			</Id>
 			<Description>
@@ -34,11 +52,9 @@
 			[BlockReplacerProfileNames:GVK-Replacer-ProprietaryReactors]
 			[BlockReplacerProfileNames:GVK-Replacer-NPCDisposableBeacons]
 			[BlockReplacerProfileNames:GVK-Replacer-ConveyorToCargo]
-			[ClearGridInventories:true]
 			[UseLootProfiles:true]
 			[ClearExistingContainerTypes:true]
 			[LootProfiles:GVK-Universal-Loot-Small]
-			[LootProfiles:GVK-Universal-Loot-CrewLogs]
 			[LootProfiles:GVK-Universal-Loot-Freight]
 			[LootProfiles:GVK-Universal-Loot-H2Generator]
 			[LootProfiles:GVK-Universal-Loot-Assembler-Z1]
@@ -142,11 +158,9 @@
 			[BlockReplacerProfileNames:GVK-Replacer-NPCDisposableBeacons]
 			[BlockReplacerProfileNames:MES-NpcThrusters-Hydro]
 			[BlockReplacerProfileNames:GVK-Replacer-ConveyorToCargo]
-			[ClearGridInventories:true]
 			[UseLootProfiles:true]
 			[ClearExistingContainerTypes:true]
 			[LootProfiles:GVK-Universal-Loot-Medium]
-			[LootProfiles:GVK-Universal-Loot-CrewLogs]
 			[LootProfiles:GVK-Universal-Loot-Freight]
 			[LootProfiles:GVK-Universal-Loot-H2Generator]
 			[LootProfiles:GVK-Universal-Loot-Assembler-Z23]
@@ -213,11 +227,9 @@
 			[BlockReplacerProfileNames:GVK-Replacer-ConveyorToCargo]
 			[RelaxReplacedBlocksSize:true]
 			[AlwaysRemoveBlock:true]
-			[ClearGridInventories:true]
 			[UseLootProfiles:true]
 			[ClearExistingContainerTypes:true]
 			[LootProfiles:GVK-Universal-Loot-Large]
-			[LootProfiles:GVK-Universal-Loot-CrewLogs]
 			[LootProfiles:GVK-Universal-Loot-Freight]
 			[LootProfiles:GVK-Universal-Loot-H2Generator]
 			[LootProfiles:GVK-Universal-Loot-Assembler-Z23]
@@ -306,11 +318,9 @@
 			[BlockReplacerProfileNames:GVK-Replacer-ConveyorToCargo]
 			[RelaxReplacedBlocksSize:true]
 			[AlwaysRemoveBlock:true]
-			[ClearGridInventories:true]
 			[UseLootProfiles:true]
 			[ClearExistingContainerTypes:true]
 			[LootProfiles:GVK-Universal-Loot-Large]
-			[LootProfiles:GVK-Universal-Loot-CrewLogs]
 			[LootProfiles:GVK-Universal-Loot-Freight]
 			[LootProfiles:GVK-Universal-Loot-H2Generator]
 			[LootProfiles:GVK-Universal-Loot-Assembler-Z23]
@@ -364,12 +374,9 @@
 			[BlockReplacerProfileNames:GVK-Replacer-ProprietaryReactors]
 			[BlockReplacerProfileNames:GVK-Replacer-NPCDisposableBeacons]
 			[BlockReplacerProfileNames:GVK-Replacer-ConveyorToCargo]
-			[ClearGridInventories:true]
 			[UseLootProfiles:true]
 			[ClearExistingContainerTypes:true]
 			[LootProfiles:GVK-Universal-Loot-Medium]
-			[LootProfiles:GVK-Universal-Loot-CrewLogs]
-			[LootProfiles:GVK-Universal-Loot-CrewLogs-GAALSIEN]
 			[LootProfiles:GVK-Universal-Loot-Freight]
 			[LootProfiles:GVK-Universal-Loot-H2Generator]
 			[LootProfiles:GVK-Universal-Loot-Assembler-Z23]
@@ -416,12 +423,9 @@
 			[BlockReplacerProfileNames:GVK-Replacer-ConveyorToCargo]
 			[RelaxReplacedBlocksSize:true]
 			[AlwaysRemoveBlock:true]
-			[ClearGridInventories:true]
 			[UseLootProfiles:true]
 			[ClearExistingContainerTypes:true]
 			[LootProfiles:GVK-Universal-Loot-Large]
-			[LootProfiles:GVK-Universal-Loot-CrewLogs]
-			[LootProfiles:GVK-Universal-Loot-CrewLogs-GAALSIEN]
 			[LootProfiles:GVK-Universal-Loot-Freight]
 			[LootProfiles:GVK-Universal-Loot-H2Generator]
 			[LootProfiles:GVK-Universal-Loot-Assembler-Z23]
@@ -474,11 +478,9 @@
 			[BlockReplacerProfileNames:GVK-Replacer-ConveyorToCargo]
 			[RelaxReplacedBlocksSize:true]
 			[AlwaysRemoveBlock:true]
-			[ClearGridInventories:true]
 			[UseLootProfiles:true]
 			[ClearExistingContainerTypes:true]
 			[LootProfiles:GVK-Universal-Loot-Large]
-			[LootProfiles:GVK-Universal-Loot-CrewLogs]
 			[LootProfiles:GVK-Universal-Loot-Freight]
 			[LootProfiles:GVK-Universal-Loot-H2Generator]
 			[LootProfiles:GVK-Universal-Loot-Assembler-Z23]
