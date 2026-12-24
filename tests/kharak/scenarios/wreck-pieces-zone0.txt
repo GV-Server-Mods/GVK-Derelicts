@@ -1,10 +1,11 @@
 # Hub #727: a Large wreck of several pieces despawns whole in Zone 0. MES places a Large wreck only in Zone 3 and its ForceDespawn
 # removes just the grid whose behavior runs it, so each piece carries GVK-PlanetaryInstallation-Large-Behavior-Chunk
-# (DespawnInKOTH and DespawnInZ0, the same player-distance timer as the main piece). Every wreck spawns from one Zone 3 point,
+# (DespawnInKOTH and DespawnInZ0, the same player-distance timer as the main piece). Each wreck spawns from its own Zone 3 point,
 # then each piece is teleported into Zone 0, a 20,000 m sphere round Crossroads Tower: 59785,22534,23633 is 15 km from it (setup-places.txt).
 # Each piece must despawn on its own trigger (every one named below is a separate grid), so a piece that kept no behavior
-# stays and fails its line. The main piece alone carries the one-at-a-time lock (RemoteControlCode GVK-LargeDerelict), so the
-# next wreck spawns only once the last one is gone: a leftover piece fails that spawn too.
+# stays and fails its line.
+# MES puts a Large wreck 19-21 km from the player, so every point is 27 km or more from each KOTH site: nearer, a wreck can land
+# in a KOTH zone and despawn at once (hub #858). One point for all of them also runs out of flat ground.
 # The trigger checks every 10 s (GVK-Universal-Trigger-DespawnIn*, MinCooldownMs 10000).
 # The source save runs survival hunger: over a long run the player starves and respawns far away
 set world FoodConsumptionRate=0
@@ -13,9 +14,9 @@ chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
 removeall NWL
 
 # Skywarden
-move player 16236,38084,7939
+move player 19619,21118,8573
 move player ground
-chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-Skywarden
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Large-Skywarden as NWL Skywarden Front
 until "NWL Skywarden Front" exists=true within=60
 until "NWL Skywarden Back" exists=true within=10
 # Every piece is standing before the move
@@ -30,9 +31,9 @@ until "NWL Skywarden Front" exists=false within=90
 until "NWL Skywarden Back" exists=false within=90
 
 # Odin
-move player 16236,38084,7939
+move player 18500,24500,7100
 move player ground
-chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-Odin
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Large-Odin as NWL Odin Mid
 until "NWL Odin Mid" exists=true within=60
 until "NWL Odin Front" exists=true within=10
 until "NWL Odin Port Wing" exists=true within=10
@@ -52,9 +53,9 @@ until "NWL Odin Front" exists=false within=90
 until "NWL Odin Port Wing" exists=false within=90
 
 # Crusader
-move player 16236,38084,7939
+move player 22377,21059,7294
 move player ground
-chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-Crusader
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Large-Crusader as NWL Crusader back
 until "NWL Crusader back" exists=true within=60
 until "NWL Crusader front" exists=true within=10
 # Every piece is standing before the move
@@ -69,9 +70,9 @@ until "NWL Crusader back" exists=false within=90
 until "NWL Crusader front" exists=false within=90
 
 # EVE Tempest
-move player 16236,38084,7939
+move player 18100,21150,9400
 move player ground
-chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-EVE Tempest
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Large-EVE Tempest as NWL EVE Tempest 1
 until "NWL EVE Tempest 1" exists=true within=60
 until "NWL EVE Tempest 2" exists=true within=10
 # Every piece is standing before the move
@@ -86,9 +87,9 @@ until "NWL EVE Tempest 1" exists=false within=90
 until "NWL EVE Tempest 2" exists=false within=90
 
 # Land_Carrier
-move player 16236,38084,7939
+move player 20500,25500,5700
 move player ground
-chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-Land_Carrier
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Large-Land_Carrier as NWL Land Carrier Front
 until "NWL Land Carrier Front" exists=true within=60
 until "NWL Land Carrier Back" exists=true within=10
 # Every piece is standing before the move

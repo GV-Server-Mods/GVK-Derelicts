@@ -23,6 +23,9 @@ move player 40145,37004,3687
 move player ground
 set player rep:SOBAN=-1500
 # Hovers and rovers by themselves: together the GAALSIEN hovers and SOBAN rovers fight each other
+# A pass before this one leaves the rovers' Known Player Location here, which refuses the hovers
+chat /MES.Debug.ResetZones
+wait 1
 chat /MES.SDE.GVK-Test-SpawnGroup-Hovers
 until "NUN [GAAL] Light Assault Cannon" exists=true within=60
 wait 10

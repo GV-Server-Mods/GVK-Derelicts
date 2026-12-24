@@ -25,9 +25,9 @@ expect "NUN [GAAL] Production Cruiser/Reactor" count=2 subtype=ProprietaryLargeB
 expect "NUN [GAAL] Production Cruiser/BatteryBlock" charge>90 working=true
 expect "NUN [GAAL] Production Cruiser" power.state=Ok
 expect "NUN [GAAL] Production Cruiser/RemoteControl" working=true
-# The batteries are being used: the cruiser's load is more than its reactors give
-wait 30
-expect "NUN [GAAL] Production Cruiser/BatteryBlock" charge<100
+# The batteries are being used: the cruiser's load is more than its reactors give. until, not one look: when the load dips they
+# charge again, and one can be back at 100 % at that moment (hub #858)
+until "NUN [GAAL] Production Cruiser/BatteryBlock" charge<100 output>0 within=30
 set "NUN [GAAL] Production Cruiser/BatteryBlock" charge=0
 wait 30
 expect "NUN [GAAL] Production Cruiser/BatteryBlock" charge<1
