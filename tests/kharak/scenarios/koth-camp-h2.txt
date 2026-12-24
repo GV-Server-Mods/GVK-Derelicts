@@ -21,6 +21,8 @@ chat /MES.Debug.ResetThisStaticEncounters.GVK-TradeStations-SpawnGroup-KOTHTrade
 until "NTS [COAL] Khar Toba Trade Station" exists=true within=300
 until "NTS [COAL] Khar Toba Trade Station/Store-Ammo" store.offers~"Hydrogen x" within=300
 expect "NTS [COAL] Khar Toba Trade Station/Store-Ammo" store.offers~AmmoMagazine/
+# Hub #905: the Interior Turret's magazine and its 200-round box
+expect "NTS [COAL] Khar Toba Trade Station/Store-Ammo" store.offers~AmmoMagazine/NATO_5p56x45mm store.offers~AmmoMagazine/AntiPersonnelTurret_Mag
 
 # No ship tank offered: the screen's targets are the suit alone
 until "NTS [COAL] Khar Toba Trade Station/Store-Ammo" store.targets!=waiting within=5
