@@ -9,9 +9,10 @@
 set world FoodConsumptionRate=0
 set player food=100
 chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
-move player 16236,38084,7939
+# 27 km or more from every KOTH site: a Large wreck lands 19-21 km away, and one inside a KOTH 5 km zone despawns (hub #858)
+move player 19619,21118,8573
 move player ground
-chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-Skywarden
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Large-Skywarden as NWL Skywarden Front
 until "NWL Skywarden Front" exists=true within=60
 until "NWL Skywarden Back" exists=true within=10
 expect "NWL Skywarden Front/DisposableNpcBeacon" exists=true

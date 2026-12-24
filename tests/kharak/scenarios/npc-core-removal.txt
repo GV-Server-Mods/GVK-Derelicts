@@ -5,10 +5,10 @@ set player food=100
 chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
 removeall Helios Frigate
 
-# Zone 3 point
-move player 16236,38084,7939
+# 27 km or more from every KOTH site: a Large wreck lands 19-21 km away, and one inside a KOTH 5 km zone despawns (hub #858)
+move player 18500,24500,7100
 move player ground
-chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-Helios
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Large-Helios as NWL Helios Frigate
 until "NWL Helios Frigate" exists=true within=60
 wait 10
 expect "NWL Helios Frigate" blocks.cores>0

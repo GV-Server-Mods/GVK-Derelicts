@@ -59,9 +59,10 @@ removeall NUN [GAAL]
 removeall Large Grid
 
 # COALITION Storage Depot, Zone 3
-move player 16236,38084,7939
+# 27 km or more from every KOTH site: a Large wreck lands 19-21 km away, and one inside a KOTH 5 km zone despawns (hub #858)
+move player 18100,21150,9400
 move player ground
-chat /MES.SPI.GVK-PlanetaryInstallation-SpawnGroup-Large-StorageDepot
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Large-StorageDepot as NWL [COAL] Storage Depot
 until "NWL [COAL] Storage Depot" exists=true within=60
 wait 10
 damage "NWL [COAL] Storage Depot/RemoteControl" 100000 type=Bullet
