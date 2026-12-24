@@ -27,7 +27,7 @@ namespace GVKDerelicts.Tests
 			public double Time;
 		}
 		Action<bool, Action<IMyRemoteControl, string, string, IMyEntity, Vector3D>> watcher;
-		Action<string, MatrixD, long, ulong> chatCommand;
+		internal static Action<string, MatrixD, long, ulong> chatCommand;
 
 		public override void LoadData()
 		{

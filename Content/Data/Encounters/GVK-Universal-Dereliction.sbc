@@ -14,9 +14,7 @@
 			[Blocks:MyObjectBuilder_Refinery/(null)]
 			[Blocks:MyObjectBuilder_OxygenGenerator/(null)]
 			[Blocks:MyObjectBuilder_UpgradeModule/(null)]
-			[Blocks:MyObjectBuilder_BatteryBlock/(null)]
 			[Blocks:MyObjectBuilder_HydrogenEngine/(null)]
-			[Blocks:MyObjectBuilder_Reactor/(null)]
 			[Blocks:MyObjectBuilder_Drill/(null)]
 			[Blocks:MyObjectBuilder_ShipGrinder/(null)]
 			[Blocks:MyObjectBuilder_ShipWelder/(null)]
@@ -30,6 +28,42 @@
 			[UseSeparatePercentages:true]
 			[MinIntegrityPercentage:40]
 			[MaxIntegrityPercentage:70]
+			[MinBuildPercentage:100]
+			[MaxBuildPercentage:100]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Dereliction-Batteries-DamageOnly</SubtypeId>
+			</Id>
+			<Description>
+			[MES Dereliction]
+			[//Stays above 59 %, where a small battery stops working: a wreck without power runs no behavior and never despawns]
+			[Blocks:MyObjectBuilder_BatteryBlock/(null)]
+			[MatchOnlyTypeId:true]
+			[Chance:25]
+			[UseSeparatePercentages:true]
+			[MinIntegrityPercentage:60]
+			[MaxIntegrityPercentage:75]
+			[MinBuildPercentage:100]
+			[MaxBuildPercentage:100]
+			</Description>
+		</EntityComponent>
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Universal-Dereliction-Reactors-DamageOnly</SubtypeId>
+			</Id>
+			<Description>
+			[MES Dereliction]
+			[//Stays above 86 %, where a Large Reactor stops working]
+			[Blocks:MyObjectBuilder_Reactor/(null)]
+			[MatchOnlyTypeId:true]
+			[Chance:25]
+			[UseSeparatePercentages:true]
+			[MinIntegrityPercentage:88]
+			[MaxIntegrityPercentage:96]
 			[MinBuildPercentage:100]
 			[MaxBuildPercentage:100]
 			</Description>

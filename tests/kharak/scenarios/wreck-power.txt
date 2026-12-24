@@ -1,0 +1,108 @@
+# Hub #915: a wreck always arrives with power. MES runs a grid's behavior only while its Remote Control has power, so a wreck whose only
+# battery or reactor came out broken never despawned. The damage is random (1 in 4 per block), so each reactor wreck spawns four times:
+# with the old damage 97 in 100 runs of this file failed on a reactor.
+set world FoodConsumptionRate=0
+# dmgmod=0: a hostile NPC shoots the player dead, they respawn at Khar Toba, and its KOTH zone refuses these spawns
+set player food=100 dmgmod=0
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+chat /MES.Debug.ChangeBool.MediumWrecksEnabled.true
+removeall NWL
+removeall NWM
+removeall NWS
+
+# Zone 3 points 27 km or more from every KOTH site, where a wreck despawns by design
+move player 19619,21118,8573
+move player ground
+wait 1
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Trade Runner Wreck as NWS Trade Runner Wreck
+until "NWS Trade Runner Wreck" exists=true within=60
+wait 3
+expect "NWS Trade Runner Wreck" power.state=Ok
+expect "NWS Trade Runner Wreck/RemoteControl" working=true
+removeall NWS Trade Runner Wreck
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Commercial Hopper as NWS Commercial Hopper
+until "NWS Commercial Hopper" exists=true within=60
+wait 3
+expect "NWS Commercial Hopper" power.state=Ok
+expect "NWS Commercial Hopper/RemoteControl" working=true
+removeall NWS Commercial Hopper
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Medium-Sagan as NWM Sagan
+until "NWM Sagan" exists=true within=60
+wait 3
+expect "NWM Sagan" power.state=Ok
+expect "NWM Sagan/RemoteControl" working=true
+removeall NWM Sagan
+
+move player 18500,24500,7100
+move player ground
+wait 1
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Trade Runner Wreck as NWS Trade Runner Wreck
+until "NWS Trade Runner Wreck" exists=true within=60
+wait 3
+expect "NWS Trade Runner Wreck" power.state=Ok
+expect "NWS Trade Runner Wreck/RemoteControl" working=true
+removeall NWS Trade Runner Wreck
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Commercial Hopper as NWS Commercial Hopper
+until "NWS Commercial Hopper" exists=true within=60
+wait 3
+expect "NWS Commercial Hopper" power.state=Ok
+expect "NWS Commercial Hopper/RemoteControl" working=true
+removeall NWS Commercial Hopper
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Medium-Sagan as NWM Sagan
+until "NWM Sagan" exists=true within=60
+wait 3
+expect "NWM Sagan" power.state=Ok
+expect "NWM Sagan/RemoteControl" working=true
+removeall NWM Sagan
+
+move player 22377,21059,7294
+move player ground
+wait 1
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Trade Runner Wreck as NWS Trade Runner Wreck
+until "NWS Trade Runner Wreck" exists=true within=60
+wait 3
+expect "NWS Trade Runner Wreck" power.state=Ok
+expect "NWS Trade Runner Wreck/RemoteControl" working=true
+removeall NWS Trade Runner Wreck
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Commercial Hopper as NWS Commercial Hopper
+until "NWS Commercial Hopper" exists=true within=60
+wait 3
+expect "NWS Commercial Hopper" power.state=Ok
+expect "NWS Commercial Hopper/RemoteControl" working=true
+removeall NWS Commercial Hopper
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Medium-Sagan as NWM Sagan
+until "NWM Sagan" exists=true within=60
+wait 3
+expect "NWM Sagan" power.state=Ok
+expect "NWM Sagan/RemoteControl" working=true
+removeall NWM Sagan
+
+move player 18100,21150,9400
+move player ground
+wait 1
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Trade Runner Wreck as NWS Trade Runner Wreck
+until "NWS Trade Runner Wreck" exists=true within=60
+wait 3
+expect "NWS Trade Runner Wreck" power.state=Ok
+expect "NWS Trade Runner Wreck/RemoteControl" working=true
+removeall NWS Trade Runner Wreck
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Small-NWS Commercial Hopper as NWS Commercial Hopper
+until "NWS Commercial Hopper" exists=true within=60
+wait 3
+expect "NWS Commercial Hopper" power.state=Ok
+expect "NWS Commercial Hopper/RemoteControl" working=true
+removeall NWS Commercial Hopper
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Medium-Sagan as NWM Sagan
+until "NWM Sagan" exists=true within=60
+wait 3
+expect "NWM Sagan" power.state=Ok
+expect "NWM Sagan/RemoteControl" working=true
+removeall NWM Sagan
+
+# The Large wreck piece with a single battery
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Large-EVE Tempest as NWL EVE Tempest 1
+until "NWL EVE Tempest 2" exists=true within=60
+wait 3
+expect "NWL EVE Tempest 2" power.state=Ok
+expect "NWL EVE Tempest 2/RemoteControl" working=true
+removeall NWL EVE Tempest
