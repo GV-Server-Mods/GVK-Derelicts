@@ -9,7 +9,7 @@ covers:
   - Content/Data/Encounters/Alliance/GVK-Alliance-All-SpawnGroup.sbc
   - Content/Data/Encounters/Alliance/PresetBases/GVK-Alliance-PresetBases-SpawnGroups.sbc
 checked-against: MES 3d20417
-checked: 2026-12-20
+checked: 2026-12-24
 ---
 
 # Static encounters always spawn

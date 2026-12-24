@@ -4,7 +4,7 @@ covers:
   - ModScripts/AerialEscortRefuelSession.cs
   - Content/Data/StoreItems/GVK-Store-StoreItems-AllItems.xml
   - Content/Data/Encounters/Store/GVK-Store-StoreProfiles.sbc
-checked: 2026-12-20
+checked: 2026-12-24
 ---
 
 # Aerial escort refuelling and station hydrogen
