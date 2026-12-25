@@ -1,0 +1,32 @@
+# D18 (hub #806): /MES.Debug.DeleteGrid aimed at a subgrid of an alliance Outpost. MES marks only the grid it hit as a debug
+# despawn, so the Outpost itself goes with no source: GVK-Universal-Trigger-AdminDespawnNoSource has to catch that and mark it as no
+# loss (Influence kept, no "lost" chat). The Outpost prefabs are single grids, so the test command tower gives it one.
+# The Defense counter belongs to the structure and is paid back when a Unit goes: alliance-defenses-target checks that part.
+set world FoodConsumptionRate=0
+set player food=100
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+removeall Outpost
+
+counter SOBAN_Influence 10
+
+move player 40145,37004,3687
+move player ground
+chat /MES.SPI.GVK-Alliance-Outpost-SpawnGroup-SOBAN
+until "Outpost" exists=true within=60
+wait 5
+rename Outpost as Outpost
+tower Outpost as Tower
+expect Outpost construct=2 within=5
+# MES reads which grids belong together a few seconds after they join
+wait 10
+chatmark
+
+mesdespawn Tower
+until Outpost exists=false within=15
+expect Tower exists=false within=5
+wait 5
+
+actionran 1 GVK-Universal-Action-AdminDespawn Outpost
+actionran 0 InfluenceDespawned Outpost
+expectcounter SOBAN_Influence 10
+chatcount 0 lost

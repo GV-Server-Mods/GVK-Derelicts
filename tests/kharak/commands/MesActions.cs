@@ -157,6 +157,16 @@ namespace GVKDerelicts.Tests
 				var centre = grid.WorldAABB.Center;
 				var planet = Sandbox.Game.Entities.MyGamePruningStructure.GetClosestPlanet(centre);
 				var up = planet == null ? Vector3D.Up : Vector3D.Normalize(centre - planet.PositionComp.WorldAABB.Center);
+				// MES takes whichever grid on the line it registered first, so a bigger one there would make the check worthless.
+				var line = new LineD(centre, centre + up * 10000);
+				var mine = (Sandbox.Game.Entities.MyCubeGrid)grid;
+				MyAPIGateway.Entities.GetEntities(null, e =>
+				{
+					var other = e as Sandbox.Game.Entities.MyCubeGrid;
+					if (other != null && other != mine && other.BlocksCount > mine.BlocksCount && other.PositionComp.WorldAABB.Intersects(ref line))
+						throw new Exception(other.DisplayName + " is on the line too");
+					return false;
+				});
 				var player = MyAPIGateway.Session.Player;
 				chatCommand("/MES.Debug.DeleteGrid", MatrixD.CreateWorld(centre, up, Vector3D.CalculatePerpendicularVector(up)), player.IdentityId, player.SteamUserId);
 				return name + " sent";
