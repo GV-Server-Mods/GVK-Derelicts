@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<EntityComponents>
+		<!-- KHAANEPH Carrier: only gives its drone bays a target. WeaponCore launches a bay's drones only at the grid's focus target, which MES sets from this behavior's target (hub GVK-Settings#924). No despawn, chat or remote code: the Carrier sits, spawns and despawns as before. -->
+		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
+			<Id>
+				<TypeId>Inventory</TypeId>
+				<SubtypeId>GVK-Alliance-Carrier-Behavior-KHAANEPH</SubtypeId>
+			</Id>
+			<Description>
+				[RivalAI Behavior]
+				[BehaviorName:Passive]
+				[WeaponSystem:GVK-Universal-Weapons-All]
+				[UseRetreatTimer:false]
+				[UseNoTargetTimer:false]
+				[UsePlayerDistanceTimer:false]
+				[TargetData:GVK-Universal-Target-EnemyGrids2km]
+			</Description>
+		</EntityComponent>
+	</EntityComponents>
+</Definitions>

@@ -1,22 +1,45 @@
-# known defect: the alliance Carriers spawn with their guns and drone bays switched off, and nothing switches them on (C28, hub GVK-Settings#924)
-# C28 (hub #671): the KHAANEPH Carrier as MES spawns it, with an enemy player and a powered enemy grid 1.5 km out. Every weapon
-# block is saved Enabled false in the prefab and the spawn group has no behavior, so Shoot On (PR #102) launches nothing.
-# Switched on, the bays still need a behavior: WeaponCore fires them only at the focus target, which MES sets from one.
+# C28 (hub #671, #924): the KHAANEPH Carrier as MES spawns it, with an enemy player and a powered enemy grid 1.5 km out. Its
+# four drone bays are saved switched on (Shoot On since PR #102), and GVK-Alliance-Carrier-Behavior-KHAANEPH gives it a target,
+# which MES hands WeaponCore as the grid's focus: WeaponCore launches a bay's drones only at that focus. The guns stay off.
+# What the engine cannot show: WeaponCore finds no target for a drone bay here (as in khaa-production-cruiser), so the launch
+# itself is the owner's in-game check (runbook C28 (b)).
 set world FoodConsumptionRate=0
 set player food=100 dmgmod=0
 set player rep:KHAANEPH=-1000
 removeall Target Grid
+removeall NST [KHAA] Carrier
 move player 20802,21835,57944
 move player ground
 chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-Carrier-SpawnGroup-KHAANEPH
 until "NST [KHAA] Carrier" exists=true within=300
+# WeaponCore loads a new grid's weapons a few seconds after it spawns
+wait 5
+expect "NST [KHAA] Carrier" static=true speed<0.1
 expect "NST [KHAA] Carrier/ARYX_Small_Sidekick_Hangar_NPC" count=4
-build "Target Grid" LargeBlockBatteryBlock@0,0,0 LargeBlockBeacon@0,1,0 LargeBlockArmorBlock*20@1,0,0 at=player+1450,300,0 owner=player station noplate
+expect "NST [KHAA] Carrier/ARYX_Small_Sidekick_Hangar_NPC" enabled=true "WC_Shoot Mode"=3
+expect "NST [KHAA] Carrier/LargeAutoCannonTurret_NPC" count=2
+expect "NST [KHAA] Carrier/LargeAutoCannonTurret_NPC" enabled=false
+expect "NST [KHAA] Carrier/KharakArsenal_SentinelTurret_NPC" count=2
+expect "NST [KHAA] Carrier/KharakArsenal_SentinelTurret_NPC" enabled=false
+expect "NST [KHAA] Carrier/KharakArsenal_AnubisTurret_NPC" count=1
+expect "NST [KHAA] Carrier/KharakArsenal_AnubisTurret_NPC" enabled=false
+until "NST [KHAA] Carrier" npc.weapons=GVK-Universal-Weapons-All within=15
+# No grid in range yet: no target, no focus
+expect "NST [KHAA] Carrier" npc.target=none wc.focus=none
+
+# A beacon and an antenna lift the grid over the target profile's MinTargetValue 10 (MES EntityEvaluator.GridTargetValue)
+build "Target Grid" LargeBlockBatteryBlock@0,0,0 LargeBlockBeacon@0,1,0 LargeBlockRadioAntenna@-1,0,0 LargeBlockArmorBlock*20@1,0,0 at=player+1450,300,0 owner=player station noplate
 until "Target Grid/Battery" working=true within=10
 bring Target Grid to 1500 from NST [KHAA] Carrier
-wait 60
-removeall Target Grid
+# The target profile evaluates every 15 s; MES sets the focus within 2 s of a target
+until "NST [KHAA] Carrier" npc.target="Target Grid" within=60
+until "NST [KHAA] Carrier" wc.focus="Target Grid" within=15
+wait 30
+# Still where it spawned, guns still off
+expect "NST [KHAA] Carrier" static=true speed<0.1
+expect "NST [KHAA] Carrier/LargeAutoCannonTurret_NPC" enabled=false
+expect "NST [KHAA] Carrier/KharakArsenal_SentinelTurret_NPC" enabled=false
+expect "NST [KHAA] Carrier/KharakArsenal_AnubisTurret_NPC" enabled=false
 expect "NST [KHAA] Carrier/ARYX_Small_Sidekick_Hangar_NPC" enabled=true
-expect "NST [KHAA] Carrier/LargeAutoCannonTurret_NPC" enabled=true
-expect "NST [KHAA] Carrier/KharakArsenal_SentinelTurret_NPC" enabled=true
-expect "NST [KHAA] Carrier/KharakArsenal_AnubisTurret_NPC" enabled=true
+removeall Target Grid
+removeall NST [KHAA] Carrier
