@@ -4,6 +4,8 @@ using System.Linq;
 using Sandbox.Definitions;
 using Sandbox.ModAPI;
 using VRage.Game.Components;
+using VRage.Game.Entity;
+using VRage.Game.ModAPI;
 
 namespace GVKDerelicts.Tests
 {
@@ -19,6 +21,7 @@ namespace GVKDerelicts.Tests
 		// WeaponCore's mod API handshake (Api/CoreSystemsApiBase.cs in Ash-LikeSnow/WeaponCore 6e01748)
 		const long WcChannel = 67549756549;
 		Func<IMyTerminalBlock, IDictionary<string, int>, bool> blockWeaponMap;
+		Func<MyEntity, int, MyEntity> aiFocus;
 
 		void WcMessage(object message)
 		{
@@ -26,6 +29,8 @@ namespace GVKDerelicts.Tests
 			Delegate d;
 			if (api != null && api.TryGetValue("GetBlockWeaponMap", out d))
 				blockWeaponMap = d as Func<IMyTerminalBlock, IDictionary<string, int>, bool>;
+			if (api != null && api.TryGetValue("GetAiFocusBase", out d))
+				aiFocus = d as Func<MyEntity, int, MyEntity>;
 		}
 
 		protected override void UnloadData()
@@ -48,7 +53,15 @@ namespace GVKDerelicts.Tests
 					if (!blockWeaponMap(block, map) || map.Count == 0) return "none";
 					return string.Join(", ", map.Keys.OrderBy(k => k));
 				});
-			Adds<IMyTerminalBlock>("def.mod", "the mod whose definition the block uses",
+			// MES sets the focus from the behavior's target (WeaponSystem.FireWeapons); a drone bay launches only at it (hub GVK-Settings#924)
+			Adds<IMyCubeGrid>("wc.focus", "the grid's WeaponCore focus target, or none",
+				grid =>
+				{
+					if (aiFocus == null) throw new Exception("WeaponCore's API did not answer: WeaponCore did not load");
+					var target = aiFocus((MyEntity)grid, 0);
+					return target == null ? "none" : target.DisplayName;
+				});
+			Adds<IMyTerminalBlock>("def.mod","the mod whose definition the block uses",
 				block =>
 				{
 					var def = block.SlimBlock.BlockDefinition;

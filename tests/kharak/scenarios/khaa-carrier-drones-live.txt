@@ -1,0 +1,31 @@
+# needs the game: runbook C28 (b), WeaponCore finds no target for a drone bay in the engine
+# C28 (b) (hub #671, #924): the KHAANEPH Carrier as MES spawns it launches its drones by itself at a powered enemy grid
+# 1.5 km away. Bays on, guns off, target and focus are in khaa-carrier-weapons, which runs in the engine.
+set world FoodConsumptionRate=0
+set player food=100 dmgmod=0
+set player rep:KHAANEPH=-1000
+removeall Target Grid
+removeall NST [KHAA] Carrier
+move player 20802,21835,57944
+move player ground
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-Carrier-SpawnGroup-KHAANEPH
+until "NST [KHAA] Carrier" exists=true within=300
+until "NST [KHAA] Carrier/ARYX_Small_Sidekick_Hangar_NPC" detail~"Loaded 3x" within=30
+expect "NST [KHAA] Carrier/ARYX_Small_Sidekick_Hangar_NPC" count=4
+# With only the player near, the bays hold their drones
+wait 10
+expect "NST [KHAA] Carrier/ARYX_Small_Sidekick_Hangar_NPC" detail~"Loaded 3x"
+build "Target Grid" LargeBlockBatteryBlock@0,0,0 LargeBlockBeacon@0,1,0 LargeBlockRadioAntenna@-1,0,0 LargeBlockArmorBlock*20@1,0,0 LargeBlockArmorBlock*20@1,1,0 LargeBlockArmorBlock*20@1,2,0 at=player+1450,300,0 owner=player station noplate
+until "Target Grid/Battery" working=true within=10
+bring Target Grid to 1500 from NST [KHAA] Carrier
+until "NST [KHAA] Carrier/ARYX_Small_Sidekick_Hangar_NPC[0]" detail~"Loaded 2x" within=180
+view "NST [KHAA] Carrier"
+shot khaa-carrier-drones
+# The drones cover the 1.5 km in about 15 s
+wait 12
+view "Target Grid"
+shot khaa-carrier-drones-target
+wait 8
+shot khaa-carrier-drones-target2
+removeall Target Grid
+removeall NST [KHAA] Carrier
