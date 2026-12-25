@@ -9,7 +9,7 @@ covers:
   - Content/Data/Encounters/Alliance/GVK-Alliance-All-SpawnGroup.sbc
   - Content/Data/Encounters/Alliance/PresetBases/GVK-Alliance-PresetBases-SpawnGroups.sbc
 checked-against: MES 3d20417
-checked: 2026-12-24
+checked: 2026-12-25
 ---
 
 # Static encounters always spawn
@@ -23,11 +23,11 @@ Every non-COALITION Unit makes a 3 km Known Player Location of its own faction w
 - **Keep it current:** run `python tools/Update-StaticSpawnPoints.py` after adding or moving a static; it rewrites the zone file. A new zone is added to a saved world when it loads, but a changed one needs `/MES.Debug.ResetZones` (zones are saved in the world).
 
 ## Remote control codes
-Each static's behavior gives its remote the code GVK-Static, and a static can't spawn while any remote with that code is closer to its trigger point than its `RemoteControlCodeMinDistance` (MES `SpawnConditions.CheckRemoteControlCode`). The minimum is also the only thing that stops a single reset (`/MES.Debug.ResetThisStaticEncounters`) from spawning a second copy over a standing one.
+Most statics' behaviors give their remote the code GVK-Static, and a static can't spawn while any remote with that code is closer to its trigger point than its `RemoteControlCodeMinDistance` (MES `SpawnConditions.CheckRemoteControlCode`). The minimum is also the only thing that stops a single reset (`/MES.Debug.ResetThisStaticEncounters`) from spawning a second copy over a standing one.
 - **The rule:** the minimum sits above the distance from the trigger point to the static's own remote and below the distance to the nearest other static's remote. The script works out each remote's position the way the game places the prefab (`MyPrefabManager.CreateGridsFromPrefab` with grid origin and world matrix only: the prefab's largest grid gets the static's coordinates and facing), on the remote MES gives the behavior (the first grid with a remote, its main remote first).
 - **Checked against the game:** the Khar Toba main remote comes out 315 m from the chunk's trigger point, the distance measured in the owner's NPC Dev save on 2026-12-19.
 - **When nothing fits:** a static whose own remote is farther from its trigger point than a neighbour's has its TriggerCoords moved onto its own remote (Scrap Race Set04 and Kalash Chunk 2, 2026-12-19). TriggerCoords only sets where MES measures players, zones and remotes from; the grid still spawns at StaticEncounterCoords.
-- **Statics without a behavior code** (Tower, Carriers, Supply Depots, Base Sites) block nobody and get no duplicate guard.
+- **Statics whose behavior doesn't set GVK-Static** (Tower, Carriers, Supply Depots, Base Sites) block nobody and get no duplicate guard. The KHAANEPH Carrier's behavior, which only gives its drone bays a target, sets no code; the SOBAN Carrier has no behavior.
 
 ## Allow-list zones
 A persistent zone with `AllowedSpawnGroups` (the KOTH 5000 m zones) refuses every spawn group not on its list at a point inside it, even with `[UseAllowedSpawnGroups:false]` (MES `ZoneManager.GetAllowedSpawns`, `SpawnGroupManager.GetSpawnGroups`). A static placed inside one must be added to the list; the check names any that isn't.
