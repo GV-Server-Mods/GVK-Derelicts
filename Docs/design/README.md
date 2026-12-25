@@ -10,14 +10,14 @@ The old README notes live here. Note numbers are kept because hub issues and too
 
 | Doc | Notes | Covered files | Checked | Against |
 | --- | --- | --- | --- | --- |
-| [Aerial escort refuelling and station hydrogen](aerial-escort-refuel.md) |  | 3 | 2026-12-20 | - |
+| [Aerial escort refuelling and station hydrogen](aerial-escort-refuel.md) |  | 3 | 2026-12-24 | - |
 | [Alliance territory ladder and influence](alliance-territory-ladder.md) | 28, 35, 36 | 2 | - | - |
 | [NPC dialogue banks](dialogue-banks.md) | 37 | 3 | 2026-12-20 | MES f9d3525, GVK_Derelicts c55699a0 |
 | [Escorts and peer wings](escorts-and-peer-wings.md) | 40, 41 | 5 | 2026-12-05 | - |
 | [Freighter dispatch and supply depots](freighter-dispatch.md) | 45 | 2 | 2026-12-19 | MES 2fb93d0 |
 | [Installation terrain rule](installation-terrain.md) | 48 | 2 | 2026-11-08 | MES d500922 |
 | [KOTH 5 km despawn](koth-despawn.md) | 42 | 2 | 2026-11-14 | MES d500922 |
-| [NPC block coverage (vanilla blocks with no NPC version)](npc-block-coverage.md) |  | 3 | 2026-12-21 | MES 3d20417 |
+| [NPC block coverage (vanilla blocks with no NPC version)](npc-block-coverage.md) |  | 3 | 2026-12-24 | MES 3d20417 |
 | [Defeated NPC core removal](npc-core-removal.md) | 49 | 2 | 2026-12-07 | MES d500922 |
 | [How NPC relations are read](npc-relations.md) | 47 | 1 | 2026-11-11 | MES 49b3380 |
 | [Parent leash](parent-leash.md) | 46 | 3 | - | MES d500922 |
@@ -25,6 +25,6 @@ The old README notes live here. Note numbers are kept because hub issues and too
 | [Prefab suspensions and tracks](prefab-tracks.md) |  | 1 | 2026-12-09 | - |
 | [Preset alliance bases](preset-bases.md) | 30 | 3 | 2026-12-21 | MES 3d20417 |
 | [Server build requirements (MES release)](server-build-requirements.md) | 43 | 3 | 2026-11-09 | MES a1895d9 |
-| [Static encounters always spawn](static-encounters.md) |  | 7 | 2026-12-20 | MES 3d20417 |
+| [Static encounters always spawn](static-encounters.md) |  | 7 | 2026-12-25 | MES 3d20417 |
 | [Wreck prefabs and vanilla encounters](wreck-prefabs.md) | 38, 39 | 8 | 2026-12-21 | MES 3d20417 |
 <!-- /GENERATED:design-docs -->
