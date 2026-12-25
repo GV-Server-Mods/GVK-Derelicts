@@ -1,0 +1,61 @@
+# B4g (item 269; Docs/design/static-encounters.md): the trade stations, 11 of the 65 statics, spawn in one burst from Crossroads, each
+# exactly once. All 65 at once take the engine far longer than 10 minutes, so five static-all-* scenarios share them;
+# StaticScenarioCoverageTests fails when a static is in none of them.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100 dmgmod=0
+chat /MES.Debug.ChangeBool.KOTHsEnabled.false
+chat /MES.Debug.ChangeBool.SpawnStaticTown.false
+move player 61421,26645,39384
+move player ground
+removeall NTS [COAL] Rover Store 2
+removeall NTS [COAL] Khar Toba Trade Station
+removeall NTS [COAL] Kalash Site Trade Station
+removeall NTS [COAL] Crashed Starship Trade Station
+removeall NTS [COAL] Scraptown Trade Station
+removeall NTS [COAL] Sevastopol
+removeall NTS [COAL] Rustys
+removeall NTS [COAL] Skyport
+removeall NTS [COAL] Mastodon
+removeall NTS [COAL] Base
+statics clear
+statics 2 NTS [COAL] Rover Store 2
+statics 1 NTS [COAL] Khar Toba Trade Station
+statics 1 NTS [COAL] Kalash Site Trade Station
+statics 1 NTS [COAL] Crashed Starship Trade Station
+statics 1 NTS [COAL] Scraptown Trade Station
+statics 1 NTS [COAL] Sevastopol
+statics 1 NTS [COAL] Rustys
+statics 1 NTS [COAL] Skyport
+statics 1 NTS [COAL] Mastodon
+statics 1 NTS [COAL] Base
+
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounters-TradeStations-SpawnGroup-RoverSales01
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounters-TradeStations-SpawnGroup-RoverSales02
+chat /MES.Debug.ResetThisStaticEncounters.GVK-TradeStations-SpawnGroup-KOTHTradeStation1
+chat /MES.Debug.ResetThisStaticEncounters.GVK-TradeStations-SpawnGroup-KOTHTradeStation2
+chat /MES.Debug.ResetThisStaticEncounters.GVK-TradeStations-SpawnGroup-KOTHTradeStation3
+chat /MES.Debug.ResetThisStaticEncounters.GVK-TradeStations-SpawnGroup-KOTHTradeStation4
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounters-TradeStations-SpawnGroup-Sevastopol
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounters-TradeStations-SpawnGroup-Rustys
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounters-TradeStations-SpawnGroup-Skyport
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounters-TradeStations-SpawnGroup-Mastodon
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounter-TradeStations-SpawnGroup-COALITIONBase
+
+until world statics.missing=none within=300
+# A static counted as failed would spawn again on MES's next checks, 5 s apart
+wait 30
+expect world statics.missing=none statics.doubled=none
+# D19 (hub #885): trade stations get no lived-in loot. The one cockpit with a datapad and two bottles is saved so in the Base prefab.
+expect world statics.livedin="NTS [COAL] Base/LargeBlockCockpitIndustrial"
+
+removeall NTS [COAL] Rover Store 2
+removeall NTS [COAL] Khar Toba Trade Station
+removeall NTS [COAL] Kalash Site Trade Station
+removeall NTS [COAL] Crashed Starship Trade Station
+removeall NTS [COAL] Scraptown Trade Station
+removeall NTS [COAL] Sevastopol
+removeall NTS [COAL] Rustys
+removeall NTS [COAL] Skyport
+removeall NTS [COAL] Mastodon
+removeall NTS [COAL] Base

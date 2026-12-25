@@ -1,0 +1,43 @@
+# B4g (item 269; Docs/design/static-encounters.md): the Base Sites, 22 of the 65 statics, spawn in one burst from Crossroads, each
+# exactly once. All 65 at once take the engine far longer than 10 minutes, so five static-all-* scenarios share them;
+# StaticScenarioCoverageTests fails when a static is in none of them.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100 dmgmod=0
+chat /MES.Debug.ChangeBool.KOTHsEnabled.false
+chat /MES.Debug.ChangeBool.SpawnStaticTown.false
+move player 61421,26645,39384
+move player ground
+removeall NST [UNKN] Base Site
+statics clear
+statics 22 NST [UNKN] Base Site
+
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-01
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-02
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-03
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-04
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-05
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-06
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-07
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-08
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-09
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-10
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-11
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-12
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-13
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-14
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-15
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-16
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-17
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-18
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-19
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-20
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-21
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-PresetBases-Site-SpawnGroup-22
+
+until world statics.missing=none within=300
+# A static counted as failed would spawn again on MES's next checks, 5 s apart
+wait 30
+expect world statics.missing=none statics.doubled=none
+
+removeall NST [UNKN] Base Site

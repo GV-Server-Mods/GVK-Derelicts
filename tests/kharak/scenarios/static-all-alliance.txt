@@ -1,0 +1,33 @@
+# B4g (item 269; Docs/design/static-encounters.md): the alliance Carriers and Supply Depots, 6 of the 65 statics, spawn in one burst from Crossroads, each
+# exactly once. All 65 at once take the engine far longer than 10 minutes, so five static-all-* scenarios share them;
+# StaticScenarioCoverageTests fails when a static is in none of them.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100 dmgmod=0
+chat /MES.Debug.ChangeBool.KOTHsEnabled.false
+chat /MES.Debug.ChangeBool.SpawnStaticTown.false
+move player 61421,26645,39384
+move player ground
+removeall NST [KHAA] Carrier
+removeall NST [SOBA] Carrier
+removeall NST [UNKN] Supply Depot
+statics clear
+statics 1 NST [KHAA] Carrier
+statics 1 NST [SOBA] Carrier
+statics 4 NST [UNKN] Supply Depot
+
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-Carrier-SpawnGroup-KHAANEPH
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-Carrier-SpawnGroup-SOBAN
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-SupplyDepot1-SpawnGroup
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-SupplyDepot2-SpawnGroup
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-SupplyDepot3-SpawnGroup
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-SupplyDepot4-SpawnGroup
+
+until world statics.missing=none within=400
+# A static counted as failed would spawn again on MES's next checks, 5 s apart
+wait 30
+expect world statics.missing=none statics.doubled=none
+
+removeall NST [KHAA] Carrier
+removeall NST [SOBA] Carrier
+removeall NST [UNKN] Supply Depot
