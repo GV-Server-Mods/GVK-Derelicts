@@ -1,0 +1,22 @@
+# known defect: the alliance Carriers spawn with their guns and drone bays switched off, and nothing switches them on (C28, hub GVK-Settings#924)
+# C28 (hub #671): the KHAANEPH Carrier as MES spawns it, with an enemy player and a powered enemy grid 1.5 km out. Every weapon
+# block is saved Enabled false in the prefab and the spawn group has no behavior, so Shoot On (PR #102) launches nothing.
+# Switched on, the bays still need a behavior: WeaponCore fires them only at the focus target, which MES sets from one.
+set world FoodConsumptionRate=0
+set player food=100 dmgmod=0
+set player rep:KHAANEPH=-1000
+removeall Target Grid
+move player 20802,21835,57944
+move player ground
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Alliance-Carrier-SpawnGroup-KHAANEPH
+until "NST [KHAA] Carrier" exists=true within=300
+expect "NST [KHAA] Carrier/ARYX_Small_Sidekick_Hangar_NPC" count=4
+build "Target Grid" LargeBlockBatteryBlock@0,0,0 LargeBlockBeacon@0,1,0 LargeBlockArmorBlock*20@1,0,0 at=player+1450,300,0 owner=player station noplate
+until "Target Grid/Battery" working=true within=10
+bring Target Grid to 1500 from NST [KHAA] Carrier
+wait 60
+removeall Target Grid
+expect "NST [KHAA] Carrier/ARYX_Small_Sidekick_Hangar_NPC" enabled=true
+expect "NST [KHAA] Carrier/LargeAutoCannonTurret_NPC" enabled=true
+expect "NST [KHAA] Carrier/KharakArsenal_SentinelTurret_NPC" enabled=true
+expect "NST [KHAA] Carrier/KharakArsenal_AnubisTurret_NPC" enabled=true

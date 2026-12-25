@@ -1,0 +1,30 @@
+# needs the game: runbook C28, WeaponCore finds no target for a drone bay in the engine
+# C28 (hub #671): the KHAANEPH Production Cruiser launches its Falcon drones by itself at a powered enemy grid about 1.5 km
+# away. The Carrier cannot yet (khaa-carrier-weapons). Stock, Shoot On and the hover height are in khaa-production-cruiser, which runs in the engine.
+set world FoodConsumptionRate=0
+set player food=100 dmgmod=0
+set player rep:KHAANEPH=-1000
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+removeall N
+removeall Large Grid
+removeall Small Grid
+removeall Target Grid
+
+move player 53716,25400,12153
+move player ground
+chat /MES.SDE.GVK-Test-SpawnGroup-KHAAProductionCruiser
+until "NUN [KHAA] Production Cruiser" exists=true within=60
+until "NUN [KHAA] Production Cruiser/ARYX_Small_Sidekick_Hangar_NPC" detail~"Loaded 3x" within=30
+expect "NUN [KHAA] Production Cruiser/ARYX_Small_Sidekick_Hangar_NPC" count=2
+# With only the player near, the bays hold their drones. The grid is built far off, so nothing close sets them off.
+wait 10
+expect "NUN [KHAA] Production Cruiser/ARYX_Small_Sidekick_Hangar_NPC" detail~"Loaded 3x"
+build "Target Grid" LargeBlockBatteryBlock@0,0,0 LargeBlockBeacon@0,1,0 LargeBlockArmorBlock*20@1,0,0 LargeBlockArmorBlock*20@1,1,0 LargeBlockArmorBlock*20@1,2,0 at=player+1450,300,0 owner=player station noplate
+until "Target Grid/Battery" working=true within=10
+bring Target Grid to 1500 from NUN [KHAA] Production Cruiser
+until "NUN [KHAA] Production Cruiser/ARYX_Small_Sidekick_Hangar_NPC[0]" detail~"Loaded 2x" within=180
+until "NUN [KHAA] Production Cruiser/ARYX_Small_Sidekick_Hangar_NPC[1]" detail~"Loaded 2x" within=60
+view "Target Grid"
+shot khaa-cruiser-drones
+removeall NUN [KHAA]
+removeall Target Grid

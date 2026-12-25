@@ -11,7 +11,7 @@ namespace GVKDerelicts.Tests
 	/// is not there. A run where the Unit took damage says nothing about the turn fix, so the scenario plays the same
 	/// block up to cleanrun begin's tries times: cleanrun end throws a damaged try out (one log line with its damage count)
 	/// and the first clean try decides the result. Scenarios have no loop or branch, so every try after the deciding one
-	/// still runs its quick lines but its waits (hold), its tracklog and its cleanrun lines do nothing. cleanrun verdict fails
+	/// still runs its quick lines but its waits (cleanwait), its tracklog and its cleanrun lines do nothing. cleanrun verdict fails
 	/// when no try was clean. The checks read the clean.* values, which hold the deciding try's numbers.
 	/// </summary>
 	public partial class Tracking
@@ -73,15 +73,16 @@ namespace GVKDerelicts.Tests
 				throw new Exception("cleanrun: unknown step " + words[0]);
 			});
 
-			On("hold", "hold <seconds>", "starts a wait that the value held reports (until world held=yes within=<seconds + 10>); nothing to wait for once a clean run decided the result, so the lines after it run at once", words =>
+			// Not named hold: setk has its own hold (a key kept down), which runs instead of a command of that name.
+			On("cleanwait", "cleanwait <seconds>", "starts a wait that the value held reports (until world held=yes within=<seconds + 10>); nothing to wait for once a clean run decided the result, so the lines after it run at once", words =>
 			{
 				double seconds;
 				if (words.Count != 1 || !double.TryParse(words[0], out seconds))
-					throw new Exception("usage: hold <seconds>");
+					throw new Exception("usage: cleanwait <seconds>");
 				holdUntil = skipping ? -1 : Now() + seconds;
 				return null;
 			});
-			Adds<IMySession>("held", "yes when the wait started by hold is over (at once when a clean run decided the result), else no and the seconds left", session =>
+			Adds<IMySession>("held", "yes when the wait started by cleanwait is over (at once when a clean run decided the result), else no and the seconds left", session =>
 				Now() >= holdUntil ? "yes" : string.Format("no, {0:0} s left", holdUntil - Now()));
 
 			Adds<IMySession>("clean.try", "which try was the first clean one, or 0", session => decided ? cleanBy : 0);

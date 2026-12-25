@@ -7,7 +7,8 @@ removeall NAS [
 removeall NUN [
 removeall Decoy
 
-# Site 06, inside SOBAN's Territory
+# Site 06, inside SOBAN's Territory once its Influence is back up (another scenario may have left it at 10)
+counter SOBAN_Influence 1000
 set player rep:SOBAN=500
 move player 47371,29565,6933
 move player ground
@@ -31,6 +32,18 @@ until "NAS [SOBA] Base 1" exists=true within=60
 damageblocks NAS [SOBA] Base 1
 until "NAS [SOBA] Base 1" npc.actions~DefensesManualSpawn-AllianceBase within=60
 until world grids.all~"NUN [SOBA]" within=90
+
+# D18 (hub #806): an admin /MES.Debug.DeleteGrid on a Unit of that wave pays the Base's Defense counter back, so the Base may
+# call another. The wave cost it one.
+pick NUN [SOBA] as Unit
+wait 5
+until "NAS [SOBA] Base 1" npc.counters~DefenseSpawn_Counter=1 within=60
+expect "NAS [SOBA] Base 1" npc.actions!~DefensesRefundCounter
+mesdespawn Unit
+until Unit exists=false within=15
+actionran 1 GVK-Universal-Action-AdminDespawn Unit
+until "NAS [SOBA] Base 1" npc.actions~DefensesRefundCounter within=15
+until "NAS [SOBA] Base 1" npc.counters!~DefenseSpawn_Counter=1 within=60
 
 removeall Decoy
 removeall NAS [

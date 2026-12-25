@@ -1,0 +1,76 @@
+# B4g (item 269; Docs/design/static-encounters.md): the town, signposts, bridges and Scrap Race pieces, 19 of the 65 statics, spawn in one burst from Crossroads, each
+# exactly once. All 65 at once take the engine far longer than 10 minutes, so five static-all-* scenarios share them;
+# StaticScenarioCoverageTests fails when a static is in none of them.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100 dmgmod=0
+chat /MES.Debug.ChangeBool.KOTHsEnabled.false
+chat /MES.Debug.ChangeBool.SpawnStaticTown.false
+move player 61421,26645,39384
+move player ground
+removeall NST South Signpost
+removeall NST North Signpost
+removeall NST Zone0 Signpost
+removeall NST Crossroads Tower V3
+removeall NST Scrap Refinery
+removeall NST Island Bridge V2
+removeall NST Scrap Race Factory
+removeall NST Scrap Race Pipe 2
+removeall NST Scrap Race Lobby
+removeall NST Scrap Race Modular House 2
+removeall NST Scrap Race Modular House 3
+removeall NST Scrap Race Wreck 4_1
+removeall NST Scrap Race Wreck 2_2
+statics clear
+statics 1 NST South Signpost
+statics 1 NST North Signpost
+statics 4 NST Zone0 Signpost
+statics 1 NST Crossroads Tower V3
+statics 1 NST Scrap Refinery
+statics 4 NST Island Bridge V2
+statics 1 NST Scrap Race Factory
+statics 1 NST Scrap Race Pipe 2
+statics 1 NST Scrap Race Lobby
+statics 1 NST Scrap Race Modular House 2
+statics 1 NST Scrap Race Modular House 3
+statics 1 NST Scrap Race Wreck 4_1
+statics 1 NST Scrap Race Wreck 2_2
+
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounter-SpawnGroup-South Signpost
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounter-SpawnGroup-North Signpost
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounter-SpawnGroup-Zone0 Signpost 1
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounter-SpawnGroup-Zone0 Signpost 2
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounter-SpawnGroup-Zone0 Signpost 3
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounter-SpawnGroup-Zone0 Signpost 4
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounter-SpawnGroup-Tower
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounter-SpawnGroup-CURefinery01
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounter-SpawnGroup-Bridge01
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounter-SpawnGroup-Bridge02
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounter-SpawnGroup-Bridge03
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounter-SpawnGroup-Bridge04
+chat /MES.Debug.ResetThisStaticEncounters.GVK-ScrapRace-SpawnGroup-Set03
+chat /MES.Debug.ResetThisStaticEncounters.GVK-ScrapRace-SpawnGroup-Set04
+chat /MES.Debug.ResetThisStaticEncounters.GVK-ScrapRace-SpawnGroup-Set05
+chat /MES.Debug.ResetThisStaticEncounters.GVK-ScrapRace-SpawnGroup-Set07
+chat /MES.Debug.ResetThisStaticEncounters.GVK-ScrapRace-SpawnGroup-Set08
+chat /MES.Debug.ResetThisStaticEncounters.GVK-ScrapRace-SpawnGroup-Set09
+chat /MES.Debug.ResetThisStaticEncounters.GVK-ScrapRace-SpawnGroup-Set10
+
+until world statics.missing=none within=300
+# A static counted as failed would spawn again on MES's next checks, 5 s apart
+wait 30
+expect world statics.missing=none statics.doubled=none
+
+removeall NST South Signpost
+removeall NST North Signpost
+removeall NST Zone0 Signpost
+removeall NST Crossroads Tower V3
+removeall NST Scrap Refinery
+removeall NST Island Bridge V2
+removeall NST Scrap Race Factory
+removeall NST Scrap Race Pipe 2
+removeall NST Scrap Race Lobby
+removeall NST Scrap Race Modular House 2
+removeall NST Scrap Race Modular House 3
+removeall NST Scrap Race Wreck 4_1
+removeall NST Scrap Race Wreck 2_2

@@ -4,7 +4,8 @@
 # acceptcontract and contracts.* (tests/kharak/commands/Contracts.cs) take a contract as the Accept button does.
 # The 2-hour kill lock and Restore cooldown are checked by their start (the site's GVK_Site_KillLock and
 # GVK_Site_RestoreCooling booleans, npc.booleans) and their configured length (the LockEnd and RestoreCoolEnd timers,
-# 7200000 ms in GVK-Alliance-PresetBases-Site-Behavior.sbc), not by waiting 2 hours. (k), a concealed Base, needs a deploy.
+# 7200000 ms in GVK-Alliance-PresetBases-Site-Behavior.sbc), not by waiting 2 hours. (k) hides the Base with the test command
+# conceal (Subgrids.cs), which does what Torch Concealment does to the grid and its blocks, short of their game logic.
 # The source save runs survival hunger: over a long run the player starves and respawns far away
 set world FoodConsumptionRate=0
 set player food=100
@@ -89,6 +90,23 @@ until "NST [UNKN] Base Site" npc.booleans!~GVK_Site_HostileNear_SOBAN within=90
 set player rep:SOBAN=500
 move player "NST [UNKN] Base Site"+0,0,30
 move player ground
+
+# (k) The Base concealed and revealed: its site still counts it, and there is still one Base. The player waits 6 km out, past the
+# server's reveal distance, long enough for the site's own checks to run (its board refreshes at most a minute apart).
+move player "NST [UNKN] Base Site"+6000,0,0
+move player ground
+conceal NAS [SOBA] Base 1
+wait 90
+gridcount 1 NAS [SOBA] Base 1
+expect "NST [UNKN] Base Site" npc.booleans~GVK_Site_Base_SOBAN npc.booleans!~GVK_Site_KillLock
+reveal NAS [SOBA] Base 1
+move player "NST [UNKN] Base Site"+0,0,30
+move player ground
+wait 30
+gridcount 1 NAS [SOBA] Base 1
+expect "NST [UNKN] Base Site" npc.booleans~GVK_Site_Base_SOBAN npc.booleans!~GVK_Site_KillLock
+until "NST [UNKN] Base Site" contracts.offered~"Deploy Defense Turret - SOBAN" within=60
+expect "NST [UNKN] Base Site" contracts.offered!~"Claim Base Site"
 
 # (f) Kill the Base: its Turrets despawn, the board empties, the 2-hour kill lock starts
 acceptcontract Deploy Defense Turret - SOBAN at NST [UNKN] Base Site

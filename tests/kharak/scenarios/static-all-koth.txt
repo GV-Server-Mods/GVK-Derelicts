@@ -1,0 +1,47 @@
+# B4g (item 269; Docs/design/static-encounters.md): the KOTH sites and their chunks, 7 of the 65 statics, spawn in one burst from Crossroads, each
+# exactly once. All 65 at once take the engine far longer than 10 minutes, so five static-all-* scenarios share them;
+# StaticScenarioCoverageTests fails when a static is in none of them.
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100 dmgmod=0
+chat /MES.Debug.ChangeBool.KOTHsEnabled.false
+chat /MES.Debug.ChangeBool.SpawnStaticTown.false
+# The source save holds Khar Toba Chunk 1 as still pending with the 30 km trigger radius of its time, and MES keeps a pending
+# static as saved: stand near it once, so that it spawns and the reset below gives it today's 100 km
+move player 4132,41055,29900
+move player ground
+wait 10
+move player 61421,26645,39384
+move player ground
+removeall NKO [KOTH] Khar Toba
+removeall NKO [KOTH] Kalash Site
+removeall NKO [KOTH] Crashed Starship
+removeall NKO [KOTH] Scraptown
+statics clear
+statics 1 NKO [KOTH] Khar Toba
+statics 1 NKO [KOTH] Khar Toba Chunk 1
+statics 1 NKO [KOTH] Kalash Site
+statics 1 NKO [KOTH] Kalash Site Chunk 1
+statics 1 NKO [KOTH] Kalash Site Chunk 2
+statics 1 NKO [KOTH] Crashed Starship
+statics 1 NKO [KOTH] Scraptown
+
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Static-KOTH-Site-SpawnGroup-01
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Static-KOTH-Site-SpawnGroup-01-Chunk1
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Static-KOTH-Site-SpawnGroup-02
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Static-KOTH-Site-SpawnGroup-02-Chunk1
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Static-KOTH-Site-SpawnGroup-02-Chunk2
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Static-KOTH-Site-SpawnGroup-03
+chat /MES.Debug.ResetThisStaticEncounters.GVK-Static-KOTH-Site-SpawnGroup-04
+
+until world statics.missing=none within=400
+# A static counted as failed would spawn again on MES's next checks, 5 s apart
+wait 30
+expect world statics.missing=none statics.doubled=none
+# D19 (hub #885): KOTH sites get no lived-in loot
+expect world statics.livedin=none
+
+removeall NKO [KOTH] Khar Toba
+removeall NKO [KOTH] Kalash Site
+removeall NKO [KOTH] Crashed Starship
+removeall NKO [KOTH] Scraptown
