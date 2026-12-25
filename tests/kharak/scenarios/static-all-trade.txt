@@ -46,8 +46,11 @@ until world statics.missing=none within=300
 # A static counted as failed would spawn again on MES's next checks, 5 s apart
 wait 30
 expect world statics.missing=none statics.doubled=none
-# D19 (hub #885): trade stations get no lived-in loot. The one cockpit with a datapad and two bottles is saved so in the Base prefab.
-expect world statics.livedin="NTS [COAL] Base/LargeBlockCockpitIndustrial"
+# D19 (hub #885): trade stations get no lived-in loot
+expect world statics.livedin=none
+# The check does see a filled block: without this, none could mean it looks at nothing
+set "NTS [COAL] Base/LargeBlockCockpitIndustrial[0]" inv:0.Component/SteelPlate=1
+expect world statics.livedin="NTS [COAL] Base/LargeBlockCockpitIndustrial" within=5
 
 removeall NTS [COAL] Rover Store 2
 removeall NTS [COAL] Khar Toba Trade Station

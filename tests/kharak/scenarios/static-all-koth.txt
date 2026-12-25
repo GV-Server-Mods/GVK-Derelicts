@@ -6,6 +6,11 @@ set world FoodConsumptionRate=0
 set player food=100 dmgmod=0
 chat /MES.Debug.ChangeBool.KOTHsEnabled.false
 chat /MES.Debug.ChangeBool.SpawnStaticTown.false
+# The source save holds Khar Toba Chunk 1 as still pending with the 30 km trigger radius of its time, and MES keeps a pending
+# static as saved: stand near it once, so that it spawns and the reset below gives it today's 100 km
+move player 4132,41055,29900
+move player ground
+wait 10
 move player 61421,26645,39384
 move player ground
 removeall NKO [KOTH] Khar Toba
