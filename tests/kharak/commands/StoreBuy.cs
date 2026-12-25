@@ -88,9 +88,14 @@ namespace GVKDerelicts.Tests
 
 		static List<IMyStoreItem> Offers(IMyStoreBlock store)
 		{
+			return Listed(store, StoreItemTypes.Offer);
+		}
+
+		static List<IMyStoreItem> Listed(IMyStoreBlock store, StoreItemTypes side)
+		{
 			var items = new List<IMyStoreItem>();
 			store.GetStoreItems(items);
-			items.RemoveAll(i => i.StoreItemType != StoreItemTypes.Offer || i.Amount <= 0);
+			items.RemoveAll(i => i.StoreItemType != side || i.Amount <= 0);
 			return items;
 		}
 
@@ -176,6 +181,7 @@ namespace GVKDerelicts.Tests
 		protected override void Register()
 		{
 			Adds<IMyStoreBlock>("store.offers", "the store's offers as its screen lists them, <item> x<amount> @<price> (Hydrogen, Oxygen, a prefab name or Type/Subtype), or none", store => Describe(Offers(store)));
+			Adds<IMyStoreBlock>("store.orders", "what the store buys from players, as store.offers lists its offers, or none", store => Describe(Listed(store, StoreItemTypes.Order)));
 			Adds<IMyStoreBlock>("store.targets", "what the store screen's target arrows step through: suit, then each docked inventory as <grid>/<block>; waiting until the store answers", store => Targets(store));
 			Adds<IMyGasTank>("gas.room", "whole units of gas (1,000 L each, as a store sells them) the tank has room for", tank => Math.Floor((1 - tank.FilledRatio) * tank.Capacity / 1000));
 			Adds<IMySession>("store.result", "the store's answer to the last storebuy (Success, WrongInventory, NotEnoughSpaceInTank...), waiting, or none", session => lastResult);
@@ -193,6 +199,24 @@ namespace GVKDerelicts.Tests
 				int machines;
 				var bad = VendingPlushies(out machines).Where(p => p.Value < 17250 || p.Value > 20250).Select(p => p.Key + "@" + p.Value).ToList();
 				return bad.Count == 0 ? "none" : string.Join(", ", bad);
+			});
+
+			On("storeprice", "storeprice <sells|buys> <item> <low>-<high> at <grid>/<store>", "fails unless the store lists the item that way and every price is in the range", words =>
+			{
+				if (words.Count < 6 || words[3] != "at" || words[0] != "sells" && words[0] != "buys")
+					throw new Exception("usage: storeprice <sells|buys> <item> <low>-<high> at <grid>/<store>");
+				string[] range = words[2].Split('-');
+				int low = int.Parse(range[0]), high = int.Parse(range[1]);
+				var prices = new List<int>();
+				foreach (var block in BlocksNamed(string.Join(" ", words.GetRange(4, words.Count - 4))))
+					if (block is IMyStoreBlock)
+						foreach (var item in Listed((IMyStoreBlock)block, words[0] == "sells" ? StoreItemTypes.Offer : StoreItemTypes.Order))
+							if (ItemName(item) == words[1])
+								prices.Add(item.PricePerUnit);
+				string text = words[0] + " " + words[1] + " at " + (prices.Count == 0 ? "no price: it is not listed" : string.Join(", ", prices));
+				if (prices.Count == 0 || prices.Exists(p => p < low || p > high))
+					throw new Exception(text + ", expected " + words[2]);
+				return text;
 			});
 
 			On("storebuy", "storebuy <item> <amount> at <grid>/<store> to <suit|grid/block>",

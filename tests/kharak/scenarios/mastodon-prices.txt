@@ -1,0 +1,23 @@
+# G47 (hub #905): Mastodon's ammo store (Store-Mastodon, GVK-Store-StoreProfile-Mastodon) sells and buys the Interior Turret's
+# 5.56 magazine, its 200-round box and flak ammo inside the ranges GVK-Store-StoreItems-AllItems.xml gives: 115-135% of the
+# item's CustomPrice when it sells, 65-85% when it buys (MES rolls whole percents and leaves the top one out).
+# The source save runs survival hunger: over a long run the player starves and respawns far away
+set world FoodConsumptionRate=0
+set player food=100
+removeall NTS [COAL] Mastodon
+
+move player 33469,5398,20926
+move player ground
+chat /MES.Debug.ResetThisStaticEncounters.GVK-StaticEncounters-TradeStations-SpawnGroup-Mastodon
+until "NTS [COAL] Mastodon" exists=true within=300
+until "NTS [COAL] Mastodon/Store-Mastodon" store.offers~AmmoMagazine/AntiPersonnelTurret_Mag within=300
+until "NTS [COAL] Mastodon/Store-Mastodon" store.orders~AmmoMagazine/AntiPersonnelTurret_Mag within=30
+
+storeprice sells AmmoMagazine/NATO_5p56x45mm 437-509 at NTS [COAL] Mastodon/Store-Mastodon
+storeprice sells AmmoMagazine/AntiPersonnelTurret_Mag 2875-3350 at NTS [COAL] Mastodon/Store-Mastodon
+storeprice sells AmmoMagazine/MediumCalibreAmmo 1725-2010 at NTS [COAL] Mastodon/Store-Mastodon
+storeprice buys AmmoMagazine/NATO_5p56x45mm 247-319 at NTS [COAL] Mastodon/Store-Mastodon
+storeprice buys AmmoMagazine/AntiPersonnelTurret_Mag 1625-2100 at NTS [COAL] Mastodon/Store-Mastodon
+storeprice buys AmmoMagazine/MediumCalibreAmmo 975-1260 at NTS [COAL] Mastodon/Store-Mastodon
+
+removeall NTS [COAL] Mastodon
