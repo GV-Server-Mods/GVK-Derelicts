@@ -158,15 +158,27 @@ namespace GVKDerelicts.Tests
 				var planet = Sandbox.Game.Entities.MyGamePruningStructure.GetClosestPlanet(centre);
 				var up = planet == null ? Vector3D.Up : Vector3D.Normalize(centre - planet.PositionComp.WorldAABB.Center);
 				// MES takes whichever grid on the line it registered first, so a bigger one there would make the check worthless.
-				var line = new LineD(centre, centre + up * 10000);
+				// A subgrid tower may stand sideways or below its grid: then the line runs along the tower instead.
 				var mine = (Sandbox.Game.Entities.MyCubeGrid)grid;
-				MyAPIGateway.Entities.GetEntities(null, e =>
+				var ways = new[] { up, grid.WorldMatrix.Up, grid.WorldMatrix.Down };
+				string blocker = null;
+				foreach (var way in ways)
 				{
-					var other = e as Sandbox.Game.Entities.MyCubeGrid;
-					if (other != null && other != mine && other.BlocksCount > mine.BlocksCount && other.PositionComp.WorldAABB.Intersects(ref line))
-						throw new Exception(other.DisplayName + " is on the line too");
-					return false;
-				});
+					blocker = null;
+					var line = new LineD(centre, centre + way * 10000);
+					MyAPIGateway.Entities.GetEntities(null, e =>
+					{
+						var other = e as Sandbox.Game.Entities.MyCubeGrid;
+						if (other != null && other != mine && other.BlocksCount > mine.BlocksCount && other.PositionComp.WorldAABB.Intersects(ref line))
+							blocker = other.DisplayName;
+						return false;
+					});
+					up = way;
+					if (blocker == null)
+						break;
+				}
+				if (blocker != null)
+					throw new Exception(blocker + " is on the line too");
 				var player = MyAPIGateway.Session.Player;
 				chatCommand("/MES.Debug.DeleteGrid", MatrixD.CreateWorld(centre, up, Vector3D.CalculatePerpendicularVector(up)), player.IdentityId, player.SteamUserId);
 				return name + " sent";

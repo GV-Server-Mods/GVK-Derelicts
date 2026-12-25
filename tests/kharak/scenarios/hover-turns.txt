@@ -13,7 +13,7 @@
 # server, is missing. A try where the Cannon took more than 5 damaged blocks (5 or fewer is a scrape) is thrown out
 # (cleanrun end logs "C26 try N ... thrown out" with the damage count) and the block below plays again, up to 5 tries;
 # the first clean try decides the checks at the end. If all 5 are crashes the test fails (cleanrun verdict). Scenarios
-# have no loop, so the block is written five times: once a try was clean, the later ones skip their waits (hold), their
+# have no loop, so the block is written five times: once a try was clean, the later ones skip their waits (cleanwait), their
 # logs and their cleanrun lines.
 # The Cannon spawns alone and 25 m up (GVK-Test-SpawnGroup-Cannon): in the four-hover group it dropped 75 m, often into the
 # ground before its engines caught it, and its neighbours flew into it.
@@ -40,7 +40,7 @@ chat /MES.SDE.GVK-Test-SpawnGroup-Cannon
 until "NUN [GAAL] Light Assault Cannon" exists=true within=60
 expect player relation:GAALSIEN=Enemies
 # GAALSIEN Units this close to Crossroads call COALITION Strike Fighters in a few seconds: clear them, or the numbers are a dogfight
-hold 10
+cleanwait 10
 until world held=yes within=20
 removeall NUN [COAL]
 # The Cannon's interior turret shoots players on foot within 700 m, and its TurretTarget trigger then makes MES chase
@@ -51,7 +51,7 @@ move player ground
 
 # Patrol, nothing to fight
 track NUN [GAAL]
-hold 90
+cleanwait 90
 until world held=yes within=100
 tracklog C26 patrol try 1
 expect player distance:"NUN [GAAL] Light Assault Cannon">700
@@ -64,38 +64,38 @@ jump "Target Grid" to 300 from "NUN [GAAL] Light Assault Cannon" at 0
 # Checked at once: for the next 15 s the Cannon may still patrol away from the target at 60 m/s (up to 1.2 km), before MES first evaluates its targets
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
 # Its first target evaluation comes within 15 s (TimeUntilNextEvaluation); npc.target reads only targets at actions
-hold 20
+cleanwait 20
 until world held=yes within=30
 track NUN [GAAL]
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 450 from "NUN [GAAL] Light Assault Cannon" at 135
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 600 from "NUN [GAAL] Light Assault Cannon" at 270
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 350 from "NUN [GAAL] Light Assault Cannon" at 45
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 500 from "NUN [GAAL] Light Assault Cannon" at 180
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 400 from "NUN [GAAL] Light Assault Cannon" at 315
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 550 from "NUN [GAAL] Light Assault Cannon" at 90
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 300 from "NUN [GAAL] Light Assault Cannon" at 225
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 tracklog C26 fight try 1
 expect player distance:"NUN [GAAL] Light Assault Cannon">700
@@ -118,7 +118,7 @@ chat /MES.SDE.GVK-Test-SpawnGroup-Cannon
 until "NUN [GAAL] Light Assault Cannon" exists=true within=60
 expect player relation:GAALSIEN=Enemies
 # GAALSIEN Units this close to Crossroads call COALITION Strike Fighters in a few seconds: clear them, or the numbers are a dogfight
-hold 10
+cleanwait 10
 until world held=yes within=20
 removeall NUN [COAL]
 # The Cannon's interior turret shoots players on foot within 700 m, and its TurretTarget trigger then makes MES chase
@@ -129,7 +129,7 @@ move player ground
 
 # Patrol, nothing to fight
 track NUN [GAAL]
-hold 90
+cleanwait 90
 until world held=yes within=100
 tracklog C26 patrol try 2
 expect player distance:"NUN [GAAL] Light Assault Cannon">700
@@ -142,38 +142,38 @@ jump "Target Grid" to 300 from "NUN [GAAL] Light Assault Cannon" at 0
 # Checked at once: for the next 15 s the Cannon may still patrol away from the target at 60 m/s (up to 1.2 km), before MES first evaluates its targets
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
 # Its first target evaluation comes within 15 s (TimeUntilNextEvaluation); npc.target reads only targets at actions
-hold 20
+cleanwait 20
 until world held=yes within=30
 track NUN [GAAL]
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 450 from "NUN [GAAL] Light Assault Cannon" at 135
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 600 from "NUN [GAAL] Light Assault Cannon" at 270
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 350 from "NUN [GAAL] Light Assault Cannon" at 45
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 500 from "NUN [GAAL] Light Assault Cannon" at 180
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 400 from "NUN [GAAL] Light Assault Cannon" at 315
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 550 from "NUN [GAAL] Light Assault Cannon" at 90
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 300 from "NUN [GAAL] Light Assault Cannon" at 225
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 tracklog C26 fight try 2
 expect player distance:"NUN [GAAL] Light Assault Cannon">700
@@ -196,7 +196,7 @@ chat /MES.SDE.GVK-Test-SpawnGroup-Cannon
 until "NUN [GAAL] Light Assault Cannon" exists=true within=60
 expect player relation:GAALSIEN=Enemies
 # GAALSIEN Units this close to Crossroads call COALITION Strike Fighters in a few seconds: clear them, or the numbers are a dogfight
-hold 10
+cleanwait 10
 until world held=yes within=20
 removeall NUN [COAL]
 # The Cannon's interior turret shoots players on foot within 700 m, and its TurretTarget trigger then makes MES chase
@@ -207,7 +207,7 @@ move player ground
 
 # Patrol, nothing to fight
 track NUN [GAAL]
-hold 90
+cleanwait 90
 until world held=yes within=100
 tracklog C26 patrol try 3
 expect player distance:"NUN [GAAL] Light Assault Cannon">700
@@ -220,38 +220,38 @@ jump "Target Grid" to 300 from "NUN [GAAL] Light Assault Cannon" at 0
 # Checked at once: for the next 15 s the Cannon may still patrol away from the target at 60 m/s (up to 1.2 km), before MES first evaluates its targets
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
 # Its first target evaluation comes within 15 s (TimeUntilNextEvaluation); npc.target reads only targets at actions
-hold 20
+cleanwait 20
 until world held=yes within=30
 track NUN [GAAL]
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 450 from "NUN [GAAL] Light Assault Cannon" at 135
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 600 from "NUN [GAAL] Light Assault Cannon" at 270
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 350 from "NUN [GAAL] Light Assault Cannon" at 45
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 500 from "NUN [GAAL] Light Assault Cannon" at 180
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 400 from "NUN [GAAL] Light Assault Cannon" at 315
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 550 from "NUN [GAAL] Light Assault Cannon" at 90
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 300 from "NUN [GAAL] Light Assault Cannon" at 225
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 tracklog C26 fight try 3
 expect player distance:"NUN [GAAL] Light Assault Cannon">700
@@ -274,7 +274,7 @@ chat /MES.SDE.GVK-Test-SpawnGroup-Cannon
 until "NUN [GAAL] Light Assault Cannon" exists=true within=60
 expect player relation:GAALSIEN=Enemies
 # GAALSIEN Units this close to Crossroads call COALITION Strike Fighters in a few seconds: clear them, or the numbers are a dogfight
-hold 10
+cleanwait 10
 until world held=yes within=20
 removeall NUN [COAL]
 # The Cannon's interior turret shoots players on foot within 700 m, and its TurretTarget trigger then makes MES chase
@@ -285,7 +285,7 @@ move player ground
 
 # Patrol, nothing to fight
 track NUN [GAAL]
-hold 90
+cleanwait 90
 until world held=yes within=100
 tracklog C26 patrol try 4
 expect player distance:"NUN [GAAL] Light Assault Cannon">700
@@ -298,38 +298,38 @@ jump "Target Grid" to 300 from "NUN [GAAL] Light Assault Cannon" at 0
 # Checked at once: for the next 15 s the Cannon may still patrol away from the target at 60 m/s (up to 1.2 km), before MES first evaluates its targets
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
 # Its first target evaluation comes within 15 s (TimeUntilNextEvaluation); npc.target reads only targets at actions
-hold 20
+cleanwait 20
 until world held=yes within=30
 track NUN [GAAL]
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 450 from "NUN [GAAL] Light Assault Cannon" at 135
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 600 from "NUN [GAAL] Light Assault Cannon" at 270
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 350 from "NUN [GAAL] Light Assault Cannon" at 45
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 500 from "NUN [GAAL] Light Assault Cannon" at 180
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 400 from "NUN [GAAL] Light Assault Cannon" at 315
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 550 from "NUN [GAAL] Light Assault Cannon" at 90
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 300 from "NUN [GAAL] Light Assault Cannon" at 225
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 tracklog C26 fight try 4
 expect player distance:"NUN [GAAL] Light Assault Cannon">700
@@ -352,7 +352,7 @@ chat /MES.SDE.GVK-Test-SpawnGroup-Cannon
 until "NUN [GAAL] Light Assault Cannon" exists=true within=60
 expect player relation:GAALSIEN=Enemies
 # GAALSIEN Units this close to Crossroads call COALITION Strike Fighters in a few seconds: clear them, or the numbers are a dogfight
-hold 10
+cleanwait 10
 until world held=yes within=20
 removeall NUN [COAL]
 # The Cannon's interior turret shoots players on foot within 700 m, and its TurretTarget trigger then makes MES chase
@@ -363,7 +363,7 @@ move player ground
 
 # Patrol, nothing to fight
 track NUN [GAAL]
-hold 90
+cleanwait 90
 until world held=yes within=100
 tracklog C26 patrol try 5
 expect player distance:"NUN [GAAL] Light Assault Cannon">700
@@ -376,38 +376,38 @@ jump "Target Grid" to 300 from "NUN [GAAL] Light Assault Cannon" at 0
 # Checked at once: for the next 15 s the Cannon may still patrol away from the target at 60 m/s (up to 1.2 km), before MES first evaluates its targets
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
 # Its first target evaluation comes within 15 s (TimeUntilNextEvaluation); npc.target reads only targets at actions
-hold 20
+cleanwait 20
 until world held=yes within=30
 track NUN [GAAL]
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 450 from "NUN [GAAL] Light Assault Cannon" at 135
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 600 from "NUN [GAAL] Light Assault Cannon" at 270
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 350 from "NUN [GAAL] Light Assault Cannon" at 45
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 500 from "NUN [GAAL] Light Assault Cannon" at 180
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 400 from "NUN [GAAL] Light Assault Cannon" at 315
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 550 from "NUN [GAAL] Light Assault Cannon" at 90
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 jump "Target Grid" to 300 from "NUN [GAAL] Light Assault Cannon" at 225
 expect "Target Grid" distance:"NUN [GAAL] Light Assault Cannon"<1000
-hold 15
+cleanwait 15
 until world held=yes within=25
 tracklog C26 fight try 5
 expect player distance:"NUN [GAAL] Light Assault Cannon">700

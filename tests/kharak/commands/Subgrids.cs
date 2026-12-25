@@ -17,13 +17,13 @@ namespace GVKDerelicts.Tests
 	[MySessionComponentDescriptor(MyUpdateOrder.NoUpdate)]
 	public class Subgrids : SETestKit.ModCommands
 	{
-		// Tall enough that the tower's middle clears the world box of a 50 m structure at any tilt
-		const int TowerBlocks = 40;
+		// Tall enough that the tower's middle clears an Outpost's world box, whose corners reach far out on a tilted grid
+		const int TowerBlocks = 80;
 		const EntityFlags Concealed = (EntityFlags)4;
 
 		protected override void Register()
 		{
-			On("tower", "tower <grid name> as <name>", "puts a rotor on the grid's highest block with a 100 m armor tower on its head: one subgrid, clear of the grid", words =>
+			On("tower", "tower <grid name> as <name>", "puts a rotor on the grid's highest block with a 200 m armor tower on its head: one subgrid, clear of the grid", words =>
 			{
 				string[] parts = string.Join(" ", words).Split(new[] { " as " }, StringSplitOptions.None);
 				if (parts.Length != 2)
@@ -50,6 +50,8 @@ namespace GVKDerelicts.Tests
 					throw new Exception("the rotor got no head");
 				for (int i = 1; i <= TowerBlocks; i++)
 					head.AddBlock(new MyObjectBuilder_CubeBlock { SubtypeName = "LargeBlockArmorBlock", Min = new Vector3I(0, i, 0), IntegrityPercent = 1, BuildPercent = 1 }, false);
+				// The game grows a grid's box only when it rebuilds the grid, and MES aims at the box
+				head.PositionComp.LocalAABB = new BoundingBox((Vector3)head.Min * head.GridSize - head.GridSize / 2, (Vector3)head.Max * head.GridSize + head.GridSize / 2);
 				head.CustomName = parts[1];
 				return null;
 			});
