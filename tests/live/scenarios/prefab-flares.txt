@@ -1,0 +1,118 @@
+# Hub #951: a spawned or bought grid keeps the weapon settings saved in its prefab, so every flare launcher must have
+# WeaponCore's Target Projectiles on, or it never fires at a missile by itself. Every store and NPC prefab that has one built.
+# Launchers stored in a projector's projection don't spawn (Scraptown's two among them): PrefabFlareLauncherTests reads those.
+# The two NPC LAVs, NWS Salvage Yard and NWM Pirate Stronghold read on here even when saved off (seen 2026-12-27,
+# reason not found), so only PrefabFlareLauncherTests guards their saved value.
+# A purchase, and a launcher firing at a missile, stay in game.
+expect world def.errors!~MOD_CRITICAL_ERROR def.errors!~MOD_ERROR:GVK
+
+spawn g "Battlecruiser" at=space
+until g exists=true within=30
+until g/LargeFlareLauncher WC_Projectiles=true within=10
+expect g/LargeFlareLauncher count=1
+remove g
+spawn g "Bulat Rover" at=space
+until g exists=true within=30
+until g/SmallFlareLauncher WC_Projectiles=true within=10
+expect g/SmallFlareLauncher count=1
+remove g
+spawn g "COALITION LAV" at=space
+until g exists=true within=30
+until g/SmallFlareLauncher WC_Projectiles=true within=10
+expect g/SmallFlareLauncher count=1
+remove g
+spawn g "Dragoon" at=space
+until g exists=true within=30
+until g/SmallFlareLauncher WC_Projectiles=true within=10
+expect g/SmallFlareLauncher count=1
+remove g
+spawn g "Meerkat" at=space
+until g exists=true within=30
+until g/SmallFlareLauncher WC_Projectiles=true within=10
+expect g/SmallFlareLauncher count=1
+remove g
+spawn g "Missile Cruiser" at=space
+until g exists=true within=30
+until g/LargeFlareLauncher WC_Projectiles=true within=10
+expect g/LargeFlareLauncher count=1
+remove g
+spawn g "Patria" at=space
+until g exists=true within=30
+until g/LargeFlareLauncher WC_Projectiles=true within=10
+expect g/LargeFlareLauncher count=1
+remove g
+spawn g "Strike Fighter" at=space
+until g exists=true within=30
+until g/SmallFlareLauncher WC_Projectiles=true within=10
+expect g/SmallFlareLauncher count=2
+remove g
+spawn g "Subawu Rover" at=space
+until g exists=true within=30
+until g/LargeFlareLauncher WC_Projectiles=true within=10
+expect g/LargeFlareLauncher count=1
+remove g
+spawn g "NUN [COAL] LAV" at=space
+until g exists=true within=30
+until g/SmallFlareLauncher_NPC WC_Projectiles=true within=10
+expect g/SmallFlareLauncher_NPC count=1
+remove g
+spawn g "NUN [SOBA] LAV" at=space
+until g exists=true within=30
+until g/SmallFlareLauncher_NPC WC_Projectiles=true within=10
+expect g/SmallFlareLauncher_NPC count=1
+remove g
+spawn g "NUN [COAL] Missile Cruiser" at=space
+until g exists=true within=30
+until g/LargeFlareLauncher_NPC WC_Projectiles=true within=10
+expect g/LargeFlareLauncher_NPC count=1
+remove g
+spawn g "NUN [SOBA] Missile Cruiser" at=space
+until g exists=true within=30
+until g/LargeFlareLauncher_NPC WC_Projectiles=true within=10
+expect g/LargeFlareLauncher_NPC count=1
+remove g
+spawn g "NUN [GAAL] Interceptor" at=space
+until g exists=true within=30
+until g/SmallFlareLauncher_NPC WC_Projectiles=true within=10
+expect g/SmallFlareLauncher_NPC count=2
+remove g
+spawn g "NUN [GAAL] Interceptor-A" at=space
+until g exists=true within=30
+until g/SmallFlareLauncher_NPC WC_Projectiles=true within=10
+expect g/SmallFlareLauncher_NPC count=2
+remove g
+spawn g "NUN [GAAL] Interceptor-G" at=space
+until g exists=true within=30
+until g/SmallFlareLauncher_NPC WC_Projectiles=true within=10
+expect g/SmallFlareLauncher_NPC count=2
+remove g
+spawn g "NUN [KHAA] Interceptor" at=space
+until g exists=true within=30
+until g/SmallFlareLauncher_NPC WC_Projectiles=true within=10
+expect g/SmallFlareLauncher_NPC count=2
+remove g
+spawn g "NWM Patria" at=space
+until g exists=true within=30
+until g/LargeFlareLauncher WC_Projectiles=true within=10
+expect g/LargeFlareLauncher count=1
+remove g
+spawn g "NWM Pirate Stronghold" at=space
+until g exists=true within=30
+until g/LargeFlareLauncher WC_Projectiles=true within=10
+expect g/LargeFlareLauncher count=1
+remove g
+spawn g "NWM [SOBA] Missile Cruiser" at=space
+until g exists=true within=30
+until g/LargeFlareLauncher WC_Projectiles=true within=10
+expect g/LargeFlareLauncher count=1
+remove g
+spawn g "NWS Pirate Relay Post" at=space
+until g exists=true within=30
+until g/LargeFlareLauncher WC_Projectiles=true within=10
+expect g/LargeFlareLauncher count=1
+remove g
+spawn g "NWS Salvage Yard" at=space
+until g exists=true within=30
+until g/LargeFlareLauncher WC_Projectiles=true within=10
+expect g/LargeFlareLauncher count=1
+remove g

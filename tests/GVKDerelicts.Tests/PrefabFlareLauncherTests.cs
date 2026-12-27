@@ -5,11 +5,11 @@ using System.Linq;
 using System.Xml.Linq;
 using Xunit;
 
-// A bought grid keeps the weapon settings saved in its store prefab, so a flare launcher saved with
+// A spawned or bought grid keeps the weapon settings saved in its prefab, so a flare launcher saved with
 // "Target Projectiles" off never fires by itself (GVK-Settings#951).
 namespace GVKDerelicts.Tests
 {
-    public class StoreFlareLauncherTests
+    public class PrefabFlareLauncherTests
     {
         const string WeaponCoreKey = "75bbb4f5-4fb9-4230-beef-bb79c9811501";
         const int Projectiles = 11;
@@ -24,11 +24,12 @@ namespace GVKDerelicts.Tests
         }
 
         [Fact]
-        public void Store_flare_launchers_keep_Target_Projectiles_on()
+        public void Prefab_flare_launchers_keep_Target_Projectiles_on()
         {
             var off = new List<string>();
             int checkedLaunchers = 0;
-            foreach (var file in Directory.GetFiles(Path.Combine(Root, "Content", "Data", "StorePrefabs"), "*.sbc"))
+            foreach (var file in Directory.GetFiles(Path.Combine(Root, "Content", "Data"), "*.sbc", SearchOption.AllDirectories)
+                .Where(f => File.ReadAllText(f).Contains("FlareLauncher")))
                 foreach (var block in XDocument.Load(file).Descendants("MyObjectBuilder_CubeBlock"))
                 {
                     var subtype = (string)block.Element("SubtypeName") ?? "";
@@ -43,7 +44,7 @@ namespace GVKDerelicts.Tests
                     if (overrides.Any(f => f.Number == Projectiles && f.Varint == 0))
                         off.Add(Path.GetFileNameWithoutExtension(file) + ": " + subtype);
                 }
-            Assert.True(checkedLaunchers > 0, "no flare launcher with WeaponCore settings found in StorePrefabs");
+            Assert.True(checkedLaunchers > 0, "no flare launcher with WeaponCore settings found in Content/Data");
             Assert.True(off.Count == 0, "Target Projectiles saved off:" + Environment.NewLine + string.Join(Environment.NewLine, off));
         }
 
