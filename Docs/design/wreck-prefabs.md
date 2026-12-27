@@ -11,7 +11,7 @@ covers:
   - Content/Data/Encounters/PlanetaryInstallation/GVK-PlanetaryInstallation-Large-SpawnGroup.sbc
   - tools/Strip-WreckContainerTypes.py
 checked-against: MES 3d20417
-checked: 2026-12-21
+checked: 2026-12-27
 ---
 
 # Wreck prefabs and vanilla encounters
@@ -32,6 +32,7 @@ Wreck prefab checklist (Small `NWS` / Medium `NWM`; checked against MES `3d20417
 - **Weapons:** since 2026-12-10 the installation manipulation profiles apply `GVK-Replacer-NPCWeapons`, so a wreck spawns with the `_NPC` versions of any player weapon on its prefab (hub #694; `npc-block-coverage.md`). Wreck turrets that were Sentinels hold `KharakArsenal_SentinelTurret_NPC` (hub #869), and those that were Hurricane cannons (`NWM [KHAA] Hurricane Cruiser`, `NWM [SOBA] Battlecruiser`, 2 blocks each) hold `KharakArsenal_ThorTurret_NPC` (hub #876). The Anubis railgun turret (`KharakArsenal_AnubisTurret_NPC`, hub #866, 2 blocks each) sits on `NWL EVE Tempest 1`, `NWL Falco`, `NWL Odin Mid` and `NWL [GAAL] Hangar`; the Avenger (`KharakArsenal_AvengerTurret_NPC`, hub #868) on `NWL Pathfinder` and `NWL [COAL] Storage Depot`. No wreck holds an Osiris.
 - **Paint:** four wrecks (NWM Battlecruiser, NWM Support Cruiser, NWM Patria, NLO Ammo Cache) were repainted onto the S'jet palette on 2026-12-19 (hub #823); a re-export of one runs through `tools/Update-PrefabPaint.py` ([prefab paint](prefab-paint.md)). Wrecks without `[COAL]` in the name keep their exported colors.
 - **Power (GVK-Settings#915):** MES runs a behavior only while its Remote Control has power, so a wreck whose power is dead runs no trigger or despawn timer, and the server's timed cleanup deletes it once no player is within 3 km. The random damage on batteries and reactors (`GVK-Universal-Dereliction-Batteries-DamageOnly`, `-Reactors-DamageOnly`) therefore stays above the health where the block stops working: about 50 % for a large battery, 59 % for a small one, 75-86 % for reactors.
+- **Old KOTH pieces (GVK-Settings#631):** the GVK KOTH plugin runs the KOTH zones and their rules, so no wreck or other prefab carries the old KOTH mod's blocks (`ZoneBlock`, `Prizebox`), its mod storage key, or the `GVK_NoThrusterZone` and `GVK_NoLargeGridZone` rule beacons. `tests/GVKDerelicts.Tests/KothCutoverTests.cs` fails if a prefab or store prefab brings one back.
 - **Beacon:** required for a planetary installation; range 5 km Small, 30 km Medium, no HUD text. Antennas off, welders and projectors off, projector blueprints removed.
 - **Placement:** vehicles use the `Wreck` spawn conditions (random rotation), buildings the `Building` ones (none).
 - **Names:** the file name, prefab `Subtype`, main grid `DisplayName` and the spawn group's `<Prefab SubtypeId>` all match.
