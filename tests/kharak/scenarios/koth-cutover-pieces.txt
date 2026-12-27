@@ -1,0 +1,137 @@
+# B10 (hub GVK-Settings#631): the KOTH cutover took the old KOTH mod's blocks (ZoneBlock, Prizebox) and the old rule beacons
+# (GVK_NoLargeGridZone, GVK_NoThrusterZone) out of these prefabs. A removed block can be the only link holding parts of a grid
+# together, which the XML can't show, so this counts the parts each grid's blocks form when joined by mount points (Pieces.cs).
+# Many prefabs are built of loose parts on purpose (Scraptown 298): each count is the one measured on 2026-12-26, so a block
+# lost in a re-export or a removal that cuts a section off changes it. Measured then: the cutover split nothing. With the old
+# KOTH mod loaded, KOTH Town had 74 parts, so losing its ZoneBlock and Prizebox (the game drops both without that mod) cut off
+# 3 sections; its spawn group is off. Every other grid lost only blocks that were parts on their own.
+# Spawned as plain prefabs (station), without MES's manipulations.
+set world FoodConsumptionRate=0
+set player food=100 dmgmod=0
+move player 40145,37004,3687
+move player ground
+
+spawn g "NKO [KOTH] Crashed Starship" station
+until g exists=true within=60
+expect g pieces=211
+removeall NKO [KOTH] Crashed Starship
+
+spawn g "NKO [KOTH] Kalash Site" station
+until g exists=true within=60
+expect g pieces=180
+removeall NKO [KOTH] Kalash Site
+
+spawn g "NKO [KOTH] Khar Toba" station
+until g exists=true within=60
+expect g pieces=30
+removeall NKO [KOTH] Khar Toba
+
+spawn g "NKO [KOTH] Scraptown" station
+until g exists=true within=60
+expect g pieces=298
+removeall NKO [KOTH] Scraptown
+
+spawn g "NST KOTH Town" station
+until g exists=true within=60
+expect g pieces=77
+removeall NST KOTH Town
+
+spawn g "NWL Crusader back" station
+until g exists=true within=60
+expect g pieces=1
+removeall NWL Crusader back
+
+spawn g "NWL EVE Tempest 1" station
+until g exists=true within=60
+expect g pieces=1
+removeall NWL EVE Tempest 1
+
+spawn g "NWL Guardia" station
+until g exists=true within=60
+expect g pieces=1
+removeall NWL Guardia
+
+spawn g "NWL Helios Frigate" station
+until g exists=true within=60
+expect g pieces=2
+removeall NWL Helios Frigate
+
+spawn g "NWL Kratos" station
+until g exists=true within=60
+expect g pieces=4
+removeall NWL Kratos
+
+spawn g "NWL Land Lord" station
+until g exists=true within=60
+expect g pieces=1
+removeall NWL Land Lord
+
+spawn g "NWL Liberty" station
+until g exists=true within=60
+expect g pieces=1
+removeall NWL Liberty
+
+spawn g "NWL Mammoth" station
+until g exists=true within=60
+expect g pieces=1
+removeall NWL Mammoth
+
+spawn g "NWL Odin Mid" station
+until g exists=true within=60
+expect g pieces=1
+removeall NWL Odin Mid
+
+spawn g "NWL Office V1" station
+until g exists=true within=60
+expect g pieces=1
+removeall NWL Office V1
+
+spawn g "NWL Office V2" station
+until g exists=true within=60
+expect g pieces=1
+removeall NWL Office V2
+
+spawn g "NWL Pathfinder" station
+until g exists=true within=60
+expect g pieces=1
+removeall NWL Pathfinder
+
+spawn g "NWL Prowler" station
+until g exists=true within=60
+expect g pieces=1
+removeall NWL Prowler
+
+spawn g "NWL Rover Shipyard" station
+until g exists=true within=60
+expect g pieces=3
+removeall NWL Rover Shipyard
+
+spawn g "NWL Skimmer" station
+until g exists=true within=60
+expect g pieces=1
+removeall NWL Skimmer
+
+spawn g "NWL Skywarden Front" station
+until g exists=true within=60
+expect g pieces=1
+removeall NWL Skywarden Front
+
+spawn g "NWL Tower" station
+until g exists=true within=60
+expect g pieces=1
+removeall NWL Tower
+
+spawn g "NWL Vanguard" station
+until g exists=true within=60
+expect g pieces=3
+removeall NWL Vanguard
+
+spawn g "NWL [GAAL] Fortress" station
+until g exists=true within=60
+expect g pieces=35
+removeall NWL [GAAL] Fortress
+
+spawn g "NWL [GAAL] Hangar" station
+until g exists=true within=60
+expect g pieces=11
+removeall NWL [GAAL] Hangar
