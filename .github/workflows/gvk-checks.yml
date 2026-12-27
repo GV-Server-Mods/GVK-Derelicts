@@ -1,0 +1,11 @@
+# Pull request checks shared from GV-Server-Mods/.github (its README lists them).
+name: GVK checks
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  ammo-coverage:
+    uses: GV-Server-Mods/.github/.github/workflows/ammo-coverage.yml@Blaylock1988/gvk-kharak-weaponcore-task
+    with:
+      org-ref: Blaylock1988/gvk-kharak-weaponcore-task
