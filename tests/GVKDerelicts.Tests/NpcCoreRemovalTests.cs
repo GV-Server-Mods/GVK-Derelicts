@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 using GVK_Derelicts.NpcCoreRemoval;
 using Xunit;
 
-// Hub GVK-Settings#786: defeated NPCs lose their core beacons and ZoneBlocks via NpcCoreRemovalSession (10 ticks
+// Hub GVK-Settings#786: defeated NPCs lose their core beacons via NpcCoreRemovalSession (10 ticks
 // after GVK-Universal-Action-Disabled), and the defeat action itself razes nothing inside MES's damage callback.
 namespace GVKDerelicts.Tests
 {
@@ -37,13 +37,14 @@ namespace GVKDerelicts.Tests
         }
 
         [Fact]
-        public void Session_targets_defeat_action_core_beacons_and_zone_block()
+        public void Session_targets_defeat_action_and_core_beacons()
         {
             var type = typeof(NpcCoreRemovalSession);
             const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Static;
 
             Assert.Equal("GVK-Universal-Action-Disabled", (string)type.GetField("DefeatActionId", flags)?.GetRawConstantValue());
-            Assert.Equal("ZoneBlock", (string)type.GetField("ZoneBlockSubtype", flags)?.GetRawConstantValue());
+            // Hub GVK-Settings#631: the old KOTH mod's ZoneBlock is gone from the mod list and the prefabs
+            Assert.Null(type.GetField("ZoneBlockSubtype", flags));
 
             var cores = (HashSet<string>)type.GetField("CoreSubtypes", flags)?.GetValue(null);
             Assert.NotNull(cores);
