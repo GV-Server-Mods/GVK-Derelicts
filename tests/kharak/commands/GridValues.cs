@@ -43,7 +43,21 @@ namespace GVKDerelicts.Tests
 				}
 				return found;
 			});
-			Adds<IMyCubeGrid>("loot.noncargo", "non-cargo inventory blocks holding items (production, beds, bodies, connectors, cockpits, galleys, freight)", grid =>
+			Adds<IMyCubeGrid>("loot.flarestock", "flare boxes in the cargo containers that hold nothing else (the guaranteed crate, hub #947)", grid =>
+			{
+				double boxes = 0;
+				foreach (var block in Blocks(grid))
+				{
+					var crate = block.FatBlock as IMyCargoContainer;
+					if (crate == null)
+						continue;
+					var items = crate.GetInventory().GetItems();
+					if (items.Count == 1 && items[0].Content.SubtypeName == "FlareBox")
+						boxes += (double)items[0].Amount;
+				}
+				return boxes;
+			});
+			Adds<IMyCubeGrid>("loot.noncargo","non-cargo inventory blocks holding items (production, beds, bodies, connectors, cockpits, galleys, freight)", grid =>
 			{
 				int found = 0;
 				foreach (var block in Blocks(grid))

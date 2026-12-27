@@ -14,7 +14,7 @@ namespace GVKDerelicts.Tests
 	[MySessionComponentDescriptor(MyUpdateOrder.AfterSimulation)]
 	public class SpawnWreck : SETestKit.ModCommands
 	{
-		const int MaxTries = 8;
+		const int MaxTries = 24;
 		const double SecondsPerTry = 5;
 		string group, wreck;
 		int tries;
@@ -22,7 +22,7 @@ namespace GVKDerelicts.Tests
 
 		protected override void Register()
 		{
-			On("spawnwreck", "spawnwreck <MES spawn group> as <grid name>", "removes every wreck, then asks MES for this one, up to " + MaxTries + " times (until <grid name> exists=true within=60)", words =>
+			On("spawnwreck", "spawnwreck <MES spawn group> as <grid name>", "removes every wreck (every Unit, for a NUN name), then asks MES for this one, up to " + MaxTries + " times (until <grid name> exists=true within=60)", words =>
 			{
 				string text = string.Join(" ", words);
 				int split = text.IndexOf(" as ", StringComparison.Ordinal);
@@ -64,13 +64,18 @@ namespace GVKDerelicts.Tests
 			MesActions.chatCommand("/MES.SPI." + group, MatrixD.CreateTranslation(player.GetPosition()), player.IdentityId, player.SteamUserId);
 		}
 
-		static List<IMyCubeGrid> Wrecks()
+		// A Unit group spawns one of its prefabs at random, so asking for a Unit replaces every Unit until it is the one
+		List<IMyCubeGrid> Wrecks()
 		{
+			bool unit = wreck.StartsWith("NUN ");
 			var found = new List<IMyCubeGrid>();
 			MyAPIGateway.Entities.GetEntities(null, e =>
 			{
 				var grid = e as IMyCubeGrid;
-				if (grid != null && !grid.MarkedForClose && (grid.CustomName.StartsWith("NWL ") || grid.CustomName.StartsWith("NWM ") || grid.CustomName.StartsWith("NWS ")))
+				if (grid == null || grid.MarkedForClose)
+					return false;
+				string name = grid.CustomName;
+				if (unit ? name.StartsWith("NUN ") : name.StartsWith("NWL ") || name.StartsWith("NWM ") || name.StartsWith("NWS "))
 					found.Add(grid);
 				return false;
 			});
