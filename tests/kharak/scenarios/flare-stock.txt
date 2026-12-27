@@ -1,5 +1,5 @@
 # Hub #947: MES empties these prefabs' cargo (ClearGridInventories), so a loot crate holds the flare launchers' boxes:
-# 13 on the Patria wreck, 40 on the Missile Cruisers, as wrecks and as Units. loot.flarestock (tests/kharak/commands) counts
+# 40 on the Patria wreck and the Missile Cruisers, as wrecks and as Units. loot.flarestock (tests/kharak/commands) counts
 # the boxes in containers that hold nothing else, so a random ship-loot box, mixed with other loot, doesn't pass it.
 # MES marks the crate "(Loot)" only when the container has a custom name, so the value doesn't ask for it.
 # A running launcher may load a box from the crate, hence one box of slack.
@@ -14,7 +14,7 @@ move player ground
 spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Medium-Patria as NWM Patria
 until "NWM Patria" exists=true within=60
 wait 3
-expect "NWM Patria" loot.flarestock>11 loot.flarestock<14
+expect "NWM Patria" loot.flarestock>38 loot.flarestock<41
 removeall NWM Patria
 
 # SOBAN Missile Cruiser wreck, Soban Territory

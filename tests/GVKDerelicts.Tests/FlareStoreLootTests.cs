@@ -13,6 +13,7 @@ namespace GVKDerelicts.Tests
     {
         const string Clip = "FlareClip";
         const string Box = "FlareBox";
+        const int Crate = 40;
         const string SmallCargo = "MyObjectBuilder_CargoContainer/LargeBlockSmallContainer";
         static readonly string Data = Path.Combine(FindRoot(), "Content", "Data");
 
@@ -97,8 +98,8 @@ namespace GVKDerelicts.Tests
         static bool Has(XElement table, string subtype) =>
             table.Descendants("Item").Any(i => (string)i.Element("Id").Element("SubtypeId") == subtype);
 
-        // Cargo only: a launcher's own inventory is left alone. Where MES empties the prefab's cargo (hub #947), the boxes
-        // come from a loot profile instead. In the engine: flare-stock (tests/kharak).
+        // Cargo only: a launcher's own inventory is left alone. Where MES empties the prefab's cargo (hub #947), one shared
+        // loot crate replaces the boxes, never fewer than the clips call for. In the engine: flare-stock (tests/kharak).
         [Fact]
         public void Cargo_stocks_of_decoy_flares_come_with_as_many_flares_in_boxes()
         {
@@ -143,7 +144,9 @@ namespace GVKDerelicts.Tests
                     double fromLoot = loot.Where(Guaranteed).Sum(l => boxTables[Tags(l, "ContainerTypes").Single()]);
                     double fromPrefab = cargo.Sum(b => Amount(b, Box));
 
-                    Assert.Equal(Math.Round(clips * 4 / 30), emptied ? fromLoot : fromPrefab);
+                    double called = Math.Round(clips * 4 / 30);
+                    Assert.True(called <= Crate, prefab + ": its clips call for more than the shared crate");
+                    Assert.Equal(emptied ? Crate : called, emptied ? fromLoot : fromPrefab);
                     Assert.Equal(0, emptied ? fromPrefab : fromLoot);
                     // The tables before the stock must leave it a container
                     int takenFirst = loot.TakeWhile(l => !Guaranteed(l)).Sum(l => int.Parse(Tags(l, "MaxBlocks").Single()));
