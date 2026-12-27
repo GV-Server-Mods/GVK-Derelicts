@@ -13,6 +13,7 @@ namespace GVKDerelicts.Tests
     {
         const string Clip = "FlareClip";
         const string Box = "FlareBox";
+        const string SmallCargo = "MyObjectBuilder_CargoContainer/LargeBlockSmallContainer";
         static readonly string Data = Path.Combine(FindRoot(), "Content", "Data");
 
         static string FindRoot()
@@ -96,10 +97,22 @@ namespace GVKDerelicts.Tests
         static bool Has(XElement table, string subtype) =>
             table.Descendants("Item").Any(i => (string)i.Element("Id").Element("SubtypeId") == subtype);
 
-        // Cargo only: a launcher's own inventory is left alone, MES restocks it with boxes.
+        // Cargo only: a launcher's own inventory is left alone. Where MES empties the prefab's cargo (hub #947), the boxes
+        // come from a loot profile instead. In the engine: flare-stock (tests/kharak).
         [Fact]
         public void Cargo_stocks_of_decoy_flares_come_with_as_many_flares_in_boxes()
         {
+            var docs = Directory.GetFiles(Path.Combine(Data, "Encounters"), "*.sbc", SearchOption.AllDirectories)
+                .Select(f => XDocument.Load(f)).ToArray();
+            var profiles = docs.SelectMany(d => d.Descendants("EntityComponent"))
+                .ToDictionary(c => (string)c.Element("Id").Element("SubtypeId"), c => (string)c.Element("Description"));
+            var groups = docs.SelectMany(d => d.Descendants("SpawnGroup")).ToArray();
+            // Tables that hold nothing but boxes, so a container given one always has them
+            var boxTables = XDocument.Load(Path.Combine(Data, "GVK-ContainerTypes.sbc")).Descendants("ContainerType")
+                .Where(t => t.Descendants("Item").All(i => (string)i.Element("Id").Element("SubtypeId") == Box))
+                .ToDictionary(t => (string)t.Element("Id").Element("SubtypeId"),
+                    t => (double)t.Descendants("Item").Single().Attribute("AmountMin"));
+
             int stocked = 0;
             foreach (var file in Directory.GetFiles(Path.Combine(Data, "Prefabs"), "*.sbc"))
             {
@@ -111,10 +124,39 @@ namespace GVKDerelicts.Tests
                 if (clips == 0)
                     continue;
                 stocked++;
-                Assert.Equal(Math.Round(clips * 4 / 30), cargo.Sum(b => Amount(b, Box)));
+
+                var prefab = Path.GetFileNameWithoutExtension(file);
+                var spawns = groups.Where(g => g.Descendants("Prefab").Any(p => (string)p.Attribute("SubtypeId") == prefab)).ToArray();
+                Assert.NotEmpty(spawns);
+                Assert.All(spawns, group =>
+                {
+                    var run = Tags((string)group.Element("Description"), "ManipulationProfiles")
+                        .Where(profiles.ContainsKey).Select(name => profiles[name])
+                        .Where(m => Tags(m, "ManipulationAllowedPrefabNames").SelectMany(t => t.Split(',')).DefaultIfEmpty(prefab).Contains(prefab))
+                        .ToArray();
+                    bool emptied = run.Any(m => Tags(m, "ClearGridInventories").Contains("true"));
+                    // The loot profiles that fill cargo containers from a table, in the order MES runs them
+                    var loot = run.SelectMany(m => Tags(m, "LootProfiles")).Select(l => profiles[l])
+                        .Where(l => Tags(l, "ContainerTypes").Length > 0 && Tags(l, "ContainerBlockTypes").Contains(SmallCargo))
+                        .ToArray();
+                    bool Guaranteed(string l) => Tags(l, "ContainerTypes").Any(boxTables.ContainsKey);
+                    double fromLoot = loot.Where(Guaranteed).Sum(l => boxTables[Tags(l, "ContainerTypes").Single()]);
+                    double fromPrefab = cargo.Sum(b => Amount(b, Box));
+
+                    Assert.Equal(Math.Round(clips * 4 / 30), emptied ? fromLoot : fromPrefab);
+                    Assert.Equal(0, emptied ? fromPrefab : fromLoot);
+                    // The tables before the stock must leave it a container
+                    int takenFirst = loot.TakeWhile(l => !Guaranteed(l)).Sum(l => int.Parse(Tags(l, "MaxBlocks").Single()));
+                    if (emptied)
+                        Assert.True(cargo.Length > takenFirst, prefab + ": no container left for the flare boxes");
+                });
             }
             Assert.Equal(5, stocked);
         }
+
+        static string[] Tags(string description, string tag) =>
+            description.Split('\n').Select(l => l.Trim()).Where(l => l.StartsWith("[" + tag + ":"))
+                .Select(l => l.Substring(tag.Length + 2, l.Length - tag.Length - 3)).ToArray();
 
         static double Amount(XElement block, string subtype) =>
             block.Descendants("MyObjectBuilder_InventoryItem")

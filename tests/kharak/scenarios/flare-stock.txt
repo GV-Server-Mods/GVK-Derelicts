@@ -1,0 +1,38 @@
+# Hub #947: MES empties these prefabs' cargo (ClearGridInventories), so a loot crate holds the flare launchers' boxes:
+# 13 on the Patria wreck, 40 on the Missile Cruisers, as wrecks and as Units. loot.flarestock (tests/kharak/commands) counts
+# the boxes in containers that hold nothing else, so a random ship-loot box, mixed with other loot, doesn't pass it.
+# MES marks the crate "(Loot)" only when the container has a custom name, so the value doesn't ask for it.
+# A running launcher may load a box from the crate, hence one box of slack.
+set world FoodConsumptionRate=0
+# dmgmod=0: a hostile Unit must not shoot the player dead
+set player food=100 dmgmod=0
+chat /MES.Debug.ChangeBool.GVK_TestSpawns.true
+
+# Patria wreck
+move player 40145,37004,3687
+move player ground
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Medium-Patria as NWM Patria
+until "NWM Patria" exists=true within=60
+wait 3
+expect "NWM Patria" loot.flarestock>11 loot.flarestock<14
+removeall NWM Patria
+
+# SOBAN Missile Cruiser wreck, Soban Territory
+move player 45883,50407,12500
+move player ground
+# Asked in the same moment as the jump, MES may refuse the wreck (no valid NPC faction)
+wait 1
+spawnwreck GVK-PlanetaryInstallation-SpawnGroup-Medium-NWM [SOBA] Missile Cruiser as NWM [SOBA] Missile Cruiser
+until "NWM [SOBA] Missile Cruiser" exists=true within=60
+wait 3
+expect "NWM [SOBA] Missile Cruiser" loot.flarestock>38 loot.flarestock<41
+removeall NWM [SOBA]
+
+# COALITION Missile Cruiser Unit, Zone 2. The group spawns one of three cruisers, so spawnwreck asks until it is this one.
+move player 39418,31074,3255
+move player ground
+spawnwreck GVK-Unit-Encounter-SpawnGroup-COALITION-LargeRover as NUN [COAL] Missile Cruiser
+until "NUN [COAL] Missile Cruiser" exists=true within=120
+wait 3
+expect "NUN [COAL] Missile Cruiser" loot.flarestock>38 loot.flarestock<41
+removeall NUN [
