@@ -11,7 +11,7 @@ covers:
   - Content/Data/Encounters/PlanetaryInstallation/GVK-PlanetaryInstallation-Large-SpawnGroup.sbc
   - tools/Strip-WreckContainerTypes.py
 checked-against: MES 3d20417
-checked: 2026-12-27
+checked: 2026-12-28
 ---
 
 # Wreck prefabs and vanilla encounters
