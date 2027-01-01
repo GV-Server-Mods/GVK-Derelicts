@@ -13,9 +13,7 @@
 Notes:
 		 - Only 1 Freighter per faction at a time (spawn condition: remote control code Freighter_<FACTION> with an unlimited minimum distance)
 		 - Cargo ship spawns enemies based on nearby player rep. If allied then spawn opposite enemies.
-		 - WaypointNear and WaypointFar are broken and break all other triggers (GVK-Settings#450). Workaround is to use 
-		   TargetNear and TargetFar with a target profile for Supply Depots. This inhibits the use of 
-		   SendTargets trigger groups and targeting of player grids.
+		 - WaypointNear/WaypointFar pick the autopilot by distance to the next waypoint. Needs MES 2.78.00+.
 		
 		-->
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
@@ -33,7 +31,6 @@ Notes:
 				[RetreatDespawnDistance:4000]
 				[AutopilotData:GVK-Freighter-KHAANEPH-PrimaryAutopilot]
 				[SecondaryAutopilotData:GVK-Freighter-KHAANEPH-SecondaryAutopilot]
-				[TargetData:GVK-Universal-Target-SupplyDepot]
 				[Triggers:GVK-Universal-Trigger-UneditableOnSpawn]
 				[Triggers:GVK-Universal-Trigger-EditableOnCompromised]
 				[Triggers:GVK-Freighter-KHAANEPH-Trigger-Init]
@@ -48,10 +45,8 @@ Notes:
 				[Triggers:GVK-Freighter-KHAANEPH-Trigger-Attackers]
 				[Triggers:GVK-Freighter-KHAANEPH-Trigger-LongWait]
 				[Triggers:GVK-Freighter-KHAANEPH-Trigger-CargoCache]
-				[//Triggers:GVK-Freighter-KHAANEPH-Trigger-WaypointNear]
-				[//Triggers:GVK-Freighter-KHAANEPH-Trigger-WaypointFar]
-				[Triggers:GVK-Freighter-KHAANEPH-Trigger-TargetNear]
-				[Triggers:GVK-Freighter-KHAANEPH-Trigger-TargetFar]
+				[Triggers:GVK-Freighter-KHAANEPH-Trigger-WaypointNear]
+				[Triggers:GVK-Freighter-KHAANEPH-Trigger-WaypointFar]
 				[TriggerGroups:GVK-Universal-TriggerGroup-SendTargets]
 				[TriggerGroups:GVK-Universal-TriggerGroup-DefeatedAndAttacked]
 				[TriggerGroups:GVK-Universal-TriggerGroup-LeashBeacon]
@@ -667,68 +662,66 @@ Notes:
 				[ChatData:GVK-Freighter-KHAANEPH-Chat-HeadToDespawn]
 			</Description>
 		</EntityComponent>
-		<!-- WaypointNear/WaypointFar trigger types are broken (crash CargoShipWaypoints indexing; GVK-Settings#450) -->
-		<!-- Using Supply Depot as target since WaypointNear/Far are broken (GVK-Settings#450) -->
-		<!-- Trigger sequence when Freighter is near the Target to switch to secondary autopilot -->
+		<!-- Trigger sequence when Freighter is near its next waypoint to switch to secondary autopilot -->
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
 			<Id>
 				<TypeId>Inventory</TypeId>
-				<SubtypeId>GVK-Freighter-KHAANEPH-Trigger-TargetNear</SubtypeId>
+				<SubtypeId>GVK-Freighter-KHAANEPH-Trigger-WaypointNear</SubtypeId>
 			</Id>
 			<Description>
 				[RivalAI Trigger]
 				[UseTrigger:true]
-				[Type:TargetNear]
+				[Type:WaypointNear]
 				[TargetDistance:2999]
 				[MinCooldownMs:10000]
 				[MaxCooldownMs:10001]
 				[StartsReady:true]
 				[MaxActions:-1]
-				[Actions:GVK-Freighter-KHAANEPH-Action-TargetNear]
-				[ToggleWithTriggerProfile:GVK-Freighter-KHAANEPH-Trigger-TargetFar]
+				[Actions:GVK-Freighter-KHAANEPH-Action-WaypointNear]
+				[ToggleWithTriggerProfile:GVK-Freighter-KHAANEPH-Trigger-WaypointFar]
 				[ToggledProfileResetsCooldown:true]
 			</Description>
 		</EntityComponent>
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
 			<Id>
 				<TypeId>Inventory</TypeId>
-				<SubtypeId>GVK-Freighter-KHAANEPH-Action-TargetNear</SubtypeId>
+				<SubtypeId>GVK-Freighter-KHAANEPH-Action-WaypointNear</SubtypeId>
 			</Id>
 			<Description>
 				[RivalAI Action]
-				[//DebugMessage:TargetNear]
+				[//DebugMessage:WaypointNear]
 				[ChangeAutopilotProfile:true]
 				[AutopilotProfile:Secondary]
 			</Description>
 		</EntityComponent>
-		<!-- Trigger sequence when Freighter is far from the Target to switch to Primary autopilot -->
+		<!-- Trigger sequence when Freighter is far from its next waypoint to switch to Primary autopilot -->
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
 			<Id>
 				<TypeId>Inventory</TypeId>
-				<SubtypeId>GVK-Freighter-KHAANEPH-Trigger-TargetFar</SubtypeId>
+				<SubtypeId>GVK-Freighter-KHAANEPH-Trigger-WaypointFar</SubtypeId>
 			</Id>
 			<Description>
 				[RivalAI Trigger]
 				[UseTrigger:true]
-				[Type:TargetFar]
+				[Type:WaypointFar]
 				[TargetDistance:3000]
 				[MinCooldownMs:10000]
 				[MaxCooldownMs:10001]
 				[StartsReady:true]
 				[MaxActions:-1]
-				[Actions:GVK-Freighter-KHAANEPH-Action-TargetFar]
-				[ToggleWithTriggerProfile:GVK-Freighter-KHAANEPH-Trigger-TargetNear]
+				[Actions:GVK-Freighter-KHAANEPH-Action-WaypointFar]
+				[ToggleWithTriggerProfile:GVK-Freighter-KHAANEPH-Trigger-WaypointNear]
 				[ToggledProfileResetsCooldown:true]
 			</Description>
 		</EntityComponent>
 		<EntityComponent xsi:type="MyObjectBuilder_InventoryComponentDefinition">
 			<Id>
 				<TypeId>Inventory</TypeId>
-				<SubtypeId>GVK-Freighter-KHAANEPH-Action-TargetFar</SubtypeId>
+				<SubtypeId>GVK-Freighter-KHAANEPH-Action-WaypointFar</SubtypeId>
 			</Id>
 			<Description>
 				[RivalAI Action]
-				[//DebugMessage:TargetFar]
+				[//DebugMessage:WaypointFar]
 				[ChangeAutopilotProfile:true]
 				[AutopilotProfile:Primary]
 			</Description>
