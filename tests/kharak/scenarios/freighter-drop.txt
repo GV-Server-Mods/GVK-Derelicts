@@ -16,6 +16,10 @@ counter SOBAN_DepotDemand 0
 counter KHAANEPH_DepotDemand 0
 removeall Cache
 removeall Freighter
+removeall Decoy
+# Neutral to both factions, so the player is no target and no defense or attack wave spawns
+set player rep:SOBAN=0
+set player rep:KHAANEPH=0
 
 # SOBAN, over Zone 1 point 3
 move player 53716,25400,12153
@@ -26,8 +30,13 @@ counter SOBAN_DepotDemand 0
 # Hub #986: near its HQ waypoint it takes the approach autopilot, and once moved far from it the cruise one (MES 2.78.00+)
 until "NCS [SOBA] Freighter" npc.actions~SOBAN-Action-WaypointNear within=60
 expect "NCS [SOBA] Freighter" npc.actions!~SOBAN-Action-WaypointFar
+# An enemy grid on the ground by the player: the Freighter must pick it up with its target profile
+build "Decoy" LargeBlockBatteryBlock@0,0,0 LargeBlockArmorBlock@0,1,0 at=player+0,50,0 station noplate
+move Decoy ground
+ownby GAALSIEN Decoy
 move "NCS [SOBA] Freighter" player+0,150,0
 until "NCS [SOBA] Freighter" npc.actions~SOBAN-Action-WaypointFar within=30
+until "NCS [SOBA] Freighter" npc.target=Decoy within=30
 expect world caches="0 Cargo 0 Ammo"
 dropsite NCS [SOBA] Freighter
 damage "NCS [SOBA] Freighter/RemoteControl" 100000 type=Bullet
@@ -36,6 +45,7 @@ wait 5
 expect world caches.listed=true caches.owner=SOBAN caches.distance>40 caches.distance<150
 removeall Cache
 removeall NUN [SOBA]
+removeall Decoy
 
 # KHAANEPH, over Zone 1 point 4
 move player 52599,19783,13894
@@ -45,8 +55,13 @@ until "NCS [KHAA] Freighter" exists=true within=90
 counter KHAANEPH_DepotDemand 0
 until "NCS [KHAA] Freighter" npc.actions~KHAANEPH-Action-WaypointNear within=60
 expect "NCS [KHAA] Freighter" npc.actions!~KHAANEPH-Action-WaypointFar
+# SOBAN's grid, not GAALSIEN's: the source save has GAALSIEN and KHAANEPH as Friends
+build "Decoy" LargeBlockBatteryBlock@0,0,0 LargeBlockArmorBlock@0,1,0 at=player+0,50,0 station noplate
+move Decoy ground
+ownby SOBAN Decoy
 move "NCS [KHAA] Freighter" player+0,150,0
 until "NCS [KHAA] Freighter" npc.actions~KHAANEPH-Action-WaypointFar within=30
+until "NCS [KHAA] Freighter" npc.target=Decoy within=30
 expect world caches="0 Cargo 0 Ammo"
 dropsite NCS [KHAA] Freighter
 damage "NCS [KHAA] Freighter/RemoteControl" 100000 type=Bullet
@@ -55,6 +70,7 @@ wait 5
 expect world caches.listed=true caches.owner=KHAANEPH caches.distance>40 caches.distance<150
 removeall Cache
 removeall NUN [KHAA]
+removeall Decoy
 
 # Past 57 km and outside Zone 0: nothing drops. Kharak's ground is about 30,000 m from its centre, so the ground more than
 # 57,043 m from the zone centre is a cap round Crossroads Tower, nearly all inside Zone 0. This point is 57.08 km from the
