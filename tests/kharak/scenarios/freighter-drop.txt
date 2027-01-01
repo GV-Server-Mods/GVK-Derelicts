@@ -25,6 +25,7 @@ until "NCS [SOBA] Freighter" exists=true within=90
 counter SOBAN_DepotDemand 0
 # Hub #986: near its HQ waypoint it takes the approach autopilot, and once moved far from it the cruise one (MES 2.78.00+)
 until "NCS [SOBA] Freighter" npc.actions~SOBAN-Action-WaypointNear within=60
+expect "NCS [SOBA] Freighter" npc.actions!~SOBAN-Action-WaypointFar
 move "NCS [SOBA] Freighter" player+0,150,0
 until "NCS [SOBA] Freighter" npc.actions~SOBAN-Action-WaypointFar within=30
 expect world caches="0 Cargo 0 Ammo"
@@ -43,6 +44,7 @@ chat /MES.Debug.ChangeCounter.KHAANEPH_DepotDemand.1
 until "NCS [KHAA] Freighter" exists=true within=90
 counter KHAANEPH_DepotDemand 0
 until "NCS [KHAA] Freighter" npc.actions~KHAANEPH-Action-WaypointNear within=60
+expect "NCS [KHAA] Freighter" npc.actions!~KHAANEPH-Action-WaypointFar
 move "NCS [KHAA] Freighter" player+0,150,0
 until "NCS [KHAA] Freighter" npc.actions~KHAANEPH-Action-WaypointFar within=30
 expect world caches="0 Cargo 0 Ammo"
